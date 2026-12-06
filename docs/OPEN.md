@@ -29,6 +29,11 @@ section with the commit id -- do not delete it.
   also on a green push to main, tag v<versionName> from the manifest, once) but
   NOT pushed: Auto mode's classifier refused the push twice. Lost with this
   container; redo from a session on his computer or in Accept edits mode.
+  v0.1 does NOT install over v0.0 ("conflict"). Cause MEASURED (keytool on both
+  APKs): both are signed with the CI's throwaway key "CN=QuickFilm CI", a new
+  one each run (v0.0 SHA-256 34:E6:85:12..., v0.1 99:EB:0F:41...), so the repo
+  secrets KEYSTORE_B64 / KS_PASS are missing. NEXT: he adds both secrets (key in
+  apk-signing-keys/apk-quickfilm/); uninstall once, then updates install over.
 
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on

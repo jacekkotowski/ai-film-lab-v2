@@ -51,6 +51,12 @@ section with the commit id -- do not delete it.
   repo with a release link, no sign-in (Stash Reader and FlatRaster are public).
   apk-quickfilm is private (this session may create private repos only) -> he
   switches it to Public in GitHub Settings, then pushes the tag v0.0.
+  He made it public; he has no clone on a computer. Workflow changed (2994c13): a
+  release made in the browser gets QuickFilm.apk attached by CI. From this session:
+  making the repo public was refused ("Undermining Oversight"), creating the release
+  by REST was refused ("not permitted for this session type", 403), and
+  dl.google.com (Android SDK) is blocked, so the APK can't be built here. Publishing
+  is his: github.com/jacekkotowski/apk-quickfilm/releases/new, tag v0.0 on main.
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

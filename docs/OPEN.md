@@ -61,6 +61,9 @@ section with the commit id -- do not delete it.
   A claude.ai cloud session cannot make a public repo, push a tag, make a release, set
   secrets or reach dl.google.com. Check what the session can do BEFORE promising a
   release; for apk-quickfilm work, use a Claude Code session on his PC.
+  CI green on 2994c13 (run 47708347579). He cannot do the release on the phone; a
+  one-click task "Publish QuickFilm v0.0 release on GitHub" was queued to run on his
+  machine (clone, tag v0.0, push, confirm QuickFilm.apk).
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

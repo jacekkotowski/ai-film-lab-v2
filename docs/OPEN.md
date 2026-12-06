@@ -6,6 +6,30 @@ names its stage. An entry stays until it is measured or fixed AND Jacek
 has seen it work in a real render. When fixed: move it to the bottom
 section with the commit id -- do not delete it.
 
+- 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
+  docs/plans/2026-12-06/PLAN-phone-film-app.md on branch
+  claude/desktop-android-video-app-23d5j6, NOT on main). Step 0 (e), depth per
+  photo, MEASURED on his phone (Xiaomi 2602BPC18G, MT6991, Mali-G925, Android 16,
+  WebView 158, onnxruntime-web 1.31.1, input 518x784, median of 5): wasm on
+  1 thread (crossOriginIsolated false): fp32 10.1 s, fp16 10.8 s, int8 8.8 s,
+  all three maps correct (his eyes). webgpu: fp32 2.5 s, fp16 2.3 s, int8 11.0 s,
+  maps black or noise (his eyes) = unusable. webgl: all three fail to load
+  (int64 / FLOAT16 not supported). So: 2.5D with int8 on wasm, ~9 s a photo,
+  once per photo (reasoned: ~1.5 min for 10 photos).
+  Releases: v0.0 = 2994c13 (run 47708866782 green), v0.1 = d19216c (run
+  47716293725 green; APK 14,560,858 B, latest/download link HTTP 200). v0.1
+  adds to the depth page only: raw output min/max/mean/NaN/Inf with "map
+  broken", backend webgpu-noopt (graph optimisation off), COOP/COEP on depth/
+  and vendor/onnxruntime-web/ for 4 wasm threads (desktop Chromium: isolated,
+  4 threads, measured; WebView may ignore it). NOT run on the phone yet.
+  NEXT: he runs Depth > Run all on v0.1 and sends the log.
+  A cloud session can NOT push tags or create releases (git refused; API HTTP
+  403 "not permitted for this session type"); he publishes in the browser.
+  He wants releases with no hand step: workflow change written (release job
+  also on a green push to main, tag v<versionName> from the manifest, once) but
+  NOT pushed: Auto mode's classifier refused the push twice. Lost with this
+  container; redo from a session on his computer or in Accept edits mode.
+
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

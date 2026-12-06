@@ -22,6 +22,12 @@ section with the commit id -- do not delete it.
   command; Stash Reader's secrets were set by a run in bypass mode on his PC whose
   prompt named the secrets (apk-news-reader prompts/autonomous-run.md lines 3, 28).
   NEXT: step 0 (measure on his phone).
+  STEP 0 STARTED (his "start step 0", same day): three agents, apk-quickfilm main
+  (skeleton + device/encoder/frames, Sonnet), branch step0-depth (onnxruntime-web,
+  fp32/fp16/int8, Opus), branch step0-slide (sr-likes in manim-web + sharpness vs
+  Manim, Sonnet). All three stopped at the 5-hour usage limit (reset 19:00 UTC) with
+  nothing pushed (main still 9af4b34); resumed 19:07 UTC. The depth agent had tried
+  to propose a cloud-environment change before the stop; told not to.
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

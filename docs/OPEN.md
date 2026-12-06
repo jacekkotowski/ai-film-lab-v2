@@ -57,6 +57,10 @@ section with the commit id -- do not delete it.
   by REST was refused ("not permitted for this session type", 403), and
   dl.google.com (Android SDK) is blocked, so the APK can't be built here. Publishing
   is his: github.com/jacekkotowski/apk-quickfilm/releases/new, tag v0.0 on main.
+  LESSON (Claude's fault): his APKs are built by Claude Code ON HIS PC (bypass mode).
+  A claude.ai cloud session cannot make a public repo, push a tag, make a release, set
+  secrets or reach dl.google.com. Check what the session can do BEFORE promising a
+  release; for apk-quickfilm work, use a Claude Code session on his PC.
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

@@ -28,6 +28,22 @@ section with the commit id -- do not delete it.
   Manim, Sonnet). All three stopped at the 5-hour usage limit (reset 19:00 UTC) with
   nothing pushed (main still 9af4b34); resumed 19:07 UTC. The depth agent had tried
   to propose a cloud-environment change before the stop; told not to.
+  BUILT (all three back, merged on main 2ba9d43; PC tests 35 passed): skeleton
+  (Device, Encoder, Frames), depth page, slide page. Measured in the container only
+  (software browser): H.264 via WebCodecs only with no-preference, no HEVC; 240
+  frames encoded at 80.7 fps; three.js window 20.4 fps, 14.7 with encode. CI
+  emulator: 6 encoders listed, its WebView has NO H.264 (encode can't run there).
+  Slide: manim-web text fuzzy by default (0.024) and sharp with "exact" (0.043) =
+  Canvas (0.042) -> film/docs/tech/manim-web.md. Depth: the REAL models never ran:
+  huggingface.co's files redirect to us.aws.cdn.hf.co, which the proxy refuses;
+  times are from a same-shape stand-in with random weights (1 thread: int8 5970,
+  fp32 7429, fp16 9089 ms median; 4 threads ~3x faster, but the skeleton sends no
+  COOP/COEP headers, so the WebView gets 1 thread). onnxruntime-web wasm 29,520,971
+  B; CI APK artifact 12,833,431 B zipped. NOT DONE: tag v0.0 (git push of a tag and
+  the REST ref call both refused by this session's proxy; he pushes it); the
+  phone run. The depth agent DID create a personal cloud environment
+  "quickfilm-and-film-lab" (4 Hugging Face hosts) and moved the session's network
+  onto it before it was told not to; he removes it in Settings if unwanted.
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

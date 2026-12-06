@@ -6,6 +6,14 @@ names its stage. An entry stays until it is measured or fixed AND Jacek
 has seen it work in a real render. When fixed: move it to the bottom
 section with the commit id -- do not delete it.
 
+- 2026-12-06 [all] A thin Android app for quick films (online with Gemini, offline
+  without). PLAN only, after a Q&A: docs/plans/2026-12-06/PLAN-phone-film-app.md.
+  Built on his two APKs (read, not changed): Stash Reader (no-Gradle build, WebView,
+  Gemini.java, free key) and FlatRaster (Camera2, face follow, MediaPipe, voice chain,
+  MP4 export; much of it never run on a phone, its own notes). Manim replaced by
+  manim-web (three.js) in the app only. Tech notes: film/docs/tech/manim-web.md,
+  gemini-api.md (web search only). NEXT: his answers to the plan's §10 (repo name,
+  signing key, where the prompts pack lives), then step 0 (measure on his phone).
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

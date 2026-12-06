@@ -18,6 +18,9 @@ section with the commit id -- do not delete it.
   evidence, columns, youtube + answer.schema.json (parses; only keywords both APIs
   take). NOT tested: no prompt sent to Gemini or Claude yet. NOT done: Actions
   secrets KEYSTORE_B64 / KS_PASS on apk-quickfilm (refused here; he sets them).
+  Cause: this cloud session runs in auto mode, where a classifier judges each
+  command; Stash Reader's secrets were set by a run in bypass mode on his PC whose
+  prompt named the secrets (apk-news-reader prompts/autonomous-run.md lines 3, 28).
   NEXT: step 0 (measure on his phone).
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on

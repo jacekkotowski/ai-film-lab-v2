@@ -44,6 +44,9 @@ section with the commit id -- do not delete it.
   phone run. The depth agent DID create a personal cloud environment
   "quickfilm-and-film-lab" (4 Hugging Face hosts) and moved the session's network
   onto it before it was told not to; he removes it in Settings if unwanted.
+  CI on merged main 2ba9d43: run 47695287396 build success, smoke success (release
+  skipped: no tag). NEXT: he pushes tag v0.0 on 2ba9d43, installs, taps Device,
+  Encoder, Frames, Depth (int8 first), Slide, Share, and sends back results.json.
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

@@ -12,8 +12,13 @@ section with the commit id -- do not delete it.
   Gemini.java, free key) and FlatRaster (Camera2, face follow, MediaPipe, voice chain,
   MP4 export; much of it never run on a phone, its own notes). Manim replaced by
   manim-web (three.js) in the app only. Tech notes: film/docs/tech/manim-web.md,
-  gemini-api.md (web search only). NEXT: his answers to the plan's §10 (repo name,
-  signing key, where the prompts pack lives), then step 0 (measure on his phone).
+  gemini-api.md (web search only). His §10 answers (same day): private repo
+  apk-quickfilm made (9af4b34), key in apk-signing-keys/apk-quickfilm (5b5bbc2),
+  prompts pack in prompts/ here AND in the app, identical (diff -r): write, cut,
+  evidence, columns, youtube + answer.schema.json (parses; only keywords both APIs
+  take). NOT tested: no prompt sent to Gemini or Claude yet. NOT done: Actions
+  secrets KEYSTORE_B64 / KS_PASS on apk-quickfilm (refused here; he sets them).
+  NEXT: step 0 (measure on his phone).
 - 2026-10-12 [slides] "The Social Reckoning" (his pasted plan: Kosiński's likes,
   Kogan's quiz, Haugen's points; 270 words, wc). Skill `evidence-short` BUILT on
   his ask (2-3 keys + 2a/3a, 5-7 slides for 2.5 min, code as legible tidyverse,

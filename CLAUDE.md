@@ -79,6 +79,7 @@ stage (`python -m aimanim.look …`); from here, prefix `uv run --directory <sta
 | a film's flight | `projects/<Title>/fly/` |
 | a film's slides: order and script | `projects/<Title>/slides.txt`, `slides.script.txt` |
 | every fix and slide recipe | `slides/docs/patterns/` |
+| prompts for Claude or Gemini (write, cut, evidence, columns, youtube) | `prompts/` (copied identical to `apk-quickfilm/prompts/`: edit here first) |
 | skills (all stages) | `.claude/skills/` |
 | setting up a machine (all stages) | `docs/SETUP.md` |
 | how the workbench is built | `slides/docs/AGENT-WORKBENCH.md` |

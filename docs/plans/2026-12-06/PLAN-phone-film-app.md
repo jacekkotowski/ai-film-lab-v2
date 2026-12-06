@@ -192,7 +192,17 @@ Each step: what ran on the phone and what did not, said in the first line of its
 recognition (Whisper); Blender flights (`fly/` reads the desktop's `final.timeline.json`,
 not the phone's — later, if the export carries one); slide templates beyond the four of step 3.
 
-## 10. Questions for Jacek before step 0
+## 10. Questions for Jacek before step 0 — answered 2026-12-06 ("yes yes, prompts pack both")
+
+Done the same day: private repo `jacekkotowski/apk-quickfilm` (first commit
+9af4b34: README + `prompts/`); key `apk-signing-keys/apk-quickfilm/`
+(`quickfilm.keystore`, alias `quickfilm`, RSA 2048, 10000 days; commit 5b5bbc2);
+prompts pack in `ai-film-lab-v2/prompts/` and copied identical to the app
+(`diff -r`: no difference). NOT done: the Actions secrets `KEYSTORE_B64` and
+`KS_PASS` on the app repo (the session's permission check refused it; he sets
+them). The prompts have not been sent to either API yet.
+
+The questions as asked:
 
 1. **The repository:** a new private repo in his account, like his other APKs —
    name `apk-quickfilm`, package `pl.quickfilm`? (Creating it needs his yes.)

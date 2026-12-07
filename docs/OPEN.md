@@ -45,8 +45,17 @@ section with the commit id -- do not delete it.
   0.4 ON HIS PHONE (2026-12-07, his words): intro and outro (camera) takes do NOT
   play, and the video does not look vertical. Voice-only not reported. Suspect
   (reasoned, not measured): the 1920x1080 + rotation-flag storage; the WebView
-  <video> may ignore the flag. NEXT: fix (record true 1080x1920 or rotate), get
-  one take file off the phone to measure (ffprobe).
+  <video> may ignore the flag. Then his words: outro plays video WITHOUT sound,
+  intro does not play at all. Cause (reasoned from code + his report, no file
+  measured): camera frame clock vs sound clock mismatch (Recorder.java trusted
+  SENSOR_INFO_TIMESTAMP_SOURCE), so no AAC sample fell inside the take. Fixed in
+  v0.5 = 01428b5 (first frame decides the clock, Takes.frameClockIsBoot). v0.6 =
+  6247573: prompter dragged by finger (his ask). v0.7 = b569fcb: buttons 44 px
+  high, padding 10 (his ask). All three CI green and released by the workflow;
+  APK 8,419,845 B each (same as 0.4, digests differ, measured). NOT on the phone:
+  sound in camera takes, upright picture, finger feel, button size. NEXT: his
+  test of 0.7; if still sideways, record true 1080x1920 or get a take off the
+  phone (ffprobe).
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

@@ -40,7 +40,10 @@ section with the commit id -- do not delete it.
   v0.3 = 703b5db (step-0 test pages removed, opens on Films; three.js, manim-web,
   onnxruntime-web kept in the APK on his word; APK 8,386,868 B, signer CN=QuickFilm
   E2:24:94:30..., measured). Step 2 (record) in progress on branch step2-record
-  (Opus); merge to main after its CI is green, as 0.4.
+  (Opus). Pushed to main as 0.4 = f0fbe72 (2026-12-07; CI of 6d9d367 green after
+  one re-run: first run failed 'Chrome did not start' in screens_test, flaky).
+  Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
+  165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;
   released by the workflow itself, APK 14,590,583 B, signer CN=QuickFilm SHA-256
   E2:24:94:30... = his key, measured with keytool). Its release text is 0.1's

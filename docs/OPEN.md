@@ -53,9 +53,16 @@ section with the commit id -- do not delete it.
   6247573: prompter dragged by finger (his ask). v0.7 = b569fcb: buttons 44 px
   high, padding 10 (his ask). All three CI green and released by the workflow;
   APK 8,419,845 B each (same as 0.4, digests differ, measured). NOT on the phone:
-  sound in camera takes, upright picture, finger feel, button size. NEXT: his
-  test of 0.7; if still sideways, record true 1080x1920 or get a take off the
-  phone (ffprobe).
+  sound in camera takes, upright picture, finger feel, button size.
+  HIS DECISION 2026-12-07: everything on the phone, NO desktop route (export of
+  takes to FILM.bat dropped). Step 3 started: v0.8 = b67f38a "Make film" (Cut.java
+  PC-tested, 11 sentences; Maker.java MediaCodec+GL, untested anywhere): one MP4
+  H.264 1080x1920 24 fps + AAC from the chosen takes; camera sections turned by
+  the rotation flag and cut 9:16, voice sections = a text card (stand-in);
+  saved to Movies/QuickFilm, Share film. CI green (build, smoke, release),
+  APK 8,428,037 B. NOT on the phone. NEXT: his test of 0.8 (plays upright?
+  sound in sync at joins? in gallery?), then captions, music, the four slide
+  templates, photo moves (rest of step 3).
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

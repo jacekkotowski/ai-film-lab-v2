@@ -50,6 +50,11 @@ details. **This file wins where they disagree.**
 13. **Hooks run from the repo root** (`.claude/settings.json`: paths like
     `film/.claude/hooks/…`); `$CLAUDE_PROJECT_DIR` broke them in a session
     that had moved here from another folder.
+14. **App repos (`apk-*`): secrets, tags and releases are my job, never his.**
+    When a cloud session is refused (Actions API 403, tag push refused), I
+    attach his computer (`list_computer_folders` → `request_computer_folder`)
+    and do it there; I never hand him the step or say only he can do it
+    (2026-12-07: I wrongly told him to set QuickFilm's secrets by hand).
 
 ## Commands (from this folder)
 

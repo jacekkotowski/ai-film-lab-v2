@@ -37,6 +37,10 @@ section with the commit id -- do not delete it.
   also on a green push to main, tag v<versionName> from the manifest, once) but
   PUSHED to main 2026-12-07 (a8b76ef, doc 9e7c1de): a green push to main releases
   v<versionName> once; no tag push needed. Not yet seen releasing (needs 0.2).
+  v0.3 = 703b5db (step-0 test pages removed, opens on Films; three.js, manim-web,
+  onnxruntime-web kept in the APK on his word; APK 8,386,868 B, signer CN=QuickFilm
+  E2:24:94:30..., measured). Step 2 (record) in progress on branch step2-record
+  (Opus); merge to main after its CI is green, as 0.4.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;
   released by the workflow itself, APK 14,590,583 B, signer CN=QuickFilm SHA-256
   E2:24:94:30... = his key, measured with keytool). Its release text is 0.1's

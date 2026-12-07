@@ -22,7 +22,15 @@ section with the commit id -- do not delete it.
   broken", backend webgpu-noopt (graph optimisation off), COOP/COEP on depth/
   and vendor/onnxruntime-web/ for 4 wasm threads (desktop Chromium: isolated,
   4 threads, measured; WebView may ignore it). NOT run on the phone yet.
-  NEXT: he runs Depth > Run all on v0.1 and sends the log.
+  v0.1 ON HIS PHONE (2026-12-07, his log): crossOriginIsolated false, threads 1
+  (COOP/COEP ignored by the WebView). wasm fp32 10223 / fp16 11369 / int8 8807 ms
+  median, outputs min 0 max ~8.8 mean ~2.7, maps correct (his eyes). webgpu fp32
+  2503 / fp16 2233 ms, output NOT constant (mean 4.92 / 4.51 of max 5.69 / 5.36)
+  so the "map broken" check passed them though they are wrong (his eyes): the
+  check catches only a constant map. webgpu int8 and webgpu-noopt (all three):
+  constant 0.0887 = broken. webgl: fails to load (int64, FLOAT16). int8 webgpu-noopt
+  took 490 s of wall time for ~100 s of runs (unexplained). DECIDED BY DATA:
+  depth = int8 on wasm, 1 thread, ~8.8 s a photo.
   A cloud session can NOT push tags or create releases (git refused; API HTTP
   403 "not permitted for this session type"); he publishes in the browser.
   He wants releases with no hand step: workflow change written (release job

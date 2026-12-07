@@ -35,8 +35,8 @@ section with the commit id -- do not delete it.
   403 "not permitted for this session type"); he publishes in the browser.
   He wants releases with no hand step: workflow change written (release job
   also on a green push to main, tag v<versionName> from the manifest, once) but
-  NOT pushed: Auto mode's classifier refused the push twice. Lost with this
-  container; redo from a session on his computer or in Accept edits mode.
+  PUSHED to main 2026-12-07 (a8b76ef, doc 9e7c1de): a green push to main releases
+  v<versionName> once; no tag push needed. Not yet seen releasing (needs 0.2).
   v0.1 does NOT install over v0.0 ("conflict"). Cause MEASURED (keytool on both
   APKs): both are signed with the CI's throwaway key "CN=QuickFilm CI", a new
   one each run (v0.0 SHA-256 34:E6:85:12..., v0.1 99:EB:0F:41...), so the repo

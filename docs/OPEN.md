@@ -37,6 +37,11 @@ section with the commit id -- do not delete it.
   also on a green push to main, tag v<versionName> from the manifest, once) but
   PUSHED to main 2026-12-07 (a8b76ef, doc 9e7c1de): a green push to main releases
   v<versionName> once; no tag push needed. Not yet seen releasing (needs 0.2).
+  v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;
+  released by the workflow itself, APK 14,590,583 B, signer CN=QuickFilm SHA-256
+  E2:24:94:30... = his key, measured with keytool). Its release text is 0.1's
+  (notes came one commit later, 8f52141); editing a release is refused here (403).
+  NOT on the phone yet. 0.2 needs one uninstall of 0.1; later ones install over.
   v0.1 does NOT install over v0.0 ("conflict"). Cause MEASURED (keytool on both
   APKs): both are signed with the CI's throwaway key "CN=QuickFilm CI", a new
   one each run (v0.0 SHA-256 34:E6:85:12..., v0.1 99:EB:0F:41...), so the repo

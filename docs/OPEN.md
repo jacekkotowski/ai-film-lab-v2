@@ -106,7 +106,12 @@ section with the commit id -- do not delete it.
   matrix, crop only when the decoder turned it; logs "QF make Intro: decoder ...";
   PC tests 82 passed). CI of 47768f2 was running when the session ended: check
   it (green = released by the workflow) before telling him anything.
-  NEXT: CI result of 0.12, then his test; then music, slide templates, photo moves.
+  2026-12-08: smoke hung >20 min; cancelled on his word, re-run, release v0.12 made
+  (QuickFilm.apk 8,436,229 B, run 48170284696). Not tested on his phone. Lesson: give
+  the release link only after the API shows the asset (he got a 404 link). Changing
+  CI so release skips smoke was refused twice by the session's guard; not done.
+  NEXT: his test of 0.12 (INTRO upright, not stretched? captions?); then music,
+  slide templates, photo moves.
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

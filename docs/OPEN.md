@@ -60,9 +60,21 @@ section with the commit id -- do not delete it.
   H.264 1080x1920 24 fps + AAC from the chosen takes; camera sections turned by
   the rotation flag and cut 9:16, voice sections = a text card (stand-in);
   saved to Movies/QuickFilm, Share film. CI green (build, smoke, release),
-  APK 8,428,037 B. NOT on the phone. NEXT: his test of 0.8 (plays upright?
-  sound in sync at joins? in gallery?), then captions, music, the four slide
-  templates, photo moves (rest of step 3).
+  APK 8,428,037 B. HIS TEST of 0.8 (2026-12-08): the film and the middle
+  section's take do not play (intro/outro sometimes). The CI "smoke" had never
+  recorded anything (log: "Record Intro was not found, not counted"); it now
+  records front/voice/back takes, plays each in the app, makes the film, plays
+  it, pulls takes (adb root) and the film and checks them with ffmpeg.
+  Cause MEASURED there: every file decodes in ffmpeg, but the app's player read
+  wrong bytes ("FFmpegDemuxer: data source error") whenever it jumped ahead in
+  an MP4: WebView skips to the Range start itself (Chromium bug 571186732) and
+  fromFile had skipped already. Fixed: Serve.rangeBody (file from byte 0 to the
+  range end; 3 PC tests). v0.9 = e6de4aa, CI green, released by the workflow,
+  APK 8,432,133 B. Emulator: 4 takes play, film 21.04 s H.264 1080x1920 24 fps
+  + AAC 48 kHz, plays in the app after its seek to bytes=2719744-. CI emulator
+  run 1 often dies (retry run 2 passed); a job is ~35 min. NOT on his phone.
+  NEXT: his test of 0.9, then captions, music, the four slide templates, photo
+  moves (rest of step 3); ask which first.
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

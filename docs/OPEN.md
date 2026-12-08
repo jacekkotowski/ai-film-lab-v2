@@ -101,7 +101,12 @@ section with the commit id -- do not delete it.
   log which, with a PC test of the matrix check. Unknown: did he make the film
   again with 0.11, and which section (front intro/outro or back-camera middle,
   the latter not in the CI check). Ask him that first.
-  NEXT: the fix above, then his test; then music, slide templates, photo moves.
+  HE ANSWERED: film made again with 0.11, the INTRO (front camera) is turned.
+  Fix written and pushed: v0.12 = 47768f2 (Cut.decoderTurned on the first frame's
+  matrix, crop only when the decoder turned it; logs "QF make Intro: decoder ...";
+  PC tests 82 passed). CI of 47768f2 was running when the session ended: check
+  it (green = released by the workflow) before telling him anything.
+  NEXT: CI result of 0.12, then his test; then music, slide templates, photo moves.
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

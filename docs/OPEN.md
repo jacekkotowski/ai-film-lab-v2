@@ -90,7 +90,18 @@ section with the commit id -- do not delete it.
   spread over the section ("NO SPEECH FOUND"); caption pixels seen in the film
   (1.1 % of the band white vs 0.0 % in the take, threshold 1 %: weak margin).
   NOT on his phone: placement on real speech, the look.
-  NEXT: his test of 0.10/0.11, then music, the four slide templates, photo moves.
+  HIS TEST of 0.11 (2026-12-08): film turned 90 degrees RIGHT and stretched
+  (0.9: left and stretched). So the 0.10 fix did NOT work on his phone (CI
+  emulator upright 0.96-0.99). Stretched both times = the picture's axes were
+  never swapped in net; suspect (reasoned, not measured): his phone's decoder
+  turns the picture (SurfaceTexture matrix) even with KEY_ROTATION 0, and
+  sourceUv turns it again. Proposed fix, NOT written: after the first frame,
+  if the matrix swaps axes (|m[0]| < |m[1]|) the decoder has turned it, so
+  build the uv with crop only (Cut.sourceUv(u, v, dh, dw, 0)); else as now;
+  log which, with a PC test of the matrix check. Unknown: did he make the film
+  again with 0.11, and which section (front intro/outro or back-camera middle,
+  the latter not in the CI check). Ask him that first.
+  NEXT: the fix above, then his test; then music, slide templates, photo moves.
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

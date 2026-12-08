@@ -118,6 +118,12 @@ section with the commit id -- do not delete it.
   with AI; Sonnet agent; PC tests green; CI pending; Gemini never called).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
+  0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his
+  phone. Code of 87e6cf6 HAS films.html "Settings" link (b-settings) and the
+  release targets 87e6cf6 (measured). Not known yet: which version his phone
+  runs; WebView serving cached old pages is a suspect (reasoned only).
+  0.14 = 09155cc pushed (lean UI, camera toggle, slides Title/Points/Number by
+  manim-web; Opus agent; PC tests green; Maker/MainActivity compile only in CI).
   HIS NOTE FOR LATER (2026-12-08), interface: lean, declutter; thinner buttons,
   less top and bottom space; AI buttons marked by a ☢️ sign instead of "with AI"
   text; a section's camera button as one toggle front / back / none.

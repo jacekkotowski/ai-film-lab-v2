@@ -73,8 +73,24 @@ section with the commit id -- do not delete it.
   APK 8,432,133 B. Emulator: 4 takes play, film 21.04 s H.264 1080x1920 24 fps
   + AAC 48 kHz, plays in the app after its seek to bytes=2719744-. CI emulator
   run 1 often dies (retry run 2 passed); a job is ~35 min. NOT on his phone.
-  NEXT: his test of 0.9, then captions, music, the four slide templates, photo
-  moves (rest of step 3); ask which first.
+  HIS TEST of 0.9 (2026-12-08): the film plays, but camera sections are turned
+  90 degrees left and stretched. Cause (reasoned from code, then confirmed by the
+  new CI check): the take was turned twice, by Cut.sourceUv and by the decoder
+  (rotation flag in its format -> SurfaceTexture matrix); the turns cancelled.
+  Fixed in v0.10 = 77aebbb (KEY_ROTATION 0 before configure); CI green, released,
+  APK 8,432,133 B. New CI check tests/upright.py: film vs take as a player shows
+  it, correlation upright 0.99 / turned 0.10-0.13 (intro and outro). Middle
+  back-camera section not in the check. NOT on his phone.
+  HE CHOSE captions first. v0.11 = 282413d (captions 2ea79ea + smoke fix): his
+  script per section, one line per sentence (over 7 words split evenly), laid on
+  the speech found by level in the take's WAV by length in letters (Captions.java,
+  9 PC tests); drawn over camera sections only with the desktop's numbers; voice
+  cards keep their text. CI green, released, APK 8,432,133 B (same size as 0.10,
+  as 0.5-0.7 were). Emulator: the virtual mic gives no speech, so the lines were
+  spread over the section ("NO SPEECH FOUND"); caption pixels seen in the film
+  (1.1 % of the band white vs 0.0 % in the take, threshold 1 %: weak margin).
+  NOT on his phone: placement on real speech, the look.
+  NEXT: his test of 0.10/0.11, then music, the four slide templates, photo moves.
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

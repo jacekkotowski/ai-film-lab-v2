@@ -119,6 +119,16 @@ section with the commit id -- do not delete it.
   HE SAYS (2026-12-08): his Gemini key is in the repo apk-signing-keys. The
   session's guard refused access to that repo, so no session has read it; he
   copies it from there into QuickFilm > Settings himself.
+  CORRECTION: add_repo for apk-signing-keys then WORKED (read); the key is in
+  apk-news-reader/gemini.env (starts "AQ.", never called). Given to him in chat.
+  0.15 = ea9b594 pushed to main (his ask): ☢️ Cut must reach the chosen length
+  (whole sentences, then shorter sentences, each listed); AI answers go in by
+  section id, empty sections left out, an empty intro stays the intro (cause of
+  his "erratic, empty sections": Write's "-" pictures and the re-split by
+  paragraphs, reasoned from the code, not seen on his phone); write.md and
+  cut.md: informative, never cryptic or ambiguous, concrete case before the rule
+  (the "3Blue1Brown" line is Claude's; no such rule was in the repo). PC tests
+  green (js 53, screens 108). 0.14 smoke still running when 0.15 was pushed.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

@@ -147,6 +147,14 @@ section with the commit id -- do not delete it.
   Tighten.apply in filmMake before Maker, Maker.encodeAudio from a mixed short[],
   a "Music" row on Write (Android file picker -> films/<id>/music.*, decode with
   MediaExtractor/MediaCodec -> Music.toMono48k), version 0.16, release notes.
+  HIS ASK (2026-12-08): the desktop's voice filters (warmer, clearer consonants,
+  noise removed). READ in VoiceChain.java: the phone HAS low cut 80 Hz, warmth
+  +2.5 dB at 110 Hz, Wiener denoise, two gates, treble lift (shelf 1500 Hz,
+  "treble 1"), consonant lift (>2 kHz, up to 6 dB on s/sh/t/k only), compressor
+  3:1, limiter. It LACKS the desktop's VOICE_CHARACTER (audio.py:192): lowshelf
+  180 Hz +2 dB, equalizer 3200 Hz Q1 +2 dB, highshelf 9000 Hz -2.5 dB. For 0.16:
+  add those three after the gates; the phone's own treble/consonant lifts would
+  then add on top (reasoned, not measured: compare bands on one take first).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

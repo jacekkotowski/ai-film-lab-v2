@@ -110,8 +110,11 @@ section with the commit id -- do not delete it.
   (QuickFilm.apk 8,436,229 B, run 48170284696). Not tested on his phone. Lesson: give
   the release link only after the API shows the asset (he got a 404 link). Changing
   CI so release skips smoke was refused twice by the session's guard; not done.
-  NEXT: his test of 0.12 (INTRO upright, not stretched? captions?); then music,
-  slide templates, photo moves.
+  HIS TEST of 0.12 (2026-12-08): INTRO upright (stretching not mentioned).
+  Captions show, but the script's words, not what he said (by design since 0.11:
+  no speech model). HIS DECISION: captions from his speech by Whisper on the
+  phone (new dependency, his word) -- saved for later, not started.
+  NEXT: Whisper captions when he says; music, slide templates, photo moves.
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.
   v0.2 = a48693b (step 1: Films/Write screens, budget, split, export; CI green;

@@ -114,6 +114,13 @@ section with the commit id -- do not delete it.
   Captions show, but the script's words, not what he said (by design since 0.11:
   no speech model). HIS DECISION: captions from his speech by Whisper on the
   phone (new dependency, his word) -- saved for later, not started.
+  0.13 = 87e6cf6 (Settings, editable prompts, Gemini with his key, Write/Cut
+  with AI; Sonnet agent; PC tests green; CI pending; Gemini never called).
+  Plan for slides 0.14-0.16 approved (templates: title, points, number, code
+  A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
+  HIS NOTE FOR LATER (2026-12-08), interface: lean, declutter; thinner buttons,
+  less top and bottom space; AI buttons marked by a ☢️ sign instead of "with AI"
+  text; a section's camera button as one toggle front / back / none.
   NEXT: Whisper captions when he says; music, slide templates, photo moves.
   Release 0.4 not yet checked. Desktop numbers used: booth.py:97,101; audio.py:153,
   165,172. Video stored 1920x1080 + rotation flag. NOT on the phone yet.

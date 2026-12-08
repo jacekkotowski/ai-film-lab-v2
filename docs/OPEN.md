@@ -129,6 +129,24 @@ section with the commit id -- do not delete it.
   cut.md: informative, never cryptic or ambiguous, concrete case before the rule
   (the "3Blue1Brown" line is Claude's; no such rule was in the repo). PC tests
   green (js 53, screens 108). 0.14 smoke still running when 0.15 was pushed.
+  0.14 CI RED (run 48184869024, smoke): "The slide picker was not found": the
+  WebView <select> shows as its aria-label "Slide of section 1", never "Slide:
+  None" (uiautomator dump, measured). NOT the cause: "DECODE ERROR non
+  monotonically increasing dts" on camera takes, it is in the green 0.13 run too.
+  Fix 2f77876 (smoke taps "Slide of section 1", then "Slide: Points") pushed;
+  its run releases v0.15 if green. NOT checked yet; 0.15 run ea9b594 will be red.
+  HIS ASK (2026-12-08): pauses cut and music as on the desktop. MEASURED by grep:
+  the app has neither. WIP on apk-quickfilm branch claude/quickfilm-016-music-
+  pauses (compiles, NOT wired in, NO tests): Tighten.java = tighten.py/ingest.py
+  numbers (50 ms RMS, line at 0.35 between p10 and p90, pauses >= 0.6 s inside
+  voice sections keep 0.4 s, 5 ms fades, camera sections untouched, copy
+  tight-takeN.wav); Music.java = audio.py numbers (R128 loudness to the voice's
+  own, trim 18 dB under, 5 s crossfade repeats <= 12, volume 0.6, fade 2 s, duck
+  sidechaincompress ratio 4 / 5 ms / 350 ms / music_duck 0.5 = 10.8 dB, against
+  the voice's p90 level; desktop assumes -20). NEXT: tests (MixT in run.sh),
+  Tighten.apply in filmMake before Maker, Maker.encodeAudio from a mixed short[],
+  a "Music" row on Write (Android file picker -> films/<id>/music.*, decode with
+  MediaExtractor/MediaCodec -> Music.toMono48k), version 0.16, release notes.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

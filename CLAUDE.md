@@ -63,6 +63,10 @@ details. **This file wins where they disagree.**
     action again, nothing around it. In that same message: what I did, what
     is not checked, what was refused; he chooses (2026-12-08: I pushed the
     same CI change twice after it was refused).
+18. **A session too long: I start the next one myself.** When a session
+    grows long, I commit, update `docs/OPEN.md`, start a new cloud session
+    (`create_session`, same repo and branch, a prompt with the next steps)
+    and give him its link. I never tell him to start one (2026-12-08).
 
 ## Commands (from this folder)
 

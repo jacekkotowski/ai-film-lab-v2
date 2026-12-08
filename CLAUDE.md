@@ -55,6 +55,14 @@ details. **This file wins where they disagree.**
     attach his computer (`list_computer_folders` → `request_computer_folder`)
     and do it there; I never hand him the step or say only he can do it
     (2026-12-07: I wrongly told him to set QuickFilm's secrets by hand).
+15. **A link only to a file that exists.** Give a download link only after
+    the API shows the asset, with its size (2026-12-08: he got a 404 link to
+    v0.12 before the release existed).
+16. **One message per result.** No reports on what I am waiting for.
+17. **A refusal by the session's guard ends the attempt.** Not the same
+    action again, nothing around it. In that same message: what I did, what
+    is not checked, what was refused; he chooses (2026-12-08: I pushed the
+    same CI change twice after it was refused).
 
 ## Commands (from this folder)
 

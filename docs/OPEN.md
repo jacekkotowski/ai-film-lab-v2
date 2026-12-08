@@ -116,6 +116,9 @@ section with the commit id -- do not delete it.
   phone (new dependency, his word) -- saved for later, not started.
   0.13 = 87e6cf6 (Settings, editable prompts, Gemini with his key, Write/Cut
   with AI; Sonnet agent; PC tests green; CI pending; Gemini never called).
+  HE SAYS (2026-12-08): his Gemini key is in the repo apk-signing-keys. The
+  session's guard refused access to that repo, so no session has read it; he
+  copies it from there into QuickFilm > Settings himself.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

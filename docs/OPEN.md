@@ -181,6 +181,15 @@ section with the commit id -- do not delete it.
   seen, slide drawn. No "keyboard was not up" line in that run, so the BACK
   cause is NOT confirmed (2f77876's failure may have been a flake). CI of ad426dd
   pending at this entry. NOT on his phone: 0.15, 0.16.
+  CI of ad426dd RED (run 48222171800, smoke, both emulator attempts): the app
+  was never on screen (the launcher was; "The app process is gone"), 0 "QF" log
+  lines, no FATAL EXCEPTION, so no cause readable (code or emulator: unknown).
+  Build green (Java compiles). Re-run of the failed jobs requested 2026-12-09.
+  NEXT SESSION: read that re-run; green = release v0.16 (give the link with the
+  asset size from the API); red again = the same symptom points at the code:
+  suspects only what 0.16 changed in startup (MainActivity: onActivityResult,
+  fields) -- nothing found by reading; get logcat (smoke.sh: print `adb logcat -d`
+  tail when the process is gone). His phone test of 0.15 and 0.16 still to record.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

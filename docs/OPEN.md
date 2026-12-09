@@ -233,7 +233,8 @@ section with the commit id -- do not delete it.
   not in his text after its first word; Reject keeps his fields. PC suite
   green: T 98, RecT 66, AiT 76 (+8), MixT 43, core js 59 (+5), screens 116,
   record 41, slides 77 (+14). NOT checked: a real Gemini call (does it keep
-  18-char lines?), a phone. CI: see below.
+  18-char lines?), a phone. CI green (run 48288767350: build, smoke,
+  release); release v0.20 targets 732c11e, QuickFilm.apk 8,477,400 B (API).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

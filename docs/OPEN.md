@@ -195,6 +195,17 @@ section with the commit id -- do not delete it.
   its time, slide drawn by manim-web. So attempt 1's "app never on screen" was the
   emulator, not 0.16 (one green run; no logcat added). Link given 2026-12-09.
   NOT on his phone yet: 0.15, 0.16.
+  HIS REPORT (2026-12-09): Gemini Write gives too many fragments, Cut gives empty
+  segments, too many tokens. CAUSES (read in code): cut.md rule 4 told Gemini to
+  answer a fully cut section with "-" (the page drops it and rebuilds sections);
+  sections were a free list (1a, 2a allowed); the pack's 4.9 KB schema went with
+  every request. 0.17 = 6a4731a: schema = his section ids, all required, in order;
+  an emptied/missing one keeps his text ("kept"), a made-up one dropped; changes
+  only where/what/was/why (8 words); 4-section cut request 7,755 -> 3,327 chars
+  (AiT, measured). PC suite green (AiT 68). CI green (run 48226734855), release
+  v0.17 QuickFilm.apk 8,469,208 B (same size as v0.16, other sha256: API). NOT
+  checked: a real Gemini call with the new shape. His saved prompt versions on
+  the phone win over the new ones (Restore original).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

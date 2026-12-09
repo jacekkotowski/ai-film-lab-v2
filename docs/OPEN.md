@@ -190,6 +190,11 @@ section with the commit id -- do not delete it.
   suspects only what 0.16 changed in startup (MainActivity: onActivityResult,
   fields) -- nothing found by reading; get logcat (smoke.sh: print `adb logcat -d`
   tail when the process is gone). His phone test of 0.15 and 0.16 still to record.
+  RE-RUN GREEN (run 48222171800 attempt 2: build, smoke, release): release v0.16
+  targets ad426dd, QuickFilm.apk 8,469,208 B (API). Smoke: every slide step at
+  its time, slide drawn by manim-web. So attempt 1's "app never on screen" was the
+  emulator, not 0.16 (one green run; no logcat added). Link given 2026-12-09.
+  NOT on his phone yet: 0.15, 0.16.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

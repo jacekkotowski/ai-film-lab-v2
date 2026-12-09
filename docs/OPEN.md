@@ -225,6 +225,15 @@ section with the commit id -- do not delete it.
   A|B (does B come on his cross word), one Chart, one Diagram; each drawn, on
   its words, readable on the phone. Which version the phone runs: no screen
   shows it (only AndroidManifest); Android Settings > Apps > QuickFilm does.
+  HE SAID YES to ☢️ Code (2026-12-09). 0.20 = 732c11e on main: a "☢️ Code <n>"
+  button in a Code slide's fields; Gemini gets the columns prompt (his saved
+  version wins), his section text word for word and his A/B; schema changed /
+  a / b / cross_word (Gemini.codeRequest, codeAnswer); film.js codeProposal
+  closes Accept while a line is > 18 chars (named, never cut) or the word is
+  not in his text after its first word; Reject keeps his fields. PC suite
+  green: T 98, RecT 66, AiT 76 (+8), MixT 43, core js 59 (+5), screens 116,
+  record 41, slides 77 (+14). NOT checked: a real Gemini call (does it keep
+  18-char lines?), a phone. CI: see below.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

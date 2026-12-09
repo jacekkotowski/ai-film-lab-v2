@@ -174,6 +174,13 @@ section with the commit id -- do not delete it.
   desktop's measurement on a real take; the arithmetic alone gives 8). Java with
   Android imports compiles only in CI (no android.jar here). The commit + push to
   main was REFUSED by the session's guard (2026-12-09); not retried (agreement 17).
+  On his "tak" (2026-12-09): 0.16 = ad426dd pushed to main (one commit over
+  d23c0ab). d23c0ab CI GREEN (run 48192093243: build, smoke, release); release
+  v0.15 targets d23c0ab, QuickFilm.apk 8,461,016 B (API). Smoke: "The points are
+  in their field", film 24.29 s plays in the app, upright 0.99 / 0.99, caption
+  seen, slide drawn. No "keyboard was not up" line in that run, so the BACK
+  cause is NOT confirmed (2f77876's failure may have been a flake). CI of ad426dd
+  pending at this entry. NOT on his phone: 0.15, 0.16.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

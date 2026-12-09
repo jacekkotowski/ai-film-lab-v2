@@ -218,6 +218,13 @@ section with the commit id -- do not delete it.
   HIS QUESTION: could Gemini write clear code for code slides? Answered in chat
   as a proposal (a "☢️ Code" button filling A/B/cross from his section text,
   18-char lines); NOT built, waiting for his yes.
+  HIS PHONE TEST OF v0.19 (asked 2026-12-09; RESULTS NOT GIVEN YET -- write them
+  here when he reports): (a) music: the film that failed with "Failed to
+  allocate a 210763792 byte allocation" again, same music file; does it finish,
+  is the music under the voice, how long the export takes; (b) slides: one Code
+  A|B (does B come on his cross word), one Chart, one Diagram; each drawn, on
+  its words, readable on the phone. Which version the phone runs: no screen
+  shows it (only AndroidManifest); Android Settings > Apps > QuickFilm does.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

@@ -206,6 +206,18 @@ section with the commit id -- do not delete it.
   v0.17 QuickFilm.apk 8,469,208 B (same size as v0.16, other sha256: API). NOT
   checked: a real Gemini call with the new shape. His saved prompt versions on
   the phone win over the new ones (Restore original).
+  HIS TEST (2026-12-09): voice OK, pauses cut OK. With music: "Failed to allocate
+  a 210763792 byte allocation" (OOM). CAUSE (code): Maker.readMusic held the whole
+  decoded file (<= 15 min) several times; Music.lufs a double per sample. 0.18 =
+  2a21baa: Music.Mono48k reads piece by piece, keeps film + 60 s; lufs per 100 ms
+  (same samples, loudness within 1e-4 dB; 3 min film + 10 min music in a 100 MB
+  heap on the PC). CI green, v0.18 8,469,208 B. 0.19 = f221ef9 (his ask "wdroz
+  slajdy"): Code A|B (B on the cross word in his text), Chart (bars), Diagram
+  (boxes + arrows) drawn by manim-web; slides_test 63, core 54. CI green, release
+  v0.19 QuickFilm.apk 8,473,304 B (API). NOT on his phone: music fix, 0.19 slides.
+  HIS QUESTION: could Gemini write clear code for code slides? Answered in chat
+  as a proposal (a "☢️ Code" button filling A/B/cross from his section text,
+  18-char lines); NOT built, waiting for his yes.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

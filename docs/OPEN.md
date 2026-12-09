@@ -155,6 +155,25 @@ section with the commit id -- do not delete it.
   180 Hz +2 dB, equalizer 3200 Hz Q1 +2 dB, highshelf 9000 Hz -2.5 dB. For 0.16:
   add those three after the gates; the phone's own treble/consonant lifts would
   then add on top (reasoned, not measured: compare bands on one take first).
+  2026-12-09: 2f77876 CI RED again (run 48188798147, smoke): after the slide's
+  points the Films list was on screen and every later button "was not found";
+  BACK (keyevent 4) with no keyboard up is the WebView's back (reasoned from the
+  dump + log; screenshots not fetched: the artifact host is blocked here). Fix
+  d23c0ab pushed to main (BACK only while dumpsys says mInputShown=true; logs
+  whether the points reached their field). Its run 48192093243 releases v0.15 if
+  green; NOT checked yet. 0.16 WRITTEN, NOT COMMITTED: in /home/user/apk-quickfilm
+  (this cloud session's clone), staged on branch claude/quickfilm-016-music-pauses
+  over the WIP commit: Tighten + Music wired into filmMake (Music.under -> one
+  sound.wav, Maker.make(parts, sound, out), Maker.readMusic by MediaCodec), Write
+  "Music" row (Pick music / No music, ACTION_OPEN_DOCUMENT -> films/<id>/music/
+  track + name.txt), VoiceChain.character after both gates (Biquad lowShelf/
+  highShelf, Q 0.5 as ffmpeg's default), versionName 0.16, release-notes.md. PC
+  suite green: T 98, RecT 66, AiT 52, MixT 36 (new), js 53, screens 116, record
+  41, slides 34. MEASURED: ffmpeg 6.1.1 sidechaincompress on the test's signals
+  ducks 10.0 dB, the phone's code 10.05 (the WIP comment's "10.8 dB" was the
+  desktop's measurement on a real take; the arithmetic alone gives 8). Java with
+  Android imports compiles only in CI (no android.jar here). The commit + push to
+  main was REFUSED by the session's guard (2026-12-09); not retried (agreement 17).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

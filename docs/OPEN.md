@@ -250,6 +250,14 @@ section with the commit id -- do not delete it.
   by him? Recommended: gallery; several in turn, equal shares; automatic +
   override. Then: tests as sentences, bash tests/run.sh green, push to main,
   link only when the API shows the asset with its size (0.21).
+  HIS ANSWERS (2026-12-10): gallery OR a new camera shot; ONE photo per
+  section; automatic + override. 0.21 = 8d2f01a pushed to main: Slide: Photo
+  (Gallery / Take photo / Move), photo.jpg per section (upright, 9:16 window
+  1350 px, side <= 4096), Moves.java = moves.py + window_affine (with drift
+  and roll; focus middle, amount 1), his move kept also on a tall photo (the
+  desktop forces rise), captions over a photo. PC suite green (PhotoT 37,
+  core 66, screens 130). Android parts (picker, camera, copy, Maker.photo)
+  compiled only in CI; NOT on a phone.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

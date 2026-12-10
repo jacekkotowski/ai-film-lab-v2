@@ -271,6 +271,23 @@ section with the commit id -- do not delete it.
   CI green (run 48627088439: build, smoke, release); v0.22 targets 777c7ca,
   QuickFilm.apk 8,485,592 B (API; same size as 0.21, different SHA-256
   8f8bac94... vs d05e3d77...). NEXT: his phone test of 0.21 + 0.22.
+  HIS WORD (2026-12-10): "All photos are 2.5D. I tested 21 so far. Just to
+  see it looks ok" (read as: 0.21 looked ok in a first look; 2.5D on every
+  photo, no switch). 0.23 = 6c1437f on main: before Make film the Write page
+  makes each photo's depth map once (js/core/depth.js, Depth Anything V2
+  Small int8, onnxruntime-web wasm 1 thread, depth.py numbers) and saves
+  films/<film>/<key>/depth.png; the model (27,258,801 B, sha fcf51f1b...)
+  downloaded once by Java. Maker reads the photo through it (FSDEPTH,
+  Parallax.java = render.parallax_maps, strength 0.5 = film init's depth,
+  travel cap 0.1). No current map: flat, and the made film says why.
+  MEASURED here: the model in headless Chromium on the "Afternoon" thumbnail,
+  map 518x924 correct (man white, woman grey, trees black), 10.6 s a run;
+  Maker's shader text in WebGL: flat vs 2.5D differ 0.0 grey levels at
+  mid-move, 18.8 / 22.6 at start / end of a pan right, 14.8 / 17.2 on a push in.
+  PC suite green (PhotoT 53, depth_test 8, screens 146). Network: added
+  us.aws.cdn.hf.co to the environment (HF now serves the file from there).
+  NOT on a phone: the download in the app, the model in his WebView, the
+  shader on his GPU.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

@@ -268,6 +268,9 @@ section with the commit id -- do not delete it.
   per section (Record, Camera, Slide, ↑ ↓ ✕; ✕ always asks), text boxes grow
   with the text (min 64 px), seconds in the top bar. Write page at 393 px:
   1174 px tall (was 1927). PC suite green (screens 138). Not on a phone.
+  CI green (run 48627088439: build, smoke, release); v0.22 targets 777c7ca,
+  QuickFilm.apk 8,485,592 B (API; same size as 0.21, different SHA-256
+  8f8bac94... vs d05e3d77...). NEXT: his phone test of 0.21 + 0.22.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

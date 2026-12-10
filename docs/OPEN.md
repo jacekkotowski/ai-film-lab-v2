@@ -288,6 +288,14 @@ section with the commit id -- do not delete it.
   us.aws.cdn.hf.co to the environment (HF now serves the file from there).
   NOT on a phone: the download in the app, the model in his WebView, the
   shader on his GPU.
+  HIS ASK (2026-12-10): without 2.5D, degrade smoothly to plain pan/zoom.
+  Already so in 0.23 for no/old/unreadable map, no model, broken map (read
+  in the code + screens_test). The one gap: a GPU that cannot compile
+  FSDEPTH threw in glUp = no film. 0.24 = dd9d89b on main: caught, every
+  photo flat, logged. Version raised so the release carries it (6c1437f's
+  run 48648147875 may release v0.23 without it). PC suite green; GL not
+  testable on the PC. NEXT: CI of dd9d89b (build, smoke, release v0.24),
+  then the link with the asset size from the API; then his phone test.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

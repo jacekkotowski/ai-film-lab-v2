@@ -257,7 +257,11 @@ section with the commit id -- do not delete it.
   and roll; focus middle, amount 1), his move kept also on a tall photo (the
   desktop forces rise), captions over a photo. PC suite green (PhotoT 37,
   core 66, screens 130). Android parts (picker, camera, copy, Maker.photo)
-  compiled only in CI; NOT on a phone.
+  compiled only in CI; NOT on a phone. CI green (run 48592789819: build,
+  smoke, release); release v0.21 targets 8d2f01a, QuickFilm.apk 8,485,592 B
+  (API). NEXT: his phone test of 0.21 (Gallery, Take photo, Auto moves, a tall
+  photo rising, his own Pan left kept) and his word on the three choices
+  (his move kept on a tall photo, captions over a photo, drift offered).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

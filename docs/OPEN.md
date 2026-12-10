@@ -262,6 +262,12 @@ section with the commit id -- do not delete it.
   (API). NEXT: his phone test of 0.21 (Gallery, Take photo, Auto moves, a tall
   photo rising, his own Pan left kept) and his word on the three choices
   (his move kept on a tall photo, captions over a photo, drift offered).
+  2026-12-10: he CONFIRMED all three (as built in 0.21). DECLUTTER asked twice
+  (cause measured: buttons had padding 0 already, min-height 38 px made them
+  tall). 0.22 = 777c7ca on main: buttons/selects 28 px, one row of controls
+  per section (Record, Camera, Slide, ↑ ↓ ✕; ✕ always asks), text boxes grow
+  with the text (min 64 px), seconds in the top bar. Write page at 393 px:
+  1174 px tall (was 1927). PC suite green (screens 138). Not on a phone.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

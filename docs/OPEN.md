@@ -238,6 +238,18 @@ section with the commit id -- do not delete it.
   HIS WORD (2026-12-10) on 0.20 on his phone: "It is ok so far" (first he did not
   find the button: it is under a Code slide's fields, camera None). Details
   (line length, the cross word, music) not reported.
+  HIS NEXT CHOICE (2026-12-10): PHOTO MOVES (not Whisper). Nothing built. The
+  app has no photos today (a middle section is camera front/back or none +
+  slide). Proposal to put to him, from the desktop (film/ffilm/moves.py):
+  moves push_in, pull_out, pan_left/right, tilt_up/down, rise (photo narrower
+  than the frame by > TALL_BY 0.9), static; taste numbers PUSH 0.16, PAN 0.13,
+  BASE 1.06, SETTLE 0.85; no two of one FAMILY back to back. THREE QUESTIONS,
+  ask before any code: (1) photos from the gallery, picked per section? (2) one
+  photo per section, or several shown in turn over its speech? (3) moves chosen
+  automatically as on the desktop, with a per-photo list to override, or only
+  by him? Recommended: gallery; several in turn, equal shares; automatic +
+  override. Then: tests as sentences, bash tests/run.sh green, push to main,
+  link only when the API shows the asset with its size (0.21).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

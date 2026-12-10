@@ -294,8 +294,12 @@ section with the commit id -- do not delete it.
   FSDEPTH threw in glUp = no film. 0.24 = dd9d89b on main: caught, every
   photo flat, logged. Version raised so the release carries it (6c1437f's
   run 48648147875 may release v0.23 without it). PC suite green; GL not
-  testable on the PC. NEXT: CI of dd9d89b (build, smoke, release v0.24),
-  then the link with the asset size from the API; then his phone test.
+  testable on the PC. CI of dd9d89b green (run 48648564965: build, smoke,
+  release); smoke run 1 failed (the emulator vanished from adb at 21:18,
+  after "Section 1 voice", ~24 min of "waiting for device"), run 2 (retry)
+  passed: film 4,960,947 B, 21.2 s. v0.24 targets dd9d89b, QuickFilm.apk
+  8,489,757 B (API). v0.23 also released (6c1437f, same size). NEXT: his
+  phone test (27 MB model download, ~9 s per photo, front person glides).
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

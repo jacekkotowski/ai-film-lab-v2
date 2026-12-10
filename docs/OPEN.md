@@ -235,6 +235,9 @@ section with the commit id -- do not delete it.
   record 41, slides 77 (+14). NOT checked: a real Gemini call (does it keep
   18-char lines?), a phone. CI green (run 48288767350: build, smoke,
   release); release v0.20 targets 732c11e, QuickFilm.apk 8,477,400 B (API).
+  HIS WORD (2026-12-10) on 0.20 on his phone: "It is ok so far" (first he did not
+  find the button: it is under a Code slide's fields, camera None). Details
+  (line length, the cross word, music) not reported.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

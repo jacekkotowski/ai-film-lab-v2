@@ -300,6 +300,23 @@ section with the commit id -- do not delete it.
   passed: film 4,960,947 B, 21.2 s. v0.24 targets dd9d89b, QuickFilm.apk
   8,489,757 B (API). v0.23 also released (6c1437f, same size). NEXT: his
   phone test (27 MB model download, ~9 s per photo, front person glides).
+  HIS TEST (2026-12-11 evening): builds the video, he can upload it; sections
+  split by two Enters work; tested only front camera per section, NOT slides.
+  He asked: (1) AI Write left 3 points in one section -- cause: write.md said
+  "the same sections, never ... split or merged"; (2) speech faster as on the
+  desktop (desktop REC_SPEED is 1.25 since 2026-10-05, he said 1.2).
+  0.27 = c13a748 on main: Speed.java (WSOLA, pitch kept) 1.25x on every
+  section but the cover, fast-<wav> beside the take after Tighten, camera
+  picture read at Speed.sourceUs; write.md + write.js: one section per point,
+  never merge two. MixT 53 (10 new: 4.0 s -> 3.2 s, 180/150 Hz kept, level
+  <0.5 dB, no clicks, cover untouched), screens 162, whole PC suite green.
+  60 s stretched in 0.7-1.1 s on the PC (phone not measured). CI green (run
+  48837736239); v0.27 targets c13a748, QuickFilm.apk 8,493,853 B (API; the
+  same size as 0.25 and 0.26, but sha256, version 0.27, the new code and
+  prompt checked inside, measured). If he saved his own Write prompt in
+  Settings, his is still used. NOT tested: phone (stretch speed, a real
+  voice, face in step), Gemini's answer to the new prompt, slides.
+  NEXT: his phone test of 0.27; then slides.
   HIS ASK (2026-12-11, later): "add it as on the desktop" = the title on the
   cover. 0.26 = 15d7cd0 on main: film.title written on the card with the
   desktop's cover.compose numbers (bottom, 17 % start, 6 % steps, <=3 lines,

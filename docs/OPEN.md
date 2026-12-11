@@ -300,6 +300,17 @@ section with the commit id -- do not delete it.
   passed: film 4,960,947 B, 21.2 s. v0.24 targets dd9d89b, QuickFilm.apk
   8,489,757 B (API). v0.23 also released (6c1437f, same size). NEXT: his
   phone test (27 MB model download, ~9 s per photo, front person glides).
+  HIS ASK (2026-12-11, later): "add it as on the desktop" = the title on the
+  cover. 0.26 = 15d7cd0 on main: film.title written on the card with the
+  desktop's cover.compose numbers (bottom, 17 % start, 6 % steps, <=3 lines,
+  86 % wide, block <=30 %, margin 7 %, scrim 0.78/0.9, shadow 170), phone's
+  regular face (desktop: Segoe UI). Cover.layout/scrim PC-tested (PhotoT 69,
+  core 68, screens 162, all green). Measured once vs desktop, same font
+  DejaVu Sans, 3 titles: same size and line breaks, block top 0-3 px apart.
+  CI green (run 48823969495: build, smoke, release); v0.26 targets 15d7cd0,
+  QuickFilm.apk 8,493,853 B (API; same size as 0.25 by chance: sha256 and
+  classes.dex differ, measured). Not tested: the card drawn by the phone.
+  NEXT: his phone test (cover with title 2 s, then 0.23/0.24 2.5D checks).
   HIS ASK (2026-12-11): "a thumbnail in the front", his own vertical graphic,
   selectable like photos, as on the desktop; he tests 0.25 this evening.
   0.25 = c8fb3c7 on main: Cover on the Write page (Gallery cover / Take photo

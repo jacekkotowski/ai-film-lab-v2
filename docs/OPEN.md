@@ -300,6 +300,15 @@ section with the commit id -- do not delete it.
   passed: film 4,960,947 B, 21.2 s. v0.24 targets dd9d89b, QuickFilm.apk
   8,489,757 B (API). v0.23 also released (6c1437f, same size). NEXT: his
   phone test (27 MB model download, ~9 s per photo, front person glides).
+  HIS ASK (2026-12-11): "a thumbnail in the front", his own vertical graphic,
+  selectable like photos, as on the desktop; he tests 0.25 this evening.
+  0.25 = c8fb3c7 on main: Cover on the Write page (Gallery cover / Take photo
+  cover / No cover), film.cover, the picture films/<film>/cover/photo.jpg;
+  the film opens on it for 2.0 s (desktop s00: 2.0, static), whole 9:16,
+  flat, music under it. NO TITLE written on it (desktop writes one) -- my
+  choice, named to him. PC suite green (PhotoT 61, core 68, screens 162).
+  Not tested: Maker drawing the card (smoke picks no cover), his phone.
+  CI run 48729114560.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

@@ -308,7 +308,10 @@ section with the commit id -- do not delete it.
   flat, music under it. NO TITLE written on it (desktop writes one) -- my
   choice, named to him. PC suite green (PhotoT 61, core 68, screens 162).
   Not tested: Maker drawing the card (smoke picks no cover), his phone.
-  CI run 48729114560.
+  CI green (run 48729114560: build, smoke on the first run, release);
+  v0.25 targets c8fb3c7, QuickFilm.apk 8,493,853 B (API). NEXT: his phone
+  test this evening (cover 2 s, then the 0.23/0.24 2.5D checks); title on
+  the cover only if he asks.
   Plan for slides 0.14-0.16 approved (templates: title, points, number, code
   A|B, chart, diagram; manim-web PNG per step; Sonnet simple, Opus hard).
   0.13 released (8,444,562 B). HIS REPORT: no Settings, no key field on his

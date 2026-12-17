@@ -357,7 +357,9 @@ section with the commit id -- do not delete it.
   measured: phone speed of base; word times on his voice (Polish names may misalign).
   The midnight restart he asked for could NOT be scheduled: this session is at
   lineage depth 8 (send_later and create_session refused), so he starts the next one.
-  NEXT: CI of 5414da8 -> release v0.29.1; his phone test; then 0.30 two columns + pan
+  CI run 50180921133 green (build, smoke, release); v0.29.1 targets 5414da8,
+  QuickFilm.apk 7,682,559 B (API). NOT on his phone yet.
+  NEXT: his phone test of 0.29.1; then 0.30 two columns + pan
   (cross word from the word times), 0.31 face focus.
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0

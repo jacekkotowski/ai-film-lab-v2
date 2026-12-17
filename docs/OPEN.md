@@ -329,6 +329,20 @@ section with the commit id -- do not delete it.
   slides 82, depth 8). CI run 50129731822 green (build, smoke with "Slide 1",
   release); v0.28 targets a97c864, QuickFilm.apk 7,670,200 B (API; 823,653 B
   smaller than 0.27, reasoned: manim-web gone). NOT tested on a phone.
+  HIS TEST of 0.28 (2026-12-17 evening, his words): "voice is crisp and excellent"
+  (the 0.27 speed-up). Division into sections (AI Write) NOT tested yet. He asked to
+  go on with Whisper.
+  0.29 = a380eed on main: Whisper step 0 = Settings > Whisper test (whisper.html,
+  js/core/whisper.js): Get tiny (43 MB) / base (79 MB), pick a take, Test = Align (his
+  text, one decoder pass) + Transcribe (greedy), seconds per minute and word starts,
+  Save and share (JSON + take at 16 kHz). Mel, BPE, decoding, DTW written by hand (no
+  transformers.js). PC-MEASURED (docs/tech/whisper-onnx.md): vs faster-whisper small
+  on 64 s of LibriSpeech, snapped to pauses: base median 0.02 s p90 0.08; tiny median
+  0.12 p90 0.22; Align as good as Transcribe in median/p90 (a few more >0.2 s: 8 vs
+  4 of ~135) and 3-5x faster. PC suite green (whisper 12, screens 172). NOT measured:
+  phone speed. NEXT: his phone run (Test tiny and base on one take, Save and share,
+  send the file); then decide tiny/base and Align/Transcribe, and build 0.29 proper
+  (steps on his words, captions).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

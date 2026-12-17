@@ -339,8 +339,9 @@ section with the commit id -- do not delete it.
   transformers.js). PC-MEASURED (docs/tech/whisper-onnx.md): vs faster-whisper small
   on 64 s of LibriSpeech, snapped to pauses: base median 0.02 s p90 0.08; tiny median
   0.12 p90 0.22; Align as good as Transcribe in median/p90 (a few more >0.2 s: 8 vs
-  4 of ~135) and 3-5x faster. PC suite green (whisper 12, screens 172). NOT measured:
-  phone speed. NEXT: his phone run (Test tiny and base on one take, Save and share,
+  4 of ~135) and 3-5x faster. PC suite green (whisper 12, screens 172). CI run
+  50146241094 green; v0.29 targets a380eed, QuickFilm.apk 7,682,698 B (API). NOT
+  measured: phone speed. NEXT: his phone run (Test tiny and base on one take, Save and share,
   send the file); then decide tiny/base and Align/Transcribe, and build 0.29 proper
   (steps on his words, captions).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).

@@ -326,9 +326,9 @@ section with the commit id -- do not delete it.
   opens the panel (a panel, not the separate page the plan said: less code);
   manim-web removed (Canvas vs manim mean difference 0.06-0.56 of 255, measured
   at c13a748). PC suite green (Java 98/66/76/53/69, js 78, screens 165, record 41,
-  slides 82, depth 8). CI run 50129731822 RUNNING when the session ended: check it
-  (green = v0.28 released) and the asset size by the API before any link.
-  Smoke now taps "Slide 1" before "Slide of section 1". NOT tested on a phone.
+  slides 82, depth 8). CI run 50129731822 green (build, smoke with "Slide 1",
+  release); v0.28 targets a97c864, QuickFilm.apk 7,670,200 B (API; 823,653 B
+  smaller than 0.27, reasoned: manim-web gone). NOT tested on a phone.
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

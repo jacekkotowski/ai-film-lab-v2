@@ -1,0 +1,8 @@
+# docs/tech — facts read from the web, kept so no session fetches them again
+
+One file per library or API: the call, the version, the trap, where it was read
+and when. Newest facts at the top of each file.
+
+| file | what | used by |
+|---|---|---|
+| [android-facedetector.md](android-facedetector.md) | `android.media.FaceDetector`: faces in a photo with no library | QuickFilm 0.31 (photo focus), planned |

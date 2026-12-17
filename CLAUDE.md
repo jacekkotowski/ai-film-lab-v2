@@ -33,8 +33,12 @@ details. **This file wins where they disagree.**
    then qmd, then `git log`. Say what you found.
 6. **Plain commands from the repo root**, as listed below; files with the
    Write/Edit tools. No `cd … &&`, no `VAR=` prefixes, no heredocs.
-7. **Build nothing I did not ask for** — no new tool, skill or document. If
-   something comes up twice, propose it in one line.
+7. **Build nothing I did not ask for** — no new tool or skill. If something
+   comes up twice, propose it in one line. **Documenting is not building:**
+   what you learned from the web (the call, the version, the trap) goes in
+   `docs/tech/<library>.md`, listed in `docs/tech/README.md`, so no session
+   fetches it again; what you did goes in `docs/OPEN.md` (2026-12-17: this
+   rule said "no document", and a web fact was nearly lost).
 8. **Session start:** read `docs/OPEN.md` (all three stages,
    there), the memory index and `git log --oneline -5`; your first answer
    says what you read. **One Claude session at a time** in this repo (two

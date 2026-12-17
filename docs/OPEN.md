@@ -344,6 +344,21 @@ section with the commit id -- do not delete it.
   measured: phone speed. NEXT: his phone run (Test tiny and base on one take, Save and share,
   send the file); then decide tiny/base and Align/Transcribe, and build 0.29 proper
   (steps on his words, captions).
+  HIS DECISION 2026-12-17 (later): no phone test; "use the regular model" = Whisper
+  base, Align (his text), on my recommendation from the PC numbers. 0.29.1 = 5414da8
+  on main (v0.29 tag was taken): Make film first runs base/align once per take+text
+  (write.js timeWords, 79.4 MB download once), saves words-takeN.json (Words.java,
+  bridge wordsState/wordsSave); Maker snaps starts to pauses (snap_to_pauses, Tighten's
+  detector at 0.2 s), maps them through Tighten cuts and Speed 1.25, captions on the
+  word times (Captions.timed), slide steps on each step's first words (Words.find,
+  3/2/1 words); not found -> letters + a note under the made film (onMake notes).
+  Test page removed. PC suite green (WordsT 32 new, screens 176). Android code
+  (Maker, MainActivity) NOT compiled here (no SDK): CI is its first build. NOT
+  measured: phone speed of base; word times on his voice (Polish names may misalign).
+  The midnight restart he asked for could NOT be scheduled: this session is at
+  lineage depth 8 (send_later and create_session refused), so he starts the next one.
+  NEXT: CI of 5414da8 -> release v0.29.1; his phone test; then 0.30 two columns + pan
+  (cross word from the word times), 0.31 face focus.
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

@@ -384,6 +384,27 @@ section with the commit id -- do not delete it.
   0.30, sha256 96dd1cdc... differs). NOT on a phone: FaceDetector, focus speed, the pan.
   NEXT: his phone test of 0.29.1-0.31 (Whisper time per section; captions/steps on words;
   a code slide with an empty line between his A and B sentences; a photo with a face).
+  HIS PHONE TEST (2026-12-18, his words): "The Points were well synchronized. And 2.5d
+  works well too." = slide steps on his words (0.29.1) and 2.5D seen working by him. NOT yet
+  reported: a code board (0.30), a photo with a face (0.31).
+  HIS FAULT (2026-12-18): points typed only on Slide > Points, section text empty -> the
+  prompter was empty. 0.31.1 = 3fe954c: film.js spoken(s) (his text, else his slide's words:
+  points, title+subtitle, number+caption, chart lines) for the prompter, Whisper and Make
+  film. CI run 50338971867 FAILED (smoke), NOT released. Causes, from the log: run 1 =
+  Whisper aligned the 6 point words to the emulator's SILENT take, steps at frames
+  [0, 10, 133, 134] of 135 (a real fault: Words.timed only checked the word count); run 2 =
+  smoke typed the points into the outro ("And this is the outFirst"): it took "the 4th
+  text field on screen" and the title had scrolled off the top (a smoke-script fault).
+  HIS ASK (2026-12-18): reorder sections with a finger, swipe right to remove (neon red,
+  asks). 0.32 = 83c7150 on main = 0.31.1 + fingers (write.js fingers: header drag, card
+  floats; swipe past 0.35 of width asks; no up/down/remove buttons) + Words.onSpeech (word
+  times used only if >half the words sit within 0.2 s of Captions.speech of the take; else
+  letters + a note) + smoke finds the points field by resource-id sl1-points and fails if
+  they land in another field. PC suite green (WordsT 41, screens 181/181 with CDP mouse
+  drags/swipes). NOT on a phone: finger drag/swipe on a real touch screen.
+  HIS QUESTION (2026-12-18): the desktop lights the word being spoken (render.py lit_word,
+  CAPTION_LIT 255,210,60). Proposed as 0.33: per-word times exist since 0.29.1; needs the
+  lit index per frame and the caption bitmap redrawn when it changes.
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

@@ -431,6 +431,21 @@ section with the commit id -- do not delete it.
   away" -> docs/plans/2026-12-18/PLAN-quickfilm-declutter.md (mockup, the measured keyboard
   jump: 178 px when the keyboard closes on the outro; typing moves nothing). He said
   "Build all of it as 0.35". NEXT: 0.35 in a new session (this one too long).
+  0.34 CI run 50390306109 FAILED, NOT released (no v0.34). From the job log: run 1, the app
+  process was gone right after "QF film created" (Write never showed, the launcher was on screen,
+  no FATAL EXCEPTION in logcat); run 2, points in their field, voice and camera takes played, then
+  the emulator went offline at 21:30:11 ("device offline", then "not found" for 26 min). The
+  logcat artifact could not be fetched here (its blob host is not allowed). Cause of run 1 NOT known.
+  0.35 = da4d9c4 on apk-quickfilm main (contains 0.34): the whole declutter plan, sections 1-5.
+  Write: no Save (saved 0.8 s after a change, slides drawn then), top bar ‹ Films / title /
+  Saved ✓ / seconds bar / "N of M recorded", settings folded in one line, Make film fixed at the
+  bottom with "N sections not recorded", 60vh room under the last card, scroll-margin-top, "Done N".
+  Cards: Record red until a take, "✓ take N" / "not recorded", Slide N + kind + thumb; camera only
+  on Record. Record: round Start take, ⟲ Again, Next › (location.replace), chips. Films: tap opens,
+  swipe right deletes (asks). smoke.sh: intro/outro by id sec-0/sec-2, nothing tapped behind b-make.
+  PC suite green: screens 184/184 (keyboard closing on the outro: 0 px; 293 px with the room
+  removed, so the check catches it), record 62/62, slides 89/89. CI run 50397429046 started.
+  NOT on a phone: all of 0.35 (touch swipe on Films, the real keyboard, the round button).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

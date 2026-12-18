@@ -361,6 +361,29 @@ section with the commit id -- do not delete it.
   QuickFilm.apk 7,682,559 B (API). NOT on his phone yet.
   NEXT: his phone test of 0.29.1; then 0.30 two columns + pan
   (cross word from the word times), 0.31 face focus.
+  2026-12-18: no test report of 0.29.1 was in the repos or issues; went on with 0.30/0.31.
+  0.30 = 0f53844 on main: a code slide is ONE 2160x1920 board (A left column, B right,
+  frame margins each, one mono size, same top); Maker pans it with the desktop's columns
+  move (Moves.columns: 0.375 held per column, 4 % tighter, opening to one column; with a
+  cross a 2.0 s pan centred on it). Cross = first word of his part about B: his text split
+  at the `cross` word, else at his EMPTY LINE (slide.json `parts`; my reading of plan §3),
+  timed by Whisper (Slides.crossAt), else letters (named under the film), else the clock.
+  NOT the desktop: the cross is kept 2.0 s from either end (each column held whole >= 1 s);
+  a section < 4 s goes by the clock. PC suite green (T 101, PhotoT 80, WordsT 36, slides
+  93, screens 176). CI run 50185197886 green (emulator run 1 went offline 3 min in, before
+  any film; the retry passed: film 17.3 s decoded); v0.30 targets 0f53844, QuickFilm.apk
+  7,686,655 B (API, sha256 09d3a7e4...). Smoke draws no code board: the pan is PC-tested only.
+  0.31 = d9d298d on main: each photo's focus (Maker.focusOf): largest face's eye midpoint
+  (android.media.FaceDetector, 900 wide, RGB_565), else Focus.detail = ingest.find_focus
+  step for step, MEASURED equal to the desktop (OpenCV 4.14) to 6 decimals on 4 synthetic
+  pictures (docs/tech/opencv-find-focus.md); 0.7-1.3 s per 900x1600 photo on the cloud PC.
+  Moves.window(.., fx, fy) = windows_for for a still (start 0.35 of the way, push to 0.85);
+  Parallax.frame/atFocus read it; rise and cover unchanged; focus in the middle = the old
+  moves exactly (tested). PC suite green (PhotoT 91). CI run 50192606904 green (smoke first
+  try; it has no photo); v0.31 targets d9d298d, QuickFilm.apk 7,686,655 B (API; same size as
+  0.30, sha256 96dd1cdc... differs). NOT on a phone: FaceDetector, focus speed, the pan.
+  NEXT: his phone test of 0.29.1-0.31 (Whisper time per section; captions/steps on words;
+  a code slide with an empty line between his A and B sentences; a photo with a face).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

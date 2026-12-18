@@ -24,8 +24,12 @@ int n = fd.findFaces(bitmap, faces);   // faces[0..n-1]
   which is about the eye line, so the eye midpoint is the same focus.
 - Run it on a small copy (the desktop resizes to 900 px wide) off the UI thread.
 
-## Plan
+## Used (2026-12-18)
 
-QuickFilm 0.31 (`docs/plans/2026-12-17/PLAN-quickfilm-slides.md` §4): the
-largest face's eye midpoint is the photo's focus; no face -> the desktop's
-detail energy.
+QuickFilm 0.31 (apk-quickfilm d9d298d, `Maker.focusOf`): the photo scaled to
+at most 900 wide with the width made even (`Bitmap.createScaledBitmap`, then
+`copy(RGB_565)`), `new FaceDetector(w, h, 8)`; the face with the largest
+`eyesDistance()` wins, its `getMidPoint` is the focus (`Focus.fromFaces`). No
+face -> the desktop's detail energy (`Focus.detail`, see opencv-find-focus.md).
+Compiled by CI; NOT run on a phone yet (no face found or wrong point would show
+only in his films and in logcat `QF focus`).

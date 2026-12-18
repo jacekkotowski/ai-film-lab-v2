@@ -456,6 +456,14 @@ section with the commit id -- do not delete it.
   find_* should also ignore nodes above the bottom of resource-id "recd" (as it ignores those
   behind b-make). Also run 2: "Close player" not found once after the outro take (not fatal).
   NOT on a phone: all of 0.35 (touch swipe on Films, the real keyboard, the round button).
+  SMOKE FIX (his ask, 2026-12-18): apk-quickfilm e9c2adc, tests/smoke.sh only: find_text/find_id
+  ignore nodes under the Write top bar (bottom of allow/recd, else title/status, + that node's
+  height); find_text says "up" and tap_text scrolls down for it. versionName unchanged, no release
+  (v0.35 still latest). CI run 50404518304 green (build, smoke, release step skipped by "already
+  released"): smoke passed on its first run, one emulator step, 4 takes played, film 3,718,148 B,
+  14.63 s, ffmpeg decodes it all, caption, slide-step and upright checks passed; no "Could not
+  find" and no "Close player" miss in the log. One green run only: the fix itself is not seen
+  firing (the log does not say whether "up" happened).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

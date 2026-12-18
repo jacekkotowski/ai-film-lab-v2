@@ -418,6 +418,11 @@ section with the commit id -- do not delete it.
   c0b7338a... NOT on a phone: the lit word is drawn only with Whisper times, which the
   emulator's silent take never has, so the drawing is untested anywhere.
   NEXT: his phone test of 0.32 (finger drag/swipe) and 0.33 (the lit word).
+  HIS PHONE TEST (2026-12-18, his words after v0.33): "It works." NOT yet reported
+  separately: code board (0.30), face focus (0.31).
+  LEFT FROM THE PLANS (grep of apk-quickfilm, 2026-12-18): "from YouTube link" (plan step 4),
+  background blur (step 5), per-section hold longer/shorter (screen 4 "Look"), the v1 test
+  (a 1-minute film on the phone, offline, under 15 minutes, never measured).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

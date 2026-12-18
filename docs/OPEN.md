@@ -444,7 +444,15 @@ section with the commit id -- do not delete it.
   on Record. Record: round Start take, ⟲ Again, Next › (location.replace), chips. Films: tap opens,
   swipe right deletes (asks). smoke.sh: intro/outro by id sec-0/sec-2, nothing tapped behind b-make.
   PC suite green: screens 184/184 (keyboard closing on the outro: 0 px; 293 px with the room
-  removed, so the check catches it), record 62/62, slides 89/89. CI run 50397429046 started.
+  removed, so the check catches it), record 62/62, slides 89/89.
+  0.35 RELEASED: CI run 50397429046 green on the smoke RETRY; v0.35 targets da4d9c4,
+  QuickFilm.apk 7,694,847 B (API). Run 2: 4 takes played, film 4,343,483 B, 17.8 s, ffmpeg decodes
+  it all, caption and slide checks passed. Run 1 FAILED, cause from the log: "Record 1" was tapped
+  (found) but the page stayed on Write; the dump after it shows the page scrolled so section 1 sat
+  BEHIND the sticky top bar (Slide 1 at y 24-38, top bar to y 81): smoke counts a node under the
+  top bar as on screen and the tap hit the bar (reasoned from the dump, not seen). NEXT: smoke.sh
+  find_* should also ignore nodes above the bottom of resource-id "recd" (as it ignores those
+  behind b-make). Also run 2: "Close player" not found once after the outro take (not fatal).
   NOT on a phone: all of 0.35 (touch swipe on Films, the real keyboard, the round button).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0

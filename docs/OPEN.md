@@ -405,6 +405,19 @@ section with the commit id -- do not delete it.
   HIS QUESTION (2026-12-18): the desktop lights the word being spoken (render.py lit_word,
   CAPTION_LIT 255,210,60). Proposed as 0.33: per-word times exist since 0.29.1; needs the
   lit index per frame and the caption bitmap redrawn when it changes.
+  0.32 RELEASED: CI run 50344645060 green (smoke run 1 failed: points typed into the outro
+  again, caught by the new check, the resource-id not found; the retry passed, steps by
+  letters on the silent take [0, 10, 44, 90] of 136 = the guard works); v0.32 targets
+  83c7150, QuickFilm.apk 7,690,751 B.
+  HIS ASK: the lit word as 0.33. 0.33 = 680b562 + dc51570 on main: Captions.Cap.words (word
+  starts on Whisper captions), Captions.lit = render.lit_word, Maker.caption redraws on a
+  new lit word, the word in 255,210,60 (ForegroundColorSpan); letters captions light
+  nothing. Smoke: the points field = by resource-id, else the field above the outro's.
+  PC suite green (WordsT 49). CI run 50349763682 green, smoke on the FIRST try ("The points
+  are in their field"); v0.33 targets dc51570, QuickFilm.apk 7,690,751 B, sha256
+  c0b7338a... NOT on a phone: the lit word is drawn only with Whisper times, which the
+  emulator's silent take never has, so the drawing is untested anywhere.
+  NEXT: his phone test of 0.32 (finger drag/swipe) and 0.33 (the lit word).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

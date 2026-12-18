@@ -431,7 +431,9 @@ section with the commit id -- do not delete it.
   away" -> docs/plans/2026-12-18/PLAN-quickfilm-declutter.md (mockup, the measured keyboard
   jump: 178 px when the keyboard closes on the outro; typing moves nothing). He said
   "Build all of it as 0.35". NEXT: 0.35 in a new session (this one too long).
-  0.34 CI run 50390306109 FAILED, NOT released (no v0.34). From the job log: run 1, the app
+  0.34 CI run 50390306109 attempt 1 FAILED; the parent session re-ran it, attempt 2 GREEN, v0.34
+  published 22:13 UTC (targets 3354896, QuickFilm.apk 7,690,751 B, API); v0.35 published after it
+  (22:25) and is the latest release (API). Attempt 1, from the job log: run 1, the app
   process was gone right after "QF film created" (Write never showed, the launcher was on screen,
   no FATAL EXCEPTION in logcat); run 2, points in their field, voice and camera takes played, then
   the emulator went offline at 21:30:11 ("device offline", then "not found" for 26 min). The

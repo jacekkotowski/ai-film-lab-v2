@@ -423,6 +423,14 @@ section with the commit id -- do not delete it.
   LEFT FROM THE PLANS (grep of apk-quickfilm, 2026-12-18): "from YouTube link" (plan step 4),
   background blur (step 5), per-section hold longer/shorter (screen 4 "Look"), the v1 test
   (a 1-minute film on the phone, offline, under 15 minutes, never measured).
+  0.34 = 3354896 on main (his yes): title rule (film.js slideOf(s, film): first middle
+  section, one line <= 8 words, no other kind -> Auto title; not when the cover is on and
+  the line is the film's title; code never picked automatically). PC suite green (js 88,
+  slides 94). CI run 50390306109: build green, smoke still running at 21:23 UTC.
+  HIS ASK (2026-12-18): declutter as a UI designer + "an edited section must not scroll
+  away" -> docs/plans/2026-12-18/PLAN-quickfilm-declutter.md (mockup, the measured keyboard
+  jump: 178 px when the keyboard closes on the outro; typing moves nothing). He said
+  "Build all of it as 0.35". NEXT: 0.35 in a new session (this one too long).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

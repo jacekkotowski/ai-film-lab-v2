@@ -25,8 +25,9 @@ section with the commit id -- do not delete it.
   Start right of #2/#3, no visible #1 #2 #3, less padding (3 cards 450 px high,
   was 690); panel buttons 48 px; Previous/Next column removed. Tests: 628 core,
   132 gesture, 47 md, 34 desktop-Chromium page checks (script in the session's
-  scratchpad, not in the repo). CI for 27ba772 was running when this was
-  written; release beta2 only after it is green.
+  scratchpad, not in the repo). CI green for 27ba772 (run 50516205708);
+  released v0.5.0-beta2 = 27ba772 (APK 132,102 B, the same size as beta1 but
+  another file: sha256 3b635717... vs 14185fd4...). README links beta2.
   NOT CHECKED ON A PHONE: the widget (0.4.0-beta1), notes with the keyboard
   open, paste from the phone's clipboard, TalkBack. MEMORY: the cloud session
   has no memory folder (his ~/.claude is on his computer and a hidden folder

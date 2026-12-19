@@ -6,6 +6,34 @@ names its stage. An entry stays until it is measured or fixed AND Jacek
 has seen it work in a real render. When fixed: move it to the bottom
 section with the commit id -- do not delete it.
 
+- 2026-12-19 [all] Phone app Little Kanban (repo jacekkotowski/apk-kanban, its own
+  CLAUDE.md and PLAN.md; attached to this session with add_repo, push). Kanban
+  plus focus timer for one person. NEW FIRST RULE in its CLAUDE.md (his words):
+  "lean as possible"; an addition only closes a gap found on the phone; no new
+  screens, settings, permissions, streaks, reminders, tags, due dates, sync.
+  Done today (all on apk-kanban main, branch claude/lucid-ride-xfbthf):
+  PLAN 13 + phase H = notes in Markdown (md.js, tests/md.js), released
+  v0.5.0-beta1 = 298e655 (APK 132,102 B, CI green, signed with the release key).
+  The emulator note step failed twice (wrong card: the steps carry the family
+  name "Smoke test card"; empty fields are not in uiautomator dumps; Close
+  hidden by the keyboard), fixed in tests/smoke.sh only (b277beb, 298e655:
+  parent matched by "#N, Smoke test card, in", Tab x3 to the note, Escape
+  closes). HIS FIRST TRY of beta1 -> PLAN 14 + 0.5.0-beta2 = 27ba772: the whole
+  note folds under its triangle; a long paste into an add field gives title +
+  note (Capture: first line, over 80 chars cut at a space + "…", the note keeps
+  the whole line; Share the same); Doing: one blue Start (48 px, was 64), small
+  Start right of #2/#3, no visible #1 #2 #3, less padding (3 cards 450 px high,
+  was 690); panel buttons 48 px; Previous/Next column removed. Tests: 628 core,
+  132 gesture, 47 md, 34 desktop-Chromium page checks (script in the session's
+  scratchpad, not in the repo). CI for 27ba772 was running when this was
+  written; release beta2 only after it is green.
+  NOT CHECKED ON A PHONE: the widget (0.4.0-beta1), notes with the keyboard
+  open, paste from the phone's clipboard, TalkBack. MEMORY: the cloud session
+  has no memory folder (his ~/.claude is on his computer and a hidden folder
+  cannot be attached), so this entry and apk-kanban PLAN.md 13-14 are the record.
+  Coaching given in chat (no code): Doing WIP 3, first 10-minute step, answer
+  "What did you do?", families as life areas, weekly review on Sundays.
+
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch
   claude/desktop-android-video-app-23d5j6, NOT on main). Step 0 (e), depth per

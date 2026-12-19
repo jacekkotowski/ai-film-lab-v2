@@ -27,7 +27,10 @@ section with the commit id -- do not delete it.
   132 gesture, 47 md, 34 desktop-Chromium page checks (script in the session's
   scratchpad, not in the repo). CI green for 27ba772 (run 50516205708);
   released v0.5.0-beta2 = 27ba772 (APK 132,102 B, the same size as beta1 but
-  another file: sha256 3b635717... vs 14185fd4...). README links beta2.
+  another file: sha256 3b635717... vs 14185fd4...). THEN he said "Raise it now"
+  (before his phone test): v0.5.0 = 576d1f0 = beta2's code, versionCode 18,
+  CI green (run 50535460993), release run green, APK 132,102 B, sha256
+  b10ab18c..., marked latest. README links v0.5.0 (commit after the release).
   NOT CHECKED ON A PHONE: the widget (0.4.0-beta1), notes with the keyboard
   open, paste from the phone's clipboard, TalkBack. MEMORY: the cloud session
   has no memory folder (his ~/.claude is on his computer and a hidden folder

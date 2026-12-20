@@ -552,9 +552,11 @@ section with the commit id -- do not delete it.
   That run FAILED: "The app crashed" was uiautomator's own crash (thread UiAutomation, PID
   4703, Bad file descriptor), the app (3541) ran on, all film/slide checks passed. Fix
   a125f8f (smoke.sh only): only "Process: pl.quickfilm" under FATAL EXCEPTION fails; others
-  are named. CI of a125f8f: see the next session (it releases v0.39 when green).
-  NEXT (new session): 1. CI of a125f8f -> v0.39 link with size from the API (rule 15), or
-  the cause; 2. tell him way A's numbers (above) and ask way A or B (plan §4); 3. then plan
+  are named. CI run 50658013444 green (build, smoke first run, release; no other crash this
+  time; way A again 4,661,661 B / 1,543 ms and 5,600,850 B / 1,431 ms). 0.39 RELEASED: v0.39
+  targets a125f8f, QuickFilm.apk 7,703,177 B (API). NOT on a phone.
+  NEXT (new session): 1. (done: v0.39 link given); 2. his answer on way A or B (plan §4),
+  numbers above, asked 2026-12-20; 3. then plan
   §2-3 (prompts/scene.md, schema, checks, ☢️ Slides) as 0.40 on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel

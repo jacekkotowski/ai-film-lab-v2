@@ -121,7 +121,7 @@ text automatically (0.34: that text is what he reads aloud).
   (Whisper's word time, else letters); the meaning line muted under the card;
   line numbers grey. Token colours (keywords, strings, numbers, comments) by a
   small rule tokenizer for R, Python, Power Query M and Excel formulas — new, not
-  on the desktop; his yes needed.
+  on the desktop. **HIS YES (2026-12-20): "Yes colour the code".**
 
 ## Order (each a version, each on his yes)
 - **Step 0:** kit.js + frame rules + three recipes (T02 share, T05 A vs B, T07

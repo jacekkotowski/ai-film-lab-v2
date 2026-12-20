@@ -484,8 +484,14 @@ section with the commit id -- do not delete it.
   the cross word, the talked-about line on an amber bar, each line on its word, a muted
   meaning line; NO token colouring found on the desktop. Proposed: a code box in the
   slide panel; rules when it fits, Gemini (columns prompt) when not; token colours new.
-  NEXT: 0.36's CI result and release link (API, size; smoke was running at 14:05 UTC,
-  run 50633659021); his phone test of 0.36; his word on the slides plan (§1-5).
+  HIS YES (2026-12-20): "Yes colour the code" = token colours on code slides (plan §5).
+  0.36 CI run 50633659021 at 14:06 UTC: build green; smoke "Emulator run 1" ended (the step
+  shows success, but "run 2 (retry once)" started 14:05, so run 1 most likely failed: read
+  its log when the job ends); release not made yet.
+  NEXT (new session): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
+  API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
+  formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the
+  rest of the slides plan (§1-4, §5's code box, cue words, amber bar, meaning line).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

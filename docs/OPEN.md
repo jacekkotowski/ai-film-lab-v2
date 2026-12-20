@@ -523,14 +523,39 @@ section with the commit id -- do not delete it.
   bar and behind b-make; 6 swipes up): NOT known, the logcat/screenshots artifact cannot be
   fetched here (blob host blocked). The fallback "field above the outro" is wrong now (it
   finds the title): remove it.
-  NEXT (new session): 1. make smoke find sl1-points (read smoke.sh find_id/lim/top_lim and the
-  0.35 Write layout: panel under the sticky top bar / behind the fixed dock), drop the
-  "above the outro" fallback, push, CI green -> v0.38 release link with size (rule 15);
-  2. slides plan, his yes 2026-12-20 ("Go on with the slides plan §1-4"): step 0 as 0.39 =
-  js/core/kit.js + frame rules (slides/aimanim/frame.py) + recipes T02, T05, T07
-  (slides/docs/patterns/tasks.md, kit.py), stills next to the desktop's scr-accuracy /
-  scr-cost, frames-per-step size/time measured on the emulator (way A, §4). Then §2-3
-  (prompts/scene.md, checks, ☢️ Slides) each a version on his yes.
+  SMOKE FIX 2 (2026-12-20, apk-quickfilm b800489, smoke.sh only): cause MEASURED in the job
+  log (the Actions logs API answers here; artifacts still not): the fallback typed into the
+  title, so the dump's only text fields were title + outro: sl1-points was ABOVE the screen
+  (uiautomator dumps only visible nodes) and the old loop only scrolled down. seek_id
+  scrolls up once sec-2 was seen or the field is under the top bar, else down, short slow
+  swipes; fallback find_above removed. PC dry run with a fake adb page: found from 7
+  positions. CI run 50652846844 green (build, smoke FIRST run "The points are in their
+  field", release). 0.38 RELEASED: v0.38 targets b800489, QuickFilm.apk 7,698,943 B (API;
+  same size as v0.37 by chance, sha256 74267609... vs 5f3dca46..., API digests). NOT on a phone.
+  0.39 = apk-quickfilm 739a215 (slides plan step 0, his yes): js/core/kit.js (frame.py rules,
+  kit names: text/title/fits/wrap/row_step/columns/pitch_for/grid_points/dots/people/line/
+  arc/arrow, problems = frame check in words; NOT ported: box, ring, strike, card, keys,
+  code, man, compass, map, kit.check overlaps) + js/core/recipes.js (T02, T05, T07).
+  No page uses them. Font: 1.657 px a desktop point, MEASURED on the desktop stills rendered
+  here (Linux Manim 0.21, DejaVu Serif; "healthy pregnancies" at 56 = 956 px); stack
+  "DejaVu Serif", "Noto Serif", serif. PC suite green, kit_test 38/38 (new).
+  Stills (PC, headless Chrome): scr-accuracy redrawn matches (same 134x75 grid, the 20
+  cases of seed 21 passed as places: no Mersenne Twister port, same gauges); scr-cost only
+  PARTLY (dots, not kit.people; no week timeline; the sum as a T07 chain with arrows).
+  Side by side: desktop | kit, files tests/out/kit-acc.png, kit-cost.png (not in git).
+  WAY A MEASURED on the emulator (CI run 50654965659, in the app's WebView over DevTools,
+  tests/kit_frames.py, a report only): population step (10,000 dots) 24 frames 1080x1920
+  PNG = 4,661,661 B (194 KB a frame), 1,773 ms to draw+encode (73 ms a frame); gauge step
+  5,600,850 B (233 KB a frame), 1,577 ms. Saving them through the bridge is NOT measured.
+  Kit font there: "healthy pregnancies" at 56 = 895 px (desktop 956: the emulator has no
+  DejaVu Serif, its serif is narrower, as reasoned). On this PC: 631 KB a frame, 40 ms.
+  That run FAILED: "The app crashed" was uiautomator's own crash (thread UiAutomation, PID
+  4703, Bad file descriptor), the app (3541) ran on, all film/slide checks passed. Fix
+  a125f8f (smoke.sh only): only "Process: pl.quickfilm" under FATAL EXCEPTION fails; others
+  are named. CI of a125f8f: see the next session (it releases v0.39 when green).
+  NEXT (new session): 1. CI of a125f8f -> v0.39 link with size from the API (rule 15), or
+  the cause; 2. tell him way A's numbers (above) and ask way A or B (plan §4); 3. then plan
+  §2-3 (prompts/scene.md, schema, checks, ☢️ Slides) as 0.40 on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

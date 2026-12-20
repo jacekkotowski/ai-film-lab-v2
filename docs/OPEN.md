@@ -502,7 +502,9 @@ section with the commit id -- do not delete it.
   CODE_COLORS kw #82aaff, str #c3e88d, num #f78c6c, com #8b9bb0, each >= 4.5 contrast on BG).
   PC suite green, slides_test 100/100 (+11, pixels of each colour on the board). 933775b went
   out without its release notes (my Write was refused); its CI run 50636549012 cancelled so
-  v0.37 is made from f980abf (run 50636573791). NOT on a phone.
+  v0.37 is made from f980abf. 0.37 RELEASED: run 50636573791 green (build, smoke on the FIRST
+  run, release); v0.37 targets f980abf, QuickFilm.apk 7,698,943 B (API), notes are 0.37's.
+  NOT on a phone. NEXT: his phone test of 0.36 + 0.37; his word on the rest of the slides plan.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

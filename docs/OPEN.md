@@ -504,7 +504,33 @@ section with the commit id -- do not delete it.
   out without its release notes (my Write was refused); its CI run 50636549012 cancelled so
   v0.37 is made from f980abf. 0.37 RELEASED: run 50636573791 green (build, smoke on the FIRST
   run, release); v0.37 targets f980abf, QuickFilm.apk 7,698,943 B (API), notes are 0.37's.
-  NOT on a phone. NEXT: his phone test of 0.36 + 0.37; his word on the rest of the slides plan.
+  NOT on a phone.
+  SMOKE FIX (his yes): apk-quickfilm 3b71b6f, smoke.sh only: the points count only in the field
+  with resource-id sl1-points; any other field fails and is named. CI run 50640707079 green
+  (smoke first run, "The points are in their field", slide 4 steps).
+  HIS PHONE (2026-12-20): a camera take, re-made with the newest app, kept a grunt + 2-3 s
+  of silence at its start. Cause (code): Tighten.ends took any sound >= 0.15 s for the first
+  word; camera pauses are kept whole. His choice "cut it". 0.38 = bd7f90e: a leading sound
+  < OPENER 0.5 s followed by >= GAP 1.0 s of silence is no first word (repeated; the last
+  sound kept); reasoned numbers. PC suite green, MixT 67/67 (+4). Tighten runs on every Make
+  film (no cache), so re-making his film applies it.
+  0.38 NOT RELEASED: CI run 50641512734 build green, smoke FAILED both runs, same fault as
+  0.36's run 1, now named by the new check: "The points field has no resource-id on screen:
+  the field above the outro's is used" -> "The points went into another text field (id
+  title)" -> "The film has no slide". 0.38 changes only Tighten (sound), so the fault is the
+  smoke's way to the points field, not 0.38 (reasoned). Twice in a row now: re-running will
+  likely not help. Why sl1-points is not found on screen (find_id ignores nodes under the top
+  bar and behind b-make; 6 swipes up): NOT known, the logcat/screenshots artifact cannot be
+  fetched here (blob host blocked). The fallback "field above the outro" is wrong now (it
+  finds the title): remove it.
+  NEXT (new session): 1. make smoke find sl1-points (read smoke.sh find_id/lim/top_lim and the
+  0.35 Write layout: panel under the sticky top bar / behind the fixed dock), drop the
+  "above the outro" fallback, push, CI green -> v0.38 release link with size (rule 15);
+  2. slides plan, his yes 2026-12-20 ("Go on with the slides plan §1-4"): step 0 as 0.39 =
+  js/core/kit.js + frame rules (slides/aimanim/frame.py) + recipes T02, T05, T07
+  (slides/docs/patterns/tasks.md, kit.py), stills next to the desktop's scr-accuracy /
+  scr-cost, frames-per-step size/time measured on the emulator (way A, §4). Then §2-3
+  (prompts/scene.md, checks, ☢️ Slides) each a version on his yes.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

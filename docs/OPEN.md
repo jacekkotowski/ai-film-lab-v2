@@ -488,7 +488,22 @@ section with the commit id -- do not delete it.
   0.36 CI run 50633659021 at 14:06 UTC: build green; smoke "Emulator run 1" ended (the step
   shows success, but "run 2 (retry once)" started 14:05, so run 1 most likely failed: read
   its log when the job ends); release not made yet.
-  NEXT (new session): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
+  0.36 RELEASED: run 50633659021 green on the smoke RETRY; v0.36 targets 9bd328c,
+  QuickFilm.apk 7,694,847 B (API; the same size as v0.35 by chance: sha256 and classes.dex
+  differ, measured). Run 1 FAILED, cause from the log: sl1-points not found by id in 6 swipes,
+  so the "field above the outro" fallback typed the points into the FILM TITLE (film saved as
+  "Untitled filFirst pointSecond pointThird pointm.mp4"); the points check passed it (it only
+  rejects Thank/intro), then "The film has no slide" failed the run. Why the id was not found:
+  not in the log. Proposed fix (smoke.sh only, not made): the points check accepts only the
+  EditText with resource-id sl1-points. Run 2 passed: film 4,432,490 B, 17.99 s, points slide
+  4 steps. Both runs: an intro take.mp4 gives ffmpeg "non monotonically increasing dts" (not
+  fatal; seen before?). NOT on a phone: 0.36.
+  0.37 = 933775b + f980abf (notes) on apk-quickfilm main: code colours (slides.js tokens/langOf,
+  CODE_COLORS kw #82aaff, str #c3e88d, num #f78c6c, com #8b9bb0, each >= 4.5 contrast on BG).
+  PC suite green, slides_test 100/100 (+11, pixels of each colour on the board). 933775b went
+  out without its release notes (my Write was refused); its CI run 50636549012 cancelled so
+  v0.37 is made from f980abf (run 50636573791). NOT on a phone.
+  OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the
   rest of the slides plan (§1-4, §5's code box, cue words, amber bar, meaning line).

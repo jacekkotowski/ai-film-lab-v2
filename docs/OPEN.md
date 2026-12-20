@@ -555,9 +555,27 @@ section with the commit id -- do not delete it.
   are named. CI run 50658013444 green (build, smoke first run, release; no other crash this
   time; way A again 4,661,661 B / 1,543 ms and 5,600,850 B / 1,431 ms). 0.39 RELEASED: v0.39
   targets a125f8f, QuickFilm.apk 7,703,177 B (API). NOT on a phone.
-  NEXT (new session): 1. (done: v0.39 link given); 2. his answer on way A or B (plan §4),
-  numbers above, asked 2026-12-20; 3. then plan
-  §2-3 (prompts/scene.md, schema, checks, ☢️ Slides) as 0.40 on his yes. Build nothing else.
+  HIS ANSWER (2026-12-20): way A (frames drawn by the page), after my recommendation (one
+  drawing code; the only measured way). Frames in the film NOT built yet: a later version.
+  0.40 = apk-quickfilm 61a5469 (plan §2-3, his yes): prompts/scene.md (new; ai-film-lab-v2 has
+  no prompts/ folder any more, measured with ls, so the README's "two copies" is one now),
+  Gemini.sceneRequest/sceneSchema/sceneAnswer (one request a film, a spec per middle section:
+  idea, recipe T02/T05/T07/none, params, numbers as formulas sum/difference/product/ratio/
+  percent/percent_of, one cue a step), js/core/scene.js (checks: numbers from his text or
+  computed, "10,000" read both ways; cues in his text in order; kit.problems; text overlaps;
+  at most 3 moving), ☢️ Slides on Write (per section idea, steps, stills, Accept/Reject slide
+  N), slide kind "scene" drawn by the kit (each step whole, texts = cues). Layout numbers of
+  mine, reasoned: T02 grid 6.8 (5.6 under a title) to -3.8 (-2.8 with a label at -3.55),
+  cases spread by Park-Miller seed 21 (NOT the desktop's Mersenne Twister), case dot = pitch
+  when n > 400; T07 rows from 6.2 (4.9 under a title); T05 0 decimals when both values whole.
+  PC suite green: scene_test 48/48 (new), AiT 88 (+12), screens_test 200 (+16), slides_test
+  103 (+3), the rest as before. Two scene_test inputs were wrong on my first run (a cue word
+  that his text repeats; 9 rows still fit), fixed in the test, not the code.
+  NOT tested: a phone, the real Gemini (made-up answers only), MainActivity's branch (CI).
+  CI run 50679872220 green (build, smoke, release). 0.40 RELEASED: v0.40 targets 61a5469,
+  QuickFilm.apk 7,715,603 B (API). Link given to him.
+  NEXT: his phone test of ☢️ Slides;
+  then way A's frames in the film, and more recipes, each on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

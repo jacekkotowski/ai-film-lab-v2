@@ -479,8 +479,13 @@ section with the commit id -- do not delete it.
   simple without AI, Gemini for the detailed ones -> docs/plans/2026-12-20/
   PLAN-quickfilm-idea-slides.md (Gemini writes a scene spec in a closed vocabulary, a JS
   Canvas kit with the desktop's recipes draws it, rules check it). Not built; his yes needed.
-  NEXT: 0.36's CI result and release link (API, size); his phone test of 0.36; his word
-  on the slides plan.
+  HIS QUESTION (2026-12-20): pasted code -> a slide, as on the desktop. Plan §5 added:
+  desktop = simplified (<= 18 chars, 3-6 lines, run on toy data), two columns panned on
+  the cross word, the talked-about line on an amber bar, each line on its word, a muted
+  meaning line; NO token colouring found on the desktop. Proposed: a code box in the
+  slide panel; rules when it fits, Gemini (columns prompt) when not; token colours new.
+  NEXT: 0.36's CI result and release link (API, size; smoke was running at 14:05 UTC,
+  run 50633659021); his phone test of 0.36; his word on the slides plan (§1-5).
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

@@ -83,6 +83,46 @@ frames between steps. Two ways:
   kit twice (JS for preview, Java for the film).
 A first; step 0 measures render time and size on the emulator (and his phone).
 
+## 5. Pasted code (his question, 2026-12-20)
+
+**What the desktop did** (read: skill `evidence-short` §5, `two-column-boards`,
+`slides/boards/pan_kit.py code()`, `aimanim/kit.py code()`):
+- **Simplified, and run:** at most 18 characters a line (measured: 18 Consolas
+  characters fill 8.0 units at MIN_FONT 56); one verb a line, the pipe ends a line,
+  arguments on their own lines, numbers right-aligned in a sum; 3–6 lines a slide;
+  plain-English names; tidyverse where it reads better, base R where shorter; no
+  package a viewer must look up. Run on toy data before it went on a slide.
+- **Two columns:** a 2160×1920 board, A left (the problem, the old way), B right
+  (the fix), the camera holds, pans 2.0 s on the cross word, holds (`columns`).
+- **The line he talks about highlighted:** `pan_kit.code(lines, hl=)` draws an amber
+  bar and tint behind the named lines; line numbers in grey; dark card.
+- **Each line appears on the word that names it**; what a line MEANS is a muted
+  line under the code, not a code comment.
+- Not found in the desktop code: colouring by token (keywords, strings, numbers).
+  `kit.code` and `pan_kit.code` draw every line in one colour (grep, 2026-12-20).
+
+**The phone today (0.30, 0.20):** a code slide is the 2160×1920 board, A and B in
+one colour, panned on the cross word; ☢️ Code asks Gemini (prompts/columns.md) for A,
+B (3–6 lines, ≤ 18 characters) and the cross word; Accept is closed while a line is
+too long or the cross word is not in his text. Code is never taken from his section
+text automatically (0.34: that text is what he reads aloud).
+
+**Proposed:**
+- **Paste code** in a section's slide panel (a code box), not in the narration.
+- **No AI when it already fits:** every line ≤ 18 characters and ≤ 6 lines a
+  column → A and B split at his empty line, as now.
+- **Gemini when it does not fit** (the columns prompt, extended): simplify to the
+  desktop rules above, keeping his names and numbers; every change listed in
+  `changed`; plus, per line, its cue word (copied from his narration) and a
+  meaning line of at most 6 words. Checks as now, plus: cue words in his text, in
+  order. The toy-data run is not possible on the phone: the slide says nothing
+  about running it.
+- **Rules draw it:** the line on its cue word fades in and gets the amber bar
+  (Whisper's word time, else letters); the meaning line muted under the card;
+  line numbers grey. Token colours (keywords, strings, numbers, comments) by a
+  small rule tokenizer for R, Python, Power Query M and Excel formulas — new, not
+  on the desktop; his yes needed.
+
 ## Order (each a version, each on his yes)
 - **Step 0:** kit.js + frame rules + three recipes (T02 share, T05 A vs B, T07
   calculation in steps) from hand-written specs; stills next to the desktop's

@@ -464,6 +464,23 @@ section with the commit id -- do not delete it.
   14.63 s, ffmpeg decodes it all, caption, slide-step and upright checks passed; no "Could not
   find" and no "Close player" miss in the log. One green run only: the fix itself is not seen
   firing (the log does not say whether "up" happened).
+  HIS PHONE TEST OF 0.35 (2026-12-19): a camera take that opened with silence kept it.
+  Cause (code): Tighten cut only pauses inside voice takes; camera takes and pauses at a
+  take's ends were never cut. HIS ASK: "cut silence wherever there is speech".
+  0.36 = 9bd328c on apk-quickfilm main: Tighten.ends (speech = a run of 0.15 s above the
+  quiet line, 0.2 s kept either side), both ends cut in every section with a take (camera
+  too, picture from Part.head in Maker.video); pauses inside a camera take still kept (my
+  reading, he was told; he may want them cut too). PC suite green (MixT 63, +10). CI run
+  50633659021: build green, smoke still running when this was written; release not yet
+  made (latest is v0.35). Artifact link given (zip 7,655,512 B). NOT on a phone.
+  IDEA, his "no need for now" (2026-12-20): Whisper drives the prompter live (lit word,
+  scroll). First step if ever: time one Whisper pass on his phone while recording.
+  HIS ASK (2026-12-20): slides that show his ideas, desktop-style (Manim/3b1b, skills);
+  simple without AI, Gemini for the detailed ones -> docs/plans/2026-12-20/
+  PLAN-quickfilm-idea-slides.md (Gemini writes a scene spec in a closed vocabulary, a JS
+  Canvas kit with the desktop's recipes draws it, rules check it). Not built; his yes needed.
+  NEXT: 0.36's CI result and release link (API, size); his phone test of 0.36; his word
+  on the slides plan.
   CLAUDE.md rule 7 changed on his word: documenting is not building (docs/tech/).
   NEXT: CI of a97c864; his phone test of 0.27 + 0.28; then 0.29 = Whisper step 0
   (tiny/base on his phone; also weigh a WhisperX-style forced alignment of his

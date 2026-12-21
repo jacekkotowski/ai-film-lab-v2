@@ -602,6 +602,26 @@ section with the commit id -- do not delete it.
   size as v0.41 by chance: digests 4672a7c4... vs 4d781f9d...). NOT on a phone.
   SMOKE FLAKES, 3 in 2 versions (0.41 run 1 app gone, 0.42 run 1 points field, run 2 emulator
   lost): if it goes on, look at seek_id's scroll and the app-gone case (his call; not built).
+  0.43 = 4d448b9: T12 a count becomes people (scr-cost: the n dots 0.03 as background, step 1
+  figures 0.26 at the same places, step 2 the k in ACCENT, a fraction at 0.5; 36 cols,
+  0.222 x 0.286; grown up to 4x for a few people, my number). kit.draw: a shape's `until` =
+  the step from which it is not drawn (the dots, the grey figures that turn); it goes at
+  once until way A. Spec n, k (fraction or computed), label. PC suite green: kit_test 60,
+  scene_test 75, slides_test 106, AiT 90. CI run 50708700286 green (smoke FIRST run).
+  0.43 RELEASED: v0.43 targets 4d448b9, QuickFilm.apk 7,719,699 B (API; 3rd equal size:
+  downloaded v0.41 and v0.43, MEASURED inside: recipes.js 6,148 vs 9,664 B, v0.43 has
+  "function T12", kit.js/scene.js/classes.dex differ; the equal size is padding, reasoned).
+  0.44 = cf34166: T10 a sequence in time (scr-cost's week(): dot 0.09 ACCENT on a DIM 5 line
+  at x -3.6, label left at x -3.1 0.3 under; to scale, by default the closest two events one
+  row_step apart). Spec times (his, rising), labels (one a time). PC suite green: kit_test 66,
+  scene_test 85, AiT 91, slides_test 107. Still looked at: weeks 15 and 17 sit one row apart
+  (tight, as the desktop's 0.41/week), the frame below is empty: a larger scale would be my
+  invention, so NOT done (his call). CI run 50710191656 green on the RETRY: run 1 lost the
+  emulator again ("device 'emulator-5554' not found" from 02:25, points were in their field);
+  run 2 all checks. 0.44 RELEASED: v0.44 targets cf34166, QuickFilm.apk 7,723,795 B (API).
+  NOT on a phone; NOT against the real Gemini (made-up answers only) for 0.41-0.44.
+  NEXT: his phone test of ☢️ Slides (now 7 recipes); his word before T03 and T06 (they need
+  way A's frames first); way A's frames in the film on his yes. Build nothing else.
   NEXT: his phone test of ☢️ Slides;
   then way A's frames in the film, and more recipes, each on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the

@@ -590,6 +590,18 @@ section with the commit id -- do not delete it.
   0.41 RELEASED: v0.41 targets 44a257d, QuickFilm.apk 7,719,699 B (API). NOT on a phone.
   0.42 (T11), 0.43 (T12), 0.44 (T10) committed in apk-quickfilm (deff559, 4d448b9, cf34166),
   pushed one at a time so each gets its own CI run and release.
+  0.42 = deff559: T11 a common answer vs the truth; kit.strike ported (0.1 past each end,
+  rising 0.24; its middle = baseline..ASCENT band, reasoned: the desktop uses the ink box);
+  scr-meaning's numbers (said x -2 DIM struck in SICK, truth x 2 ACCENT, labels 0.85 under).
+  Spec fields said, said_by, truth, truth_by. PC suite green: kit_test 52, scene_test 67,
+  AiT 90, slides_test 105. CI run 50702264715 attempt 1 RED: smoke run 1 "seek_id
+  sl1-points: not on screen after 12 scrolls" (film made, no slide); run 2 lost the emulator
+  ("adb: device 'emulator-5554' not found" for minutes, then every tap failed). Neither
+  touches 0.42's code (reasoned). Failed jobs re-run once by the API: attempt 2 green (smoke
+  first run). 0.42 RELEASED: v0.42 targets deff559, QuickFilm.apk 7,719,699 B (API; the same
+  size as v0.41 by chance: digests 4672a7c4... vs 4d781f9d...). NOT on a phone.
+  SMOKE FLAKES, 3 in 2 versions (0.41 run 1 app gone, 0.42 run 1 points field, run 2 emulator
+  lost): if it goes on, look at seek_id's scroll and the app-gone case (his call; not built).
   NEXT: his phone test of ☢️ Slides;
   then way A's frames in the film, and more recipes, each on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the

@@ -574,6 +574,9 @@ section with the commit id -- do not delete it.
   NOT tested: a phone, the real Gemini (made-up answers only), MainActivity's branch (CI).
   CI run 50679872220 green (build, smoke, release). 0.40 RELEASED: v0.40 targets 61a5469,
   QuickFilm.apk 7,715,603 B (API). Link given to him.
+  HIS YES (2026-12-21): more recipes, one version each: 0.41 T08, 0.42 T11 (kit.strike),
+  0.43 T12, 0.44 T10; T03 and T06 only after way A's frames (their point is dots moving),
+  asked first. Handed to session_01RMn4kr7PuLVE5EjxzgVzj5 (this one was too long).
   NEXT: his phone test of ☢️ Slides;
   then way A's frames in the film, and more recipes, each on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the

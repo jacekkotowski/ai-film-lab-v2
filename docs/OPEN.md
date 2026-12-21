@@ -622,8 +622,6 @@ section with the commit id -- do not delete it.
   NOT on a phone; NOT against the real Gemini (made-up answers only) for 0.41-0.44.
   NEXT: his phone test of ☢️ Slides (now 7 recipes); his word before T03 and T06 (they need
   way A's frames first); way A's frames in the film on his yes. Build nothing else.
-  NEXT: his phone test of ☢️ Slides;
-  then way A's frames in the film, and more recipes, each on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

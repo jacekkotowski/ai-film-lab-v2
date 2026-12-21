@@ -577,6 +577,19 @@ section with the commit id -- do not delete it.
   HIS YES (2026-12-21): more recipes, one version each: 0.41 T08, 0.42 T11 (kit.strike),
   0.43 T12, 0.44 T10; T03 and T06 only after way A's frames (their point is dots moving),
   asked first. Handed to session_01RMn4kr7PuLVE5EjxzgVzj5 (this one was too long).
+  0.41 = apk-quickfilm 44a257d: T08 a formula with its numbers (recipes.js, scr-rarity's
+  numbers: formula INK 56, result 0.95 under in ACCENT 72, "= " added; split after "=" when
+  wider than 8.0; * -> ×, ~ -> ≈; placed at T07's top 6.2 / 4.9, my choice). Spec fields
+  formula, result (a computed name -> written with <= 2 decimals, comma if his text uses one).
+  PC suite green: kit_test 45 (+7), scene_test 58 (+10), AiT 89 (+1), slides_test 104 (+1).
+  Stills looked at (headless Chrome): LR+ = 0.90 / 0.05 / = 18 as scr-rarity; mil-wind's
+  "drift = 50 cm × 10 ÷ 100 m" splits but its 2nd row is still 8.12 wide: named, Accept closed.
+  CI run 50700065329 green on the smoke RETRY. Run 1 FAILED: app gone from the screen right
+  after "QF film created" (00:24:34), launcher shown, every later tap "not found"; no FATAL
+  EXCEPTION in the log; cause NOT known (0.41 changes only scene/recipes JS and the schema).
+  0.41 RELEASED: v0.41 targets 44a257d, QuickFilm.apk 7,719,699 B (API). NOT on a phone.
+  0.42 (T11), 0.43 (T12), 0.44 (T10) committed in apk-quickfilm (deff559, 4d448b9, cf34166),
+  pushed one at a time so each gets its own CI run and release.
   NEXT: his phone test of ☢️ Slides;
   then way A's frames in the film, and more recipes, each on his yes. Build nothing else.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the

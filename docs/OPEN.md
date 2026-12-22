@@ -689,9 +689,13 @@ section with the commit id -- do not delete it.
   (GenerateRequestsPerDayPerProjectPerModel-FreeTier, value 20, retry 39568 s); model dimension
   read gemini-3.6-flash. docs/tech/gemini-api.md updated.
   HIS YES (2026-12-22, "Yes,", recorded by the parent session 62bb14c): a slide may use numbers
-  from the WHOLE script -> its own version (0.51), not built yet.
-  NEXT: 1. 0.51 = Slides numbers from the whole script (test first); ask him: T11/T05 labels
-  that wrap instead of running off the side? 2. phone test of 0.49/0.50 by him. 3. remaining live runs (coffee cut/scene, flood write,
+  from the WHOLE script -> 0.51 = e796330: scene.js proposal/compute take the film's text
+  (script) for numbers, cue words still the section's own; write.js + live check.js pass it;
+  prompts/scene.md says it (his saved scene prompt on the phone would still win). scene_test
+  91/91 (4 new), whole suite green. CI run 51181252205 green first run; v0.51 released, targets
+  e796330, QuickFilm.apk 7,723,795 B (API; downloaded: cueText in scene.js, new scene.md). Live coffee Slides: 3.5-flash 429 (daily limit);
+  flash-lite 0/7, none closed by a number from another section (too few steps, k "0").
+  NEXT: 1. ask him: T11/T05 labels that wrap instead of running off the side? 2. phone test of 0.49/0.50 by him. 3. remaining live runs (coffee cut/scene, flood write,
   coin x3) after the quota resets (~08:00 UTC).
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel

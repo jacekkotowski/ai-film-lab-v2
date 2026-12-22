@@ -1,0 +1,41 @@
+# Gemini API (generateContent with a response schema) — measured 2026-12-22
+
+Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/gemini.env`
+(`GEMINI_API_KEY`, sent in the `x-goog-api-key` header). The QuickFilm tool that does this:
+`apk-quickfilm/tests/live/ask.sh <write|cut|scene> <paste.txt> <60|180> [intro] [outro]`
+(`MODEL=` picks the model; everything kept in `tests/live/out/`).
+
+## Traps
+
+- **Free limit (HTTP 429, RESOURCE_EXHAUSTED) on gemini-3.5-flash after about 15 requests
+  in a day** (2026-12-22, his key); gemini-3.5-flash-lite still answered after ~25. A better
+  model costs requests; QuickFilm shows "Gemini's free limit is reached for now".
+
+- **"The specified schema produces a constraint that has too many states for serving"
+  (HTTP 400).** A schema that repeats a big object once per key: QuickFilm's Slides schema
+  (one ~26-field spec per section id) failed from 8 sections up, answered with 7 (models
+  3.5-flash-lite and 3.5-flash). Fix: one `ARRAY` of the object with an `id` field; the
+  schema's size then no longer grows with the number of sections (QuickFilm 0.49).
+- **HTTP 503 "This model is currently experiencing high demand"** (status `UNAVAILABLE`):
+  about 7 of 30 requests on 2026-12-22 (both 3.5-flash and 3.5-flash-lite), sometimes three in
+  a row. Ask again after a few seconds; QuickFilm asks twice more, 3 s apart (0.47).
+- Schema keys are obeyed: with the section ids as the only required keys Gemini cannot add a
+  section, whatever the prompt asks (QuickFilm's Write before 0.46).
+- `gemini-3.8-flash` gave no answer within 180 s to a 3 KB Write request (once, not retried).
+
+## Models compared on his 326-word paste (QuickFilm Write / Cut / Slides)
+
+| | 3.5-flash-lite (app default) | 3.5-flash |
+|---|---|---|
+| Write, paste as one block | no split (1 section), invented "Hello and welcome…" | 18 sections, his words kept (5 of 326 changed) |
+| Write, old prompt | shrank to 206 words, listed 1 of its cuts | 112 words, 23 not his |
+| Cut 1 min, old prompt | texts moved between sections | 85 words, 23 changes listed, in place |
+| Slides, numbers script | 3 of 5 acceptable (too few steps) | 4 of 5 (5 of 5 after the T02 fix) |
+
+The model is a setting on the phone (Settings, model field).
+
+## The list of models
+
+`GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=200` with the key
+lists them; on 2026-12-22 it had gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.6/3.7/3.8-flash,
+gemini-3.1-pro-preview, gemini-2.5-pro/flash/flash-lite and others.

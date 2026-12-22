@@ -638,6 +638,46 @@ section with the commit id -- do not delete it.
   U+200B); b. Write answers a free list of sections (intro, 1..n, outro), not his ids;
   c. the page counts Cut's words and asks again once when over, else names it; d. then
   rewrite write.md/cut.md shorter around the new shape. One version each, tests first.
+  HIS YES (2026-12-22) "and test the other prompts ... and those creating slides", angry that
+  the prompts had never met the real Gemini. The key: apk-signing-keys/apk-news-reader/
+  gemini.env (he says use it for tests). NEW TOOL he asked for: apk-quickfilm tests/live/ask.sh
+  (the app's own request/answer code -> the real Gemini -> measured; out in tests/live/out/).
+  LIVE FINDINGS (his paste, docs/tech/gemini-api.md): flash-lite (app default) does not split a
+  block, invents "Hello and welcome", drops points silently, moves texts between sections in
+  Cut; 3.5-flash splits (18 sections), keeps his words, lists every change. Slides: HTTP 400
+  "too many states" from 8 middle sections (never worked on his films); his self-help text gets
+  "recipe none" everywhere (recipes draw numbers); numbers script 3/5 (lite) 4/5 (3.5-flash).
+  503 "high demand" on ~7 of 30 requests. BUILT, one commit each, PC suite green at each:
+  0.45 = 3346887 (a: split at every line break when no blank line; U+200B dropped; aiInput in
+  film.js), 0.46 = 38366a7 (b: writeRequest/writeAnswer, free list; tests/live), 0.47 = 70329cc
+  (c: Cut counted, asked once more with "still N words, X over"; 503 asked again x2, 3 s),
+  0.48 = ca75174 (d: write.md keeps his words and only splits, cut.md keeps each text in its
+  section, cut order), 0.49 = e74d21e (Slides: one list of specs with id; T02 over 400 dots
+  leaves half a pitch each side, live "19 of 518" ran off the frame). Pushed one by one.
+  MY CHANGE TO a: split at every line only when the paste has NO blank line (named to him).
+  NOT DONE (his call): default model 3.5-flash instead of flash-lite (he can type it in
+  Settings); his own saved write.md/cut.md on the phone would still win (Restore original).
+  NOT tested on a phone.
+  CI: 0.45, 0.46, 0.48 green first run; 0.49 green on the re-run (run 1 smoke "points field
+  not found" twice: the known flake); 0.47 run 1 lost the emulator, re-run in progress at hand-
+  over (run 51152209510): v0.47 release NOT yet seen in the API. Released (API, sizes):
+  v0.45, v0.46, v0.48, v0.49, each QuickFilm.apk 7,723,795 B (= 0.44's size; v0.49 downloaded
+  and MEASURED: new write.md, film.js aiInput/U+200B, scene.js margin, writeAnswer in dex).
+  HIS WORDS (later): "Test with your invented texts with numbers. Or phenomena." and
+  "Just use a better model then. What is the limitations" = his yes to default 3.5-flash.
+  INVENTED TEXTS (apk-quickfilm tests/live/texts/coffee, flood, coin), Slides live:
+  coffee 2/5 (lite) 1/5 (3.5); flood 0/5 (lite, all "single data point"); coin 2/4 (lite),
+  1/4 (3.5). Closing reasons: (1) BY DESIGN: a slide may use only numbers of ITS OWN section
+  (1,000 said in [1], used in [2] -> closed; "1,000" itself parses fine, measured); (2) T11/T05
+  labels "more likely", "independent" run past the side (long words, layout); (3) T07 too few
+  steps (lite); (4) a timeline spread over 3 sections (flood) gets "none": T10 needs the times
+  in one section. LIMIT MEASURED: gemini-3.5-flash answered "free limit reached" (429) after
+  about 15 requests today with his key; flash-lite still answered. Exact quotas not looked up.
+  NEXT (new session): 1. v0.47's CI and release link (API, size); 2. 0.50 = default model
+  gemini-3.5-flash on his word (a stored "gemini-3.5-flash-lite" in prefs = the old default ->
+  read as the new one; test first), naming the free-limit trade-off with the 429 measured;
+  3. ask him: numbers from the whole script (not only the section) for Slides? labels that
+  wrap instead of running off (T11/T05)? 4. phone test of 0.49/0.50 by him.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

@@ -7,9 +7,14 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
 
 ## Traps
 
-- **Free limit (HTTP 429, RESOURCE_EXHAUSTED) on gemini-3.5-flash after about 15 requests
-  in a day** (2026-12-22, his key); gemini-3.5-flash-lite still answered after ~25. A better
-  model costs requests; QuickFilm shows "Gemini's free limit is reached for now".
+- **Free limit (HTTP 429, RESOURCE_EXHAUSTED): 20 requests a day per model per project.**
+  The refusal's body says it (2026-12-22, his key, gemini-3.5-flash): `quotaId`
+  `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, `quotaValue` 20, `retryDelay` 39568s
+  (asked 21:00 UTC, so the reset is ~08:00 UTC = midnight Pacific; reasoned from the delay).
+  Its `quotaDimensions.model` read `gemini-3.6-flash` for a request to gemini-3.5-flash
+  (the name may be an alias). Some requests still answered between 429s the same minute
+  (3 of 9 answered, interleaved). Each model has its own count; flash-lite still answered.
+  QuickFilm shows "Gemini's free limit is reached for now".
 
 - **"The specified schema produces a constraint that has too many states for serving"
   (HTTP 400).** A schema that repeats a big object once per key: QuickFilm's Slides schema
@@ -25,7 +30,7 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
 
 ## Models compared on his 326-word paste (QuickFilm Write / Cut / Slides)
 
-| | 3.5-flash-lite (app default) | 3.5-flash |
+| | 3.5-flash-lite (app default to 0.49) | 3.5-flash (default from 0.50) |
 |---|---|---|
 | Write, paste as one block | no split (1 section), invented "Hello and welcome…" | 18 sections, his words kept (5 of 326 changed) |
 | Write, old prompt | shrank to 206 words, listed 1 of its cuts | 112 words, 23 not his |

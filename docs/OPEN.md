@@ -673,12 +673,26 @@ section with the commit id -- do not delete it.
   steps (lite); (4) a timeline spread over 3 sections (flood) gets "none": T10 needs the times
   in one section. LIMIT MEASURED: gemini-3.5-flash answered "free limit reached" (429) after
   about 15 requests today with his key; flash-lite still answered. Exact quotas not looked up.
-  NEXT (new session): 1. v0.47's CI and release link (API, size); 2. 0.50 = default model
-  gemini-3.5-flash on his word (a stored "gemini-3.5-flash-lite" in prefs = the old default ->
-  read as the new one; test first), naming the free-limit trade-off with the 429 measured;
-  3. HIS YES (2026-12-22, "Yes,"): a slide may use numbers from the WHOLE script -> its own
-  version after 0.50 (handed to session_01RMn4kpbBC1iQ5HvDV9CWGX). Still ask him: labels that
-  wrap instead of running off (T11/T05)? 4. phone test of 0.49/0.50 by him.
+  SESSION 2026-12-22 evening: v0.47 NOT released: run 51152209510 failed both attempts in smoke
+  (1: emulator lost; 2: "The points field was not found", the known flake); 0.48/0.49 carry its
+  code, so not re-run. 0.50 = 4378a5d + notes 8dcf12f (run 51169425584 for 4378a5d cancelled by
+  me: its notes were 0.49's): Gemini.DEFAULT_MODEL gemini-3.5-flash, Gemini.storedModel reads a
+  stored "gemini-3.5-flash-lite" (old default) as it, other stored models kept; ask.sh default
+  the same. AiT 107 (4 new), whole suite green. CI run 51169534771: smoke flake on run 1
+  ("points field not found"), green on the re-run; v0.50 released, targets 8dcf12f,
+  QuickFilm.apk 7,723,795 B (API; downloaded: storedModel in classes.dex). Consequence named: he can no longer pick
+  flash-lite in Settings (it reads as flash).
+  LIVE 0.50 (3.5-flash, texts coffee/flood/coin x write/cut/scene = 9 asks): 3 answered, 6 got
+  429. coffee Write: 9 sections, 0 of his 76 words gone, 5 not his (intro/outro added), 93 words
+  (allowed 88). flood Cut 1 min: 65/65 kept, 0 moved, fits. flood Slides: 0/7 (all "none").
+  LIMIT MEASURED (the 429 body): free tier = 20 requests a day per model per project
+  (GenerateRequestsPerDayPerProjectPerModel-FreeTier, value 20, retry 39568 s); model dimension
+  read gemini-3.6-flash. docs/tech/gemini-api.md updated.
+  HIS YES (2026-12-22, "Yes,", recorded by the parent session 62bb14c): a slide may use numbers
+  from the WHOLE script -> its own version (0.51), not built yet.
+  NEXT: 1. 0.51 = Slides numbers from the whole script (test first); ask him: T11/T05 labels
+  that wrap instead of running off the side? 2. phone test of 0.49/0.50 by him. 3. remaining live runs (coffee cut/scene, flood write,
+  coin x3) after the quota resets (~08:00 UTC).
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

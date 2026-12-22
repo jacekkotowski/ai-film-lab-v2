@@ -676,7 +676,8 @@ section with the commit id -- do not delete it.
   NEXT (new session): 1. v0.47's CI and release link (API, size); 2. 0.50 = default model
   gemini-3.5-flash on his word (a stored "gemini-3.5-flash-lite" in prefs = the old default ->
   read as the new one; test first), naming the free-limit trade-off with the 429 measured;
-  3. ask him: numbers from the whole script (not only the section) for Slides? labels that
+  3. HIS YES (2026-12-22, "Yes,"): a slide may use numbers from the WHOLE script -> its own
+  version after 0.50 (handed to session_01RMn4kpbBC1iQ5HvDV9CWGX). Still ask him: labels that
   wrap instead of running off (T11/T05)? 4. phone test of 0.49/0.50 by him.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel

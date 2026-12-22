@@ -40,8 +40,9 @@ section with the commit id -- do not delete it.
   audio): I advised against (new permission, audio not in the JSON backup, no
   transcript offline, re-listening rare); reconsider only if dictation fails
   him twice. 0.5.1-beta1 = 6261146, never released; "raise it to 0.5.1" ->
-  0.5.1 = 2e1ff08 (versionCode 20, same code). CI and release run were
-  running when this was written: the release is NOT confirmed here.
+  0.5.1 = 2e1ff08 (versionCode 20, same code). CI green (run 51182747549,
+  smoke and upgrade from 0.3.0 passed), release run green: v0.5.1, APK
+  132,102 B, sha256 39a342a7..., marked latest. README links v0.5.1.
   NOT CHECKED ON A PHONE: the widget (0.4.0-beta1), notes with the keyboard
   open, paste from the phone's clipboard, TalkBack. MEMORY: the cloud session
   has no memory folder (his ~/.claude is on his computer and a hidden folder

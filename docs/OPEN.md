@@ -31,6 +31,17 @@ section with the commit id -- do not delete it.
   (before his phone test): v0.5.0 = 576d1f0 = beta2's code, versionCode 18,
   CI green (run 50535460993), release run green, APK 132,102 B, sha256
   b10ab18c..., marked latest. README links v0.5.0 (commit after the release).
+  2026-12-22: he asked "can I dictate?" -> yes, the keyboard's microphone in any
+  field (no permission in the app). Then, at his ask, PLAN 14.6: a text over 80
+  chars typed or dictated into Add something / Add a card / Add to Later is
+  split on Add by the same Capture rule as a paste (title = beginning + "…",
+  note = whole text); the 200-char limit on those fields removed. 8 desktop
+  page checks; dictation itself not tried on a phone. Voice notes (recorded
+  audio): I advised against (new permission, audio not in the JSON backup, no
+  transcript offline, re-listening rare); reconsider only if dictation fails
+  him twice. 0.5.1-beta1 = 6261146, never released; "raise it to 0.5.1" ->
+  0.5.1 = 2e1ff08 (versionCode 20, same code). CI and release run were
+  running when this was written: the release is NOT confirmed here.
   NOT CHECKED ON A PHONE: the widget (0.4.0-beta1), notes with the keyboard
   open, paste from the phone's clipboard, TalkBack. MEMORY: the cloud session
   has no memory folder (his ~/.claude is on his computer and a hidden folder

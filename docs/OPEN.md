@@ -622,6 +622,22 @@ section with the commit id -- do not delete it.
   NOT on a phone; NOT against the real Gemini (made-up answers only) for 0.41-0.44.
   NEXT: his phone test of ☢️ Slides (now 7 recipes); his word before T03 and T06 (they need
   way A's frames first); way A's frames in the film on his yes. Build nothing else.
+  HIS PHONE (2026-12-22): ☢️ Write and ☢️ Cut "useless" on a pasted 326-word text (11 lines,
+  NO blank line, 6 zero-width spaces U+200B): not split into sections, Cut not to length.
+  He: "I think the prompts are shitty". CAUSES (code read + his text run through film.js on
+  the PC; his phone's answer itself NOT seen):
+  1. MEASURED: F.paragraphs splits only at blank lines, so his paste is ONE paragraph ->
+     all 326 words in the INTRO, [1] and outro empty (60 s: allowed 88; 180 s: 265).
+  2. CODE, a contradiction: write.md (and the page's input) tell Gemini to split a section
+     holding several points and renumber 1..n, but Gemini.appSchema makes his ids (intro, 1,
+     outro) the only keys and appAnswer DROPS any other id ("made up a section"). So Write
+     cannot split, whatever the prompt says. cut.md forbids splitting too (rule 4).
+  3. REASONED: nothing checks Cut's word count; 326 -> 88 is a 73 % cut with every section
+     to keep and one section holding everything; models miscount words; no retry, no warning.
+  PROPOSED (not built, his yes needed): a. split a paste at every line break (and drop
+  U+200B); b. Write answers a free list of sections (intro, 1..n, outro), not his ids;
+  c. the page counts Cut's words and asks again once when over, else names it; d. then
+  rewrite write.md/cut.md shorter around the new shape. One version each, tests first.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

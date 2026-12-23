@@ -712,9 +712,22 @@ section with the commit id -- do not delete it.
   5-a-minute limit, not the daily one). Suite green on 0.53 unchanged. SEEN IN CODE, effect not
   measured: film.js aiInput still sends "Answer every section with words; never a section with
   no words", against 0.53's write.md (empty intro/outro stay empty).
-  NEXT: 1. after 08:00 UTC: live Write (coffee, flood, coin), coin Cut, Slides x3 with
-  3.5-flash (7 asks of the 20); 2. phone test of 0.49-0.53 by him. 3. remaining live runs (coffee cut/scene, flood write,
-  coin x3) after the quota resets (~08:00 UTC).
+  11:10 UTC: 3.5-flash 503 again (13 requests, 0 answers). HIS WORD: "Use their light model".
+  All 7 answered by 3.5-flash-lite (16:00-16:10 UTC, 14 requests, 7 x 503). OLD prompts (0.53):
+  Write coffee 76/76 his words kept, "times" -> "multiplied by"; coin 78/78, 0 changed; empty
+  intro/outro stayed empty (3 of 3 with flood), so aiInput's "every section with words" did no
+  measured harm and is left. Cut coin: 78 -> 56 words though 88 allowed; "about one of them" ->
+  "one". Slides coffee 0/7 (T07 3 rows with 1 step, T08 1 step x3, k "0", Polish labels, the
+  result inside the formula); coin 4/6, of them 2 OPEN but wrong: "1 / 1,024 = 1,024", and T05
+  with 50 vs 50.
+  0.54 = 9b5087a: the three prompts, one rule per fault. PC suite green. CI run 51376920860
+  green first run; v0.54 released, QuickFilm.apk 7,723,795 B (API; downloaded: the 3 prompts
+  inside equal the repo's). NEW prompts live: only flood: Write 65/65, 0 changed; Slides 0/7,
+  all "none" (one number a section; lite gave 0/5 on 2026-12-22 too). The new Cut rules and the
+  Slides steps/language/formula rules are NOT yet seen live. NOT on a phone.
+  PROPOSED (his yes needed): scene.js refuses a T08 whose result is not what its formula gives,
+  and a T05 with two equal values (both open today); a flood-like timeline spread over sections.
+  NEXT: 1. his phone test of 0.49-0.54; 2. live coin Cut, coffee + coin Slides on 0.54.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

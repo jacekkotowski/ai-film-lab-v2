@@ -30,7 +30,8 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
 - **HTTP 503 "This model is currently experiencing high demand"** (status `UNAVAILABLE`):
   about 7 of 30 requests on 2026-12-22 (both 3.5-flash and 3.5-flash-lite), sometimes three in
   a row. Ask again after a few seconds; QuickFilm asks twice more, 3 s apart (0.47).
-  2026-12-23, 3.5-flash: 11 of 11 answered 503 between 08:03 and 08:42 UTC.
+  2026-12-23, 3.5-flash: 12 of 13 answered 503 (08:03-11:10 UTC; the other a 429);
+  3.5-flash-lite 7 of 14 (16:00-16:10 UTC), the 7 others answered.
 - Schema keys are obeyed: with the section ids as the only required keys Gemini cannot add a
   section, whatever the prompt asks (QuickFilm's Write before 0.46).
 - `gemini-3.8-flash` gave no answer within 180 s to a 3 KB Write request (once, not retried).
@@ -43,6 +44,14 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
 | Write, old prompt | shrank to 206 words, listed 1 of its cuts | 112 words, 23 not his |
 | Cut 1 min, old prompt | texts moved between sections | 85 words, 23 changes listed, in place |
 | Slides, numbers script | 3 of 5 acceptable (too few steps) | 4 of 5 (5 of 5 after the T02 fix) |
+
+2026-12-23, 3.5-flash-lite on the invented texts (QuickFilm 0.53 prompts; flood with 0.54's):
+
+| | coffee | coin | flood (0.54) |
+|---|---|---|---|
+| Write, his words kept | 76 of 76, 2 not his | 78 of 78 | 65 of 65 |
+| Cut, 88 allowed | not asked | 78 -> 56 words | not asked |
+| Slides that could be accepted | 0 of 7 | 4 of 6 (2 of them wrong) | 0 of 7 (all "none") |
 
 The model is a setting on the phone (Settings, model field).
 

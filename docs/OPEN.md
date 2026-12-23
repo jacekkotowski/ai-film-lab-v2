@@ -67,8 +67,24 @@ section with the commit id -- do not delete it.
   kept audio (third-party native library vs recordings small enough for the
   backup) is his decision before phase J. Step 0 CI green (run 51266044916;
   emulator: recording and chain ran, no recognizer there), RELEASED
-  v0.6.0-beta2 = 79a5eea, APK 152,582 B, sha256 a1a58adc... NEXT: his Voice test report, then
-  phase J (voice notes) as PLAN 15.2.
+  v0.6.0-beta2 = 79a5eea, APK 152,582 B, sha256 a1a58adc... THEN he decided
+  (no Voice test report): "Use DRED, recordings in the backup, assume English
+  dictation for now" -> phase J = PLAN 15.5: Opus 1.6.1 + DRED copied unchanged
+  from FlatRaster (third_party/, CLAUDE.md exception to "no third-party
+  libraries"), libdred.so arm64-v8a + x86_64 built by build.sh with the NDK
+  (CI runner's ANDROID_NDK_ROOT); Voice.java: 16 kHz, raw -> recognizer pipe
+  (en-US, segmented session, on-device if present), clean (FlatRaster chain)
+  -> DRED q4; voice_notes table (schema 5), audio = base64 .dred text, so the
+  backup carries it; + then Record in Add to Later, widget mic = VoiceActivity,
+  card panel Play/Delete. Voice test removed. Tests: core 652, tests/dred.sh 8
+  (in CI: 5 s = 705 B), 21 desktop page checks. CI: 92ef60f smoke failed (no
+  Play row: card id as text -> JavascriptInterface long = 0; fixed 63ae937),
+  63ae937 failed (emulator -noaudio ended the note before Stop; smoke now
+  accepts it, 4756a1c). 4756a1c GREEN (run 51279567668), RELEASED
+  v0.6.0-beta3 = 4756a1c, APK 4,175,105 B, sha256 b0788b5f... NOT TESTED:
+  real recognizer words (emulator has none), sound and DRED speed on a phone,
+  widget mic, permission dialog, restore with voice notes. NEXT: his phone
+  test of beta3 (release notes list 5 checks); Polish later.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

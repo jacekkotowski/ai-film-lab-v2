@@ -83,7 +83,15 @@ section with the commit id -- do not delete it.
   accepts it, 4756a1c). 4756a1c GREEN (run 51279567668), RELEASED
   v0.6.0-beta3 = 4756a1c, APK 4,175,105 B, sha256 b0788b5f... NOT TESTED:
   real recognizer words (emulator has none), sound and DRED speed on a phone,
-  widget mic, permission dialog, restore with voice notes. NEXT: his phone
+  widget mic, permission dialog, restore with voice notes. README "Try it"
+  links v0.6.0-beta3 (9c767c4; v0.5.1 kept as the stable link, GitHub's
+  "latest" skips pre-releases). WHERE VOICE NOTES ARE: record = + at the top
+  of Doing (not on the board view) -> "Add to Later" sheet -> "🎤 Record"
+  (only on 64-bit phones), or the widget's 🎤 (shows after the next board
+  change redraws the widget); listen = open the card -> "▶ 0:18 · day time"
+  row under the note (Play/Stop, Delete); stored = inside the app's database
+  (kanban.db, table voice_notes, base64 DRED), no separate files, so not in
+  a file manager; out of the phone only in the backup JSON. NEXT: his phone
   test of beta3 (release notes list 5 checks); Polish later.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan

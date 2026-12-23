@@ -36,6 +36,15 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
   section, whatever the prompt asks (QuickFilm's Write before 0.46).
 - `gemini-3.8-flash` gave no answer within 180 s to a 3 KB Write request (once, not retried).
 
+## Prompt advice (Google's guide, aistudio.google.com/docs/prompting-strategies, read 2026-12-23)
+
+- Always give examples, all in exactly the answer's format; few and varied (too many: it copies them).
+  Critical rules at the very beginning; short and direct; one kind of delimiter. No "plan first": it thinks itself.
+- `temperature`, `top_p`, `top_k` are ignored by 3.5 Flash, 3.5 Flash-Lite, 3.6-3.8 Flash and Gemini 4: leave them out.
+- Measured on QuickFilm's Slides (3.5-flash-lite): whole examples instead of prose rules took coffee from
+  0 of 7 to 4 of 7 acceptable. A rule in words was missed ("a cue from this section": 2 of 2 times after it was
+  written); changing the task so the mistake cannot arise is the better fix (that one not yet measured).
+
 ## Models compared on his 326-word paste (QuickFilm Write / Cut / Slides)
 
 | | 3.5-flash-lite (app default to 0.49) | 3.5-flash (default from 0.50) |

@@ -727,7 +727,17 @@ section with the commit id -- do not delete it.
   Slides steps/language/formula rules are NOT yet seen live. NOT on a phone.
   PROPOSED (his yes needed): scene.js refuses a T08 whose result is not what its formula gives,
   and a T05 with two equal values (both open today); a flood-like timeline spread over sections.
-  NEXT: 1. his phone test of 0.49-0.54; 2. live coin Cut, coffee + coin Slides on 0.54.
+  HIS WORDS (evening): "Choose Gemini flash then" (it is the app's default since 0.50) and "Try to
+  generate the best prompt and patterns for the model". 3.5-flash 19:10 UTC, 0.54's cut.md: coin
+  78/78 back word for word (the rule works). Slides on flash: 503, then NO answer in 240 s twice
+  (old and new prompt); the app itself gives up after 120 s (Gemini.java setReadTimeout).
+  scene.md REWRITTEN (branch claude/sleepy-faraday-kxx3yt of apk-quickfilm, NOT on main, NOT
+  released): hard rules first, a choice table, one whole SCRIPT/ANSWER pattern a recipe; scene_test
+  puts each pattern through the app's rules. Lite, old -> new: coffee 0/7 -> 4/7, coin 4/6 (2
+  wrong) -> 3/6 (all true), flood 0/7 -> 1/7. Last wording (rows only from their own section) not
+  seen live. Used on 2026-12-23: flash 17 of 20, lite 20 of 20.
+  NEXT: 1. flash Slides coin, coffee, flood with the new scene.md at 05:10 UTC 2026-12-24, then
+  release as 0.55 if not worse; 2. his phone test of 0.49-0.54.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

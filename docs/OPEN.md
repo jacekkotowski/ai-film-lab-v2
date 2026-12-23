@@ -49,6 +49,24 @@ section with the commit id -- do not delete it.
   cannot be attached), so this entry and apk-kanban PLAN.md 13-14 are the record.
   Coaching given in chat (no code): Doing WIP 3, first 10-minute step, answer
   "What did you do?", families as life areas, weekly review on Sundays.
+  2026-12-23: he asked for "a to do note with no fuss" from the first screen and
+  the widget, and short voice notes (Whisper or "the dread sound path" of
+  FlatRaster). Plan approved = apk-kanban PLAN 15 (his answers: to the top of
+  Later; voice = text AND clean audio kept; Polish and English; widget + and
+  mic). Whisper ruled out (internet permission, onnxruntime library, 41-77 MB
+  model, weak Polish). Phase I = 0.6.0-beta1 = 608d244: + in the Doing header
+  and on the widget open the existing Add to Later sheet (ACTION_ADD); CI green
+  (run 51263031979, smoke incl. new quick-add step), RELEASED v0.6.0-beta1,
+  APK 132,102 B, sha256 f7d7413e... Step 0 = 0.6.0-beta2 = 79a5eea: temporary
+  menu "Voice test" (records 5 s, FlatRaster voice chain copied unchanged from
+  apk-codec2flatraster 41900a2 src/pl/dyktafon, recognizer fed through a pipe:
+  on-device/default x clean/raw x pl-PL/en-US/auto; copyable report); facts in
+  apk-kanban docs/speech.md; compiled here against Robolectric android-all 16
+  (no SDK in the cloud). "dread" = DRED (Opus 1.6.1 neural coder, native
+  libdred.so, ~4 KB a minute): NOT used yet; whether to bring it in for the
+  kept audio (third-party native library vs recordings small enough for the
+  backup) is his decision before phase J. NEXT: his Voice test report, then
+  phase J (voice notes) as PLAN 15.2.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

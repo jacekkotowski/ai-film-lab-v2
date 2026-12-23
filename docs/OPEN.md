@@ -741,8 +741,20 @@ section with the commit id -- do not delete it.
   prompts named by their button, changes kept on switching and leaving, "Edit prompts" on Write;
   the new scene.md with it. Suite green; CI run 51425821962 green first run;
   v0.55 released, QuickFilm.apk 7,723,795 B (API; downloaded: scene.md and settings.js inside equal the repo). NOT on a phone.
-  NEXT: 1. flash Slides coin, coffee, flood with 0.55's scene.md at 05:10 UTC 2026-12-24 (0.56 only
-  for a measured fault); 2. his phone test of 0.49-0.55.
+  HIS WORD: "Make the app refuse false slides like 1/1,024 = 1,024". 0.56 = 0c32de6: scene.js `untrue`
+  works the sum out itself; on the 8 saved live Slides answers it closed exactly the 2 false ones. Suite
+  green, but NOT RELEASED: CI run 51435397498 failed the emulator twice, on two known flakes (run 1 the app
+  process gone while Whisper timed the words, no app crash in the log; run 2 "points field not found"). 0.57 holds it.
+  HIS WORD: "Build the fallback: when Flash is busy or doesn't answer, ask gemini-3.5-flash-lite once and
+  tell me which one answered. Rewrite the Write, Cut and Code prompts by Google's prompt guide, each with a
+  template of the answer. No more test requests to Gemini, and cancel the 05:10 one." Cancelled.
+  0.57 = 394ab40: `Gemini.askEither` (503, 120 s of silence, or a 429 -> Lite once; my addition: the 429);
+  the answer's first line names the reply's `modelVersion` (Google answered 3.5-flash with 3.6-flash).
+  write.md, cut.md, columns.md: hard rules first, 3 / 2 / 2 whole examples, checked by tests/js/prompts_test.js
+  (37). Suite green (AiT 117, screens 219). NOT seen live on Gemini, on his word; NOT on a phone.
+  CI run 51439491263 green; v0.57 released, QuickFilm.apk 7,727,891 B (API; downloaded: the 4 prompts
+  inside equal the repo).
+  NEXT: his phone test of 0.49-0.57. No live Gemini requests unless he asks.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

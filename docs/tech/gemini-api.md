@@ -13,7 +13,8 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
   (asked 21:00 UTC; again 2026-12-23 06:11 UTC, retry 6508 s: both point at 08:00 UTC =
   midnight Pacific, so the count resets then).
   Its `quotaDimensions.model` read `gemini-3.6-flash` for a request to gemini-3.5-flash
-  (the name may be an alias). Some requests still answered between 429s the same minute
+  (an alias: the one full answer kept from a request to gemini-3.5-flash, 2026-12-23 19:10 UTC, has
+  `modelVersion` `gemini-3.6-flash`; flash-lite's 12 say `gemini-3.5-flash-lite`). Some requests still answered between 429s the same minute
   (3 of 9 answered, interleaved). Each model has its own count; flash-lite still answered.
   QuickFilm shows "Gemini's free limit is reached for now".
 - **A second free limit: 5 requests a minute per model** (429, 2026-12-23 08:04 UTC): `quotaId`
@@ -29,11 +30,15 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
   schema's size then no longer grows with the number of sections (QuickFilm 0.49).
 - **HTTP 503 "This model is currently experiencing high demand"** (status `UNAVAILABLE`):
   about 7 of 30 requests on 2026-12-22 (both 3.5-flash and 3.5-flash-lite), sometimes three in
-  a row. Ask again after a few seconds; QuickFilm asks twice more, 3 s apart (0.47).
+  a row. Repeating soon brought nothing on 2026-12-23 (9 of 9), so since 0.57 QuickFilm asks
+  gemini-3.5-flash-lite once instead (also after 120 s of silence or a 429).
   2026-12-23, 3.5-flash: 12 of 13 answered 503 (08:03-11:10 UTC; the other a 429);
   3.5-flash-lite 7 of 14 (16:00-16:10 UTC), the 7 others answered.
 - Schema keys are obeyed: with the section ids as the only required keys Gemini cannot add a
   section, whatever the prompt asks (QuickFilm's Write before 0.46).
+- How long an answer takes (request to reply, 2026-12-23): 3.5-flash 55.5 s for a short Cut (2,074
+  thinking tokens, 130 of answer; one answer only), twice none in 240 s; 3.5-flash-lite 1.2-13.7 s
+  (12 answers, no thinking tokens).
 - `gemini-3.8-flash` gave no answer within 180 s to a 3 KB Write request (once, not retried).
 
 ## Prompt advice (Google's guide, aistudio.google.com/docs/prompting-strategies, read 2026-12-23)

@@ -4,6 +4,12 @@ Read 2026-12-23 from aistudio.google.com/docs/pricing and /docs/rate-limits
 (ai.google.dev redirects there). Call details were read 2026-12-19 from
 /docs/embeddings and are used in Stash Reader v1.24 (`Meaning.java`).
 
+## The key in apk-signing-keys/apk-news-reader/gemini.env is FREE tier
+Measured 2026-12-23: a 1-word request to gemini-3.1-pro-preview (no free
+tier) answered 429 with quota `GenerateRequestsPerDayPerProjectPerModel-FreeTier`,
+limit 0. So everything Stash Reader sends (titles, article text, highlights,
+his notes in Ask) may be used by Google.
+
 ## Price (text input; there is no output)
 | tier | price per 1M tokens | your text used to improve Google's products |
 |---|---|---|

@@ -91,8 +91,18 @@ section with the commit id -- do not delete it.
   change redraws the widget); listen = open the card -> "▶ 0:18 · day time"
   row under the note (Play/Stop, Delete); stored = inside the app's database
   (kanban.db, table voice_notes, base64 DRED), no separate files, so not in
-  a file manager; out of the phone only in the backup JSON. NEXT: his phone
-  test of beta3 (release notes list 5 checks); Polish later.
+  a file manager; out of the phone only in the backup JSON. THEN he asked:
+  "declutter the menus ... each note to have the possibility to take voice
+  notes" -> v0.6.0-beta4 = 61676b6 (PLAN 16), RELEASED, APK 4,175,105 B,
+  sha256 87bc5fd0..., CI green (run 51437617072): one X per sheet at the top
+  right, menu a plain list, card panel each action once (one button per
+  column; Other length = the arrow beside Start), exports folded; a mic
+  beside every card's note (voiceStart(card), Db.addVoiceToCard: words to the
+  end of the note, recording under it). Tests: core 655, page checks at
+  280/320/390 px, smoke records a 2nd note on a card. swipe_feel "fast flick"
+  is flaky in the cloud session (4/5 on the beta3 page, 1/5 on beta4), not in
+  CI. NEXT: his phone test of beta4 (3 checks in the release notes, real
+  words above all); Polish later.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

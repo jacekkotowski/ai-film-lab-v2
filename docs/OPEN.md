@@ -736,8 +736,13 @@ section with the commit id -- do not delete it.
   puts each pattern through the app's rules. Lite, old -> new: coffee 0/7 -> 4/7, coin 4/6 (2
   wrong) -> 3/6 (all true), flood 0/7 -> 1/7. Last wording (rows only from their own section) not
   seen live. Used on 2026-12-23: flash 17 of 20, lite 20 of 20.
-  NEXT: 1. flash Slides coin, coffee, flood with the new scene.md at 05:10 UTC 2026-12-24, then
-  release as 0.55 if not worse; 2. his phone test of 0.49-0.54.
+  HIS WORD: "Release 5.5 [0.55] and make it possible to edit prompts in the settings." The editor
+  existed (file names only; unsaved changes lost when another prompt was opened). 0.55 = ede457a:
+  prompts named by their button, changes kept on switching and leaving, "Edit prompts" on Write;
+  the new scene.md with it. Suite green; CI run 51425821962 green first run;
+  v0.55 released, QuickFilm.apk 7,723,795 B (API; downloaded: scene.md and settings.js inside equal the repo). NOT on a phone.
+  NEXT: 1. flash Slides coin, coffee, flood with 0.55's scene.md at 05:10 UTC 2026-12-24 (0.56 only
+  for a measured fault); 2. his phone test of 0.49-0.55.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

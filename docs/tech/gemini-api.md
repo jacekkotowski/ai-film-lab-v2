@@ -16,6 +16,11 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
   (the name may be an alias). Some requests still answered between 429s the same minute
   (3 of 9 answered, interleaved). Each model has its own count; flash-lite still answered.
   QuickFilm shows "Gemini's free limit is reached for now".
+- **A second free limit: 5 requests a minute per model** (429, 2026-12-23 08:04 UTC): `quotaId`
+  `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, `quotaValue` 5, `retryDelay` 30s.
+  The refusal came after 9 requests in 55 s, all answered 503, so 503s seem to count towards it
+  (reasoned). Whether they count towards the 20 a day: not known. Read `quotaId` before
+  calling a 429 the daily limit; for live runs ask once, 15 s apart, and stop at a 503.
 
 - **"The specified schema produces a constraint that has too many states for serving"
   (HTTP 400).** A schema that repeats a big object once per key: QuickFilm's Slides schema
@@ -25,6 +30,7 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
 - **HTTP 503 "This model is currently experiencing high demand"** (status `UNAVAILABLE`):
   about 7 of 30 requests on 2026-12-22 (both 3.5-flash and 3.5-flash-lite), sometimes three in
   a row. Ask again after a few seconds; QuickFilm asks twice more, 3 s apart (0.47).
+  2026-12-23, 3.5-flash: 11 of 11 answered 503 between 08:03 and 08:42 UTC.
 - Schema keys are obeyed: with the section ids as the only required keys Gemini cannot add a
   section, whatever the prompt asks (QuickFilm's Write before 0.46).
 - `gemini-3.8-flash` gave no answer within 180 s to a 3 KB Write request (once, not retried).

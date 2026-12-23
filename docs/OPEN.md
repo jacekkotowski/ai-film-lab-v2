@@ -708,6 +708,10 @@ section with the commit id -- do not delete it.
   has words" made Gemini invent intro+outro (coffee: 2 sentences, 17 words not his) -> an empty
   [intro]/[outro] stays empty. Suite green; CI run 51263810496 green first run; v0.53 released,
   QuickFilm.apk 7,723,795 B (API; downloaded: new write.md inside). NOT yet live-tested (limit).
+  2026-12-23 08:03-08:42 UTC: the 7 asks tried, NONE answered: 12 requests, 11 x 503, 1 x 429 (the
+  5-a-minute limit, not the daily one). Suite green on 0.53 unchanged. SEEN IN CODE, effect not
+  measured: film.js aiInput still sends "Answer every section with words; never a section with
+  no words", against 0.53's write.md (empty intro/outro stay empty).
   NEXT: 1. after 08:00 UTC: live Write (coffee, flood, coin), coin Cut, Slides x3 with
   3.5-flash (7 asks of the 20); 2. phone test of 0.49-0.53 by him. 3. remaining live runs (coffee cut/scene, flood write,
   coin x3) after the quota resets (~08:00 UTC).

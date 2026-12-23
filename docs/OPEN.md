@@ -65,7 +65,9 @@ section with the commit id -- do not delete it.
   (no SDK in the cloud). "dread" = DRED (Opus 1.6.1 neural coder, native
   libdred.so, ~4 KB a minute): NOT used yet; whether to bring it in for the
   kept audio (third-party native library vs recordings small enough for the
-  backup) is his decision before phase J. NEXT: his Voice test report, then
+  backup) is his decision before phase J. Step 0 CI green (run 51266044916;
+  emulator: recording and chain ran, no recognizer there), RELEASED
+  v0.6.0-beta2 = 79a5eea, APK 152,582 B, sha256 a1a58adc... NEXT: his Voice test report, then
   phase J (voice notes) as PLAN 15.2.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan

@@ -10,7 +10,8 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
 - **Free limit (HTTP 429, RESOURCE_EXHAUSTED): 20 requests a day per model per project.**
   The refusal's body says it (2026-12-22, his key, gemini-3.5-flash): `quotaId`
   `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, `quotaValue` 20, `retryDelay` 39568s
-  (asked 21:00 UTC, so the reset is ~08:00 UTC = midnight Pacific; reasoned from the delay).
+  (asked 21:00 UTC; again 2026-12-23 06:11 UTC, retry 6508 s: both point at 08:00 UTC =
+  midnight Pacific, so the count resets then).
   Its `quotaDimensions.model` read `gemini-3.6-flash` for a request to gemini-3.5-flash
   (the name may be an alias). Some requests still answered between 429s the same minute
   (3 of 9 answered, interleaved). Each model has its own count; flash-lite still answered.

@@ -702,7 +702,14 @@ section with the commit id -- do not delete it.
   wide" labels changed to one long word), whole suite green. Stills drawn in Chromium: in frame.
   CI run 51191751714 green first run; v0.52 released, targets 48d86e6, QuickFilm.apk 7,723,795 B
   (API; downloaded: COL = 3.7 in recipes.js).
-  NEXT: 1. phone test of 0.49/0.50 by him. 3. remaining live runs (coffee cut/scene, flood write,
+  2026-12-23 (his "use it seldom: cut, rewrite, slides; test now; improve the prompts"): live
+  3.5-flash at 06:11 UTC: coffee Cut 76/76 kept, 0 moved, fits; then 429 x5 (retry 6508 s:
+  the daily count resets 08:00 UTC, MEASURED twice). 0.53 = d0cb245: write.md "every section
+  has words" made Gemini invent intro+outro (coffee: 2 sentences, 17 words not his) -> an empty
+  [intro]/[outro] stays empty. Suite green; CI run 51263810496 green first run; v0.53 released,
+  QuickFilm.apk 7,723,795 B (API; downloaded: new write.md inside). NOT yet live-tested (limit).
+  NEXT: 1. after 08:00 UTC: live Write (coffee, flood, coin), coin Cut, Slides x3 with
+  3.5-flash (7 asks of the 20); 2. phone test of 0.49-0.53 by him. 3. remaining live runs (coffee cut/scene, flood write,
   coin x3) after the quota resets (~08:00 UTC).
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel

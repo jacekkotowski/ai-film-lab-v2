@@ -761,8 +761,21 @@ section with the commit id -- do not delete it.
   "2 of 5 recorded"), plus two ideas: Undo instead of asking on delete, "Carry on" on Films. HIS YES: "build the
   next-step button and the Cut button and [I] was missing the opportunity to join or split sections".
   0.59 = 51ea11c: those three. Suite green (core 96, screens 239, record 73). NOT on a phone.
-  CI: 0.58 run 51656960561, 0.59 run 51658396886: running when this was written.
-  NEXT: his phone test of 0.49-0.59; then, on his word, steps 3-5 of the calm UI and the two ideas.
+  CI: 0.58 run 51656960561 green; v0.58 released, QuickFilm.apk 7,727,891 B (API; downloaded: its manifest says 0.58 and
+  filmInherit is inside; the same size as 0.57 by chance, another SHA-256).
+  0.59 run 51658396886 FAILED the emulator twice, so not released. Run 1 MY FAULT: Write's new button had the id of the
+  Record page's "Next ›" (b-next), and smoke.sh took that one for Write's bottom bar, so it called "Start take" hidden
+  (shown again on the PC with the run's own dump). Run 2: the known "app process is gone". Fixed in f22ccdd (id b-step, a
+  check that no other page has the bar's ids, the slide list opened again when a tap missed it, the log now says why a
+  process died); suite green (screens 240). Its run 51662590321: running when this was written.
+  HIS WORD: "Please spend more thought on improving UI. Legibility, use under stress, usefulness, leanness. What other
+  features are missing that would facilitate quick and successful expression." ANSWERED with a plan and a drawing to tap
+  through: docs/plans/2026-12-24/PLAN-quickfilm-calm-ui.md. Found on the way, NOT fixed yet: the length meter counts 1.47
+  words/s, his six films ran at 1.88-2.40 (it calls all six too long); Make film and Share film answer below the screen;
+  a made film cannot be opened again in the app; text changed after its take is not noticed; number slides drop the unit
+  ("50 percent" -> "50"); nothing keeps the phone awake while making.
+  NEXT: his word on the plan (I recommend: 0.60 = the six faults, 0.61 = reading the film in one go, then Talk after one
+  test on his phone); his phone test of 0.49-0.59.
   No live Gemini requests unless he asks.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel

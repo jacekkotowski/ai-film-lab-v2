@@ -754,7 +754,16 @@ section with the commit id -- do not delete it.
   (37). Suite green (AiT 117, screens 219). NOT seen live on Gemini, on his word; NOT on a phone.
   CI run 51439491263 green; v0.57 released, QuickFilm.apk 7,727,891 B (API; downloaded: the 4 prompts
   inside equal the repo).
-  NEXT: his phone test of 0.49-0.57. No live Gemini requests unless he asks.
+  2026-12-24, HIS WORD: "Make the last music chosen persist to the next project. And The Last thumbnail."
+  0.58 = cfd2137: a new film gets its own copy of the last music and cover (No music / No cover remembered too).
+  Then the calm UI, drawn for him in 5 steps (next-step button; Cut as one button, two ways; one ☢️ Help in
+  plain words with Export, Paste, prompts behind "⋯"; no word counts while it fits; Films with covers and
+  "2 of 5 recorded"), plus two ideas: Undo instead of asking on delete, "Carry on" on Films. HIS YES: "build the
+  next-step button and the Cut button and [I] was missing the opportunity to join or split sections".
+  0.59 = 51ea11c: those three. Suite green (core 96, screens 239, record 73). NOT on a phone.
+  CI: 0.58 run 51656960561, 0.59 run 51658396886: running when this was written.
+  NEXT: his phone test of 0.49-0.59; then, on his word, steps 3-5 of the calm UI and the two ideas.
+  No live Gemini requests unless he asks.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel
   formulas in slides.js layoutCode; PC test first) on his yes above; 3. his word on the

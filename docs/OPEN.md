@@ -804,7 +804,14 @@ section with the commit id -- do not delete it.
   failure was a real fault: a take now begins 2 s after the microphone, whose start (digital silence) made the voice chain
   take the room for a voice, so a film began with a second of loud room. Repaired in f0c204f, played in RecT
   (docs/tech/android-microphone.md).
-  Run on main 51747764985: started 2026-12-25 07:46 UTC, not finished when this was written.
+  Run on main 51747764985 (07:30 UTC) RED in both tries, 0.61 not released by it. Try 1: everything passed but the caption
+  check, which counted only white, and "Hello." alone is all lit yellow while it is said (0.33): a fault of the check. Try 2:
+  Android took the page for its memory while it timed the words; the app opened it again and asked for one more tap on Make
+  film (0.60), and the script never tapped. Repaired in be139e5: the check counts the lit word's yellow, the script taps
+  again (at most 3 times), the emulator has 4096 MB (its own choice was 2560). Found while repairing, in the app: on a phone
+  that gives digital silence in a quiet room the chain would have passed over up to 0.5 s of his first word (played in RecT;
+  not known whether any phone of his does it): since be139e5 nothing is passed over once a take runs.
+  Run on main 51752435803: started 2026-12-25 08:06 UTC, not finished when this was written.
   NEXT: his phone test of 0.49-0.61; then his word on Talk (plan, section 3.2: first one take on his phone, to measure
   Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;

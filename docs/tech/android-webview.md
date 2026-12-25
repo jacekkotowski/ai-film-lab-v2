@@ -35,6 +35,10 @@ Newest stable for Android on 2026-12-24: 160.0.8195.60 (chromiumdash).
 - QuickFilm overrides it from 0.60 on (MainActivity's `Client`; `pageLost()` tells the page opened again, once). Until
   0.59, 3 of the 11 emulator tries that got to Make film ended with the app gone while Whisper timed the words (0.47 twice,
   0.56 once). The reason was not logged then: memory, or part 1. From 0.59 smoke.sh prints it.
+- Seen with its reason (2026-12-25, run 51747764985, try 2; emulator with 2560 MB, Android's own video decoder): "Android took
+  it for its memory, while words ..." as Whisper timed the words; the app stayed and the page came back and said so. A
+  test that waits for the film must tap Make film again then, as the page asks him to. Emulator memory: `ram-size: 4096M`
+  in the action `reactivecircus/android-emulator-runner` (it writes `hw.ramSize`).
 
 ## 3. Finding out what a page does in the emulator (2026-12-25)
 
@@ -49,7 +53,7 @@ Newest stable for Android on 2026-12-24: 160.0.8195.60 (chromiumdash).
   51740611801; version 37.3.10): "adb: device 'emulator-5554' not found", nothing in Android's log. It decodes H.264 with a decoder of its own
   on the PC (`HardwareDecoder = on` in its `lib/advancedFeatures.ini`). Emulator option `-feature -HardwareDecoder`: Android
   decodes in software instead (https://github.com/google/ExoPlayer/issues/7903 gives the option, for another fault).
-  With it one trial (51745035781) played four takes and the film and nothing died; one try proves little.
+  With it three tries (51745035781, both of 51747764985) played four takes each and nothing died.
 - **adb hangs when the emulator is gone**: `adb logcat -d` prints "- waiting for device -" and waits for ever; `adb shell`
   fails at once. So: a time limit on every call, and ask whether the emulator is still there when the limit was reached.
 - **The emulator's old browser on the PC**: the API 34 image has WebView 113. Chrome for Testing 113.0.5672.63 runs the same

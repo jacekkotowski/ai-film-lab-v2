@@ -17,7 +17,9 @@ Read and measured 2026-12-25 for QuickFilm 0.61.
   as loud as the voice. With 0.5 s passed over, every start tried gave the same take: at once, 0.3 s of zeros, a click and
   zeros, 0.2 s of zeros and a fade-in of up to 0.6 s; rooms of -65 to -45 dBFS; a take from 1.5 s after the microphone.
 - **Only before a take** (`VoiceChain.begin`): a microphone that gives zeros in a quiet room gives its first sound with the
-  first word, and that word must not be passed over. The price: a microphone whose sound begins later than 1.5 s, in a
-  take that begins at 2.0 s, is learned from its fade-in again.
+  first word, and that word must not be passed over. The price
+  (synthetic, take from 2.0 s, rooms of -65 and -55 dBFS, a fade-in of 0.3 s): sound from 1.6 s on costs nothing, from 1.8 s
+  on the room is up to 11 dB louder in the first half second (-54 and -44 dBFS, still far under the voice at -23); only a
+  microphone that begins inside the take makes the room as loud as the voice again.
 - The log line "QF rec microphone ready after N ms" says when the chain began. smoke.sh prints every take's level, the
   microphone's and the voice's, each quarter of a second.

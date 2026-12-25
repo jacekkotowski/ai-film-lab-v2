@@ -100,9 +100,63 @@ section with the commit id -- do not delete it.
   beside every card's note (voiceStart(card), Db.addVoiceToCard: words to the
   end of the note, recording under it). Tests: core 655, page checks at
   280/320/390 px, smoke records a 2nd note on a card. swipe_feel "fast flick"
-  is flaky in the cloud session (4/5 on the beta3 page, 1/5 on beta4), not in
-  CI. NEXT: his phone test of beta4 (3 checks in the release notes, real
-  words above all); Polish later.
+  is flaky in the cloud session (4/5 on the beta3 page, 1/5 on beta4; cause
+  found and fixed 2026-12-25, below); CI
+  SKIPS swipe_feel and start_feel (no Playwright there; I first wrote "passes
+  in CI", wrong). THEN: "raise it to 0.6.0 ... easy to use by a stressed
+  person. Make a note quick what to do. Add a deadline. Record quick. Start a
+  20min timer. I find it 20 min best". v0.6.0 = 23d1507 RELEASED (stable, the
+  same app as beta4; APK 4,175,105 B, sha256 03a8fd06...; README links it).
+  0.7.0-beta1 (PLAN 17) = 83154ca, CI green (run 51660794485), RELEASED, APK
+  4,179,201 B, sha256 ad9627b4...: To-do and Say it as two big buttons at the
+  bottom of Doing (Say it records at the first tap), Start 20 min now in the
+  to-do sheet, Start always 20 (focus_last gone), a deadline per card
+  (cards.due, schema 6, Due.java reads "by Friday" from written or spoken
+  words; due by tomorrow shows at the top of Doing; no alarm). This reverses
+  "no due dates" of the lean rule on his word.
+  2026-12-25: "Please spend more thought on improving UI. Legibility, use
+  under stress, usefulness, leanness. What other features are missing that
+  would facilitate effectiveness." -> 0.7.0-beta2 (PLAN 18): every text on 12
+  screens measured (size, contrast, buttons, words), then: a running focus, its
+  end and the break show ONE card (81 words -> 23 on a running focus; clock 20
+  px -> 84 px), 16 px or more and 7:1 or more everywhere he reads or taps,
+  Doing = one large card and slim rows, the phone's Back closes what is open.
+  FAULTS FOUND, all older: the 20 minute alarm was inexact (Android allows up
+  to an hour late with the phone locked) -> exact now (USE_EXACT_ALARM, given
+  at install, reverses PLAN 5); "Break 5 min" had no bell -> rings; Back left
+  the app with a card open; the WIDGET showed 8 of 22 letters of a title and cut
+  the clock of a running focus on a low cell -> title on two lines, large
+  clock, button just "Start", nothing cut (4,200 layouts drawn by Android's own
+  code on the PC: 1,315 cut texts -> 0, docs/tech/android-layout-on-pc.md);
+  quick swipes were missed when the page was busy (8 of 32 -> 0, desktop
+  Chromium), which is also why swipe_feel was "flaky": closed. Missing features
+  = proposals only, his choice (PLAN 18.5): 1 time left on the lock screen (the
+  one I recommend), 2 a due line on the widget, 3 "Save a backup" on the last
+  page of the weekly review (the board exists only on the phone), 4 "next small
+  step" at the end of a focus, 5 silence during a focus.
+  RELEASED v0.7.0-beta2 = a42dc4d (pre-release, run 51735725623 green at the
+  first try, push run 51735720788 too): LittleKanban.apk 4,183,297 B, sha256
+  ca929ccf1c27117e05b3689317478c542989716946bbd4863af857b005f8d007. On the
+  emulator (API 34): upgrade from 0.3.0 keeps the card and its session, the
+  alarm is exact (window=0, policy_permission), the bell
+  2 s after its time in real deep sleep (Android 14, run 51738134295; the first
+  measurement, 1 s, was with the screen off but not asleep: trap in
+  docs/tech/android-exact-alarm.md). The same whole test is
+  green on Android 16, his version (run 51738484751): Back, exact alarm, bell
+  2 s late asleep.
+  Removed or moved, he may miss it: "Other length" is in the card under More;
+  during a focus the other cards are behind Board; the widget lost "#1", the
+  "20 min" on its button and "Session N on this card".
+  NOT TESTED ON A PHONE: the ring with the phone locked, the break's bell,
+  Back, the widget on a real launcher. His phone is a Xiaomi: if nothing
+  rings, Autostart on and Battery saver "No restrictions" (help and release
+  notes say so). The bell is an ordinary notification: silent mode mutes it.
+  The published release text says 9 of 32 swipes, right is 8 (GitHub refuses
+  release edits from a cloud session; the file in the repo is corrected).
+  README links beta2 and v0.6.0 (stable). After the release: code in a note and
+  the letter of a split card 15 -> 16 px (0076018, comes with the next
+  version). NEXT: his phone test, then his
+  choice from PLAN 18.5, then 0.7.0 stable.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

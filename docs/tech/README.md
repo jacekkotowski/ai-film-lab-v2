@@ -5,6 +5,7 @@ and when. Newest facts at the top of each file.
 
 | file | what | used by |
 |---|---|---|
+| [android-webview.md](android-webview.md) | why an app with a WebView vanishes without a crash: the emoji font of Google Play Services (WebView 113, not 158), the page's process taken for memory; the switch for an emulator | QuickFilm 0.59 (its emulator test) |
 | [gemini-api.md](gemini-api.md) | Gemini generateContent with a schema: "too many states" (400), 503 high demand, models compared on his paste; the live test tool | QuickFilm 0.45-0.49 (Write, Cut, Slides) |
 | [whisper-onnx.md](whisper-onnx.md) | Whisper tiny/base as int8 ONNX in a web page, by hand: files, inputs, mel, BPE, cross-attention word times; measured on the PC | QuickFilm 0.29 (Whisper step 0) |
 | [android-facedetector.md](android-facedetector.md) | `android.media.FaceDetector`: faces in a photo with no library | QuickFilm 0.31 (photo focus) |

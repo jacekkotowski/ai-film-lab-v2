@@ -29,6 +29,10 @@ bridge, one script for the app and for the drawing (words, text size, contrast, 
    "one in 1,024" -> "1,024" (`autoSlide`). All 8 number slides of the 3 sample texts (14 middle sections).
 6. **Nothing keeps the phone awake while a film is made** (read in the code: the only KEEP_SCREEN_ON is the
    recorder's). What his phone does then: not measured.
+7. (Found 2026-12-25 in the emulator, never reported from his phone.) **The app can close without a word while it makes
+   the film**: Android may take the page's process for its memory, and QuickFilm does not handle that
+   (docs/tech/android-webview.md, 2). 3 of the 11 emulator tries that got to Make film ended with the app gone; the reason was
+   not logged. The repair: open the page again and say what happened; the takes and the text are already saved.
 
 ## 2. Screens, today -> drawn (words / things to tap)
 
@@ -70,4 +74,4 @@ Not proposed: Whisper moving the prompter live ("no need for now", his word), a 
 
 ## 4. Recommended order
 
-0.60 = the six faults. 0.61 = the one-go reading with the calm Record screen. Then Talk, after its phone test.
+0.60 = the faults of §1 (seven since 2026-12-25). 0.61 = the one-go reading with the calm Record screen. Then Talk, after its phone test.

@@ -767,7 +767,19 @@ section with the commit id -- do not delete it.
   Record page's "Next ›" (b-next), and smoke.sh took that one for Write's bottom bar, so it called "Start take" hidden
   (shown again on the PC with the run's own dump). Run 2: the known "app process is gone". Fixed in f22ccdd (id b-step, a
   check that no other page has the bar's ids, the slide list opened again when a tap missed it, the log now says why a
-  process died); suite green (screens 240). Its run 51662590321: running when this was written.
+  process died); suite green (screens 240). Its run 51662590321 FAILED twice too, neither time through the app: try 1, "adb root" left the
+  emulator offline and the install failed; try 2, Google Play Services restarted and Android ended the app with it (the
+  emulator's old WebView keeps Google's emoji font open; by its source his WebView 158 does not:
+  docs/tech/android-webview.md). Fixed in 4390cce (smoke.sh only): the emulator's own emoji font, the connection made again,
+  a run whose app or emulator has gone ends at once with the reason (0.58's try 1 went on for 29 minutes after the emulator
+  stopped), the slide picked again when its field does not come (5 of 17 tries; probably another row of the list was hit,
+  the log now says). Suite green, 15 of 15; five cases played with a stand-in for adb. Its run 51696808558: running when
+  this was written.
+  Still open from the old logs: 3 of the 11 tries that got to Make film ended with the app gone while Whisper timed the
+  words (0.47 twice, 0.56 once); memory or Play Services, not logged then, logged from now on. The app does not handle
+  the loss of the page's process (plan, fault 7).
+  The runs' picture and log packages cannot be downloaded in a cloud session (host refused); what matters must be printed
+  in the job's log.
   HIS WORD: "Please spend more thought on improving UI. Legibility, use under stress, usefulness, leanness. What other
   features are missing that would facilitate quick and successful expression." ANSWERED with a plan and a drawing to tap
   through: docs/plans/2026-12-24/PLAN-quickfilm-calm-ui.md. Found on the way, NOT fixed yet: the length meter counts 1.47

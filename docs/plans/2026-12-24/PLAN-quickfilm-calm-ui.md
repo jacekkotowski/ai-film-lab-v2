@@ -2,7 +2,8 @@
 
 His ask: "Please spend more thought on improving UI. Legibility, use under stress, usefulness, leanness. What
 other features are missing that would facilitate quick and successful expression."
-A PROPOSAL: nothing here is built. His word decides what is.
+His yes (2026-12-25): "Yes, build the seven repairs as 0.60, then 0.61". Section 1 is built as 0.60, section 3.1 with the
+drawn Reading screen as 0.61 (docs/OPEN.md says what is released). The rest is a PROPOSAL: his word decides.
 
 Drawing to tap through (private artifact, at true size on a phone, Today / New on every screen):
 https://claude.ai/artifact/QYEqRVrZARMPWvVEFymMTV . Its slides are drawn by the app's own `slides.js`; the

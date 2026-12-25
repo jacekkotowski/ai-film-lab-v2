@@ -16,8 +16,13 @@ Newest stable for Android on 2026-12-24: 160.0.8195.60 (chromiumdash).
   com.google.android.gms.persistent ...]`. Another Chromium app had the same line: https://github.com/bromite/bromite/issues/2156
 - WebView 158 copies the file and closes the original ("Duplicate the ParcelFileDescriptor and close the original"), so by
   its source his phone is not affected. Not looked up: the version between 113 and 158 that began it.
-- In a test, on an emulator only (userdebug), before the app starts:
+- In a test, on an emulator only (userdebug), WebView can be given flags before the app starts:
   `adb shell "echo '_ --disable-features=GMSCoreEmoji' > /data/local/tmp/webview-command-line"` (the first word is ignored).
+  **This one did not help**: with it both tries of QuickFilm 0.59's run still held the font file (WebView 113, API 34 image).
+- What helps there: Play Services turned off, `adb shell pm disable-user --user 0 com.google.android.gms` (an app that needs
+  nothing of it). **Trap (measured 2026-12-25, runs 51739296659 and 51739906898):** Android then shows a notification that
+  pops up over the top of the screen and takes every tap there (window `NotificationShade`, `[16,0][304,169]` of 320 x 640);
+  the page gets no touch at all. So first: `adb shell settings put global heads_up_notifications_enabled 0`.
 - What an app holds: `adb shell dumpsys activity providers`, the lines `-> <pid>:<package>` under a ContentProviderRecord.
 
 ## 2. The page's own process can be taken, and by default the app goes with it
@@ -27,6 +32,27 @@ Newest stable for Android on 2026-12-24: 160.0.8195.60 (chromiumdash).
   (https://developer.android.com/develop/ui/views/layout/webapps/managing-webview#termination-handle).
 - The app must then drop that WebView, make a new one and load its page again. To test: `loadUrl("chrome://crash")`.
 - `setRendererPriorityPolicy`: by default the page's process is as important as the app's own.
-- **QuickFilm does not override it** (MainActivity's `Client`, 0.59). Seen in the emulator: 3 of the 11 tries that got to
-  Make film ended with the app gone while Whisper timed the words (0.47 twice, 0.56 once). The reason was not logged
-  then: memory, or part 1. From 0.59 smoke.sh prints it.
+- QuickFilm overrides it from 0.60 on (MainActivity's `Client`; `pageLost()` tells the page opened again, once). Until
+  0.59, 3 of the 11 emulator tries that got to Make film ended with the app gone while Whisper timed the words (0.47 twice,
+  0.56 once). The reason was not logged then: memory, or part 1. From 0.59 smoke.sh prints it.
+
+## 3. Finding out what a page does in the emulator (2026-12-25)
+
+- **Ask the page itself** over the WebView's DevTools: `tests/page.py PORT js "<JavaScript>"` in `apk-quickfilm` (needs
+  `WebView.setWebContentsDebuggingEnabled(true)`, `adb forward tcp:9333 localabstract:webview_devtools_remote_<pid>`,
+  Python's standard library only). `document.hasFocus()` is false there although taps work.
+- **uiautomator's list is not the page**: a line of text can be on the page and not in its dump ("No films yet" never was;
+  a new text field was missing in 6 of 19 tries). Something missing in the dump proves nothing about the page.
+- **A tap that does nothing**: `adb shell dumpsys input`, the list "Windows:" under "Input Dispatcher State". It is in order
+  from the top; what stands above the app's window with a `touchableRegion` takes the taps there. smoke.sh's `over` prints it.
+- **The emulator program itself can die while a video plays** (4 tries: runs 48188798147, 51656960561, 51740766411,
+  51740611801; version 37.3.10): "adb: device 'emulator-5554' not found", nothing in Android's log. It decodes H.264 with a decoder of its own
+  on the PC (`HardwareDecoder = on` in its `lib/advancedFeatures.ini`). Emulator option `-feature -HardwareDecoder`: Android
+  decodes in software instead (https://github.com/google/ExoPlayer/issues/7903 gives the option, for another fault).
+  With it one trial (51745035781) played four takes and the film and nothing died; one try proves little.
+- **adb hangs when the emulator is gone**: `adb logcat -d` prints "- waiting for device -" and waits for ever; `adb shell`
+  fails at once. So: a time limit on every call, and ask whether the emulator is still there when the limit was reached.
+- **The emulator's old browser on the PC**: the API 34 image has WebView 113. Chrome for Testing 113.0.5672.63 runs the same
+  page tests here: https://storage.googleapis.com/chrome-for-testing-public/113.0.5672.63/linux64/chrome-linux64.zip , then
+  `CHROME=<its chrome> node tests/js/<test>.js` (it needs `--no-first-run`). A failure in the emulator that does not come in
+  this browser is not the page's.

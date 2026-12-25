@@ -773,21 +773,42 @@ section with the commit id -- do not delete it.
   docs/tech/android-webview.md). Fixed in 4390cce (smoke.sh only): the emulator's own emoji font, the connection made again,
   a run whose app or emulator has gone ends at once with the reason (0.58's try 1 went on for 29 minutes after the emulator
   stopped), the slide picked again when its field does not come (5 of 17 tries; probably another row of the list was hit,
-  the log now says). Suite green, 15 of 15; five cases played with a stand-in for adb. Its run 51696808558: running when
-  this was written.
+  the log now says). Suite green, 15 of 15; five cases played with a stand-in for adb. Its run 51696808558 green in the
+  second try; v0.59 released 2026-12-25 01:18 UTC, targets 4390cce, QuickFilm.apk 7,731,987 B (API). Try 1: the points were
+  picked and saved, but their field never came into uiautomator's list.
   Still open from the old logs: 3 of the 11 tries that got to Make film ended with the app gone while Whisper timed the
   words (0.47 twice, 0.56 once); memory or Play Services, not logged then, logged from now on. The app does not handle
-  the loss of the page's process (plan, fault 7).
+  the loss of the page's process (plan, fault 7; it does from 0.60 on).
   The runs' picture and log packages cannot be downloaded in a cloud session (host refused); what matters must be printed
   in the job's log.
   HIS WORD: "Please spend more thought on improving UI. Legibility, use under stress, usefulness, leanness. What other
   features are missing that would facilitate quick and successful expression." ANSWERED with a plan and a drawing to tap
-  through: docs/plans/2026-12-24/PLAN-quickfilm-calm-ui.md. Found on the way, NOT fixed yet: the length meter counts 1.47
+  through: docs/plans/2026-12-24/PLAN-quickfilm-calm-ui.md. Found on the way (all fixed in 0.60): the length meter counts 1.47
   words/s, his six films ran at 1.88-2.40 (it calls all six too long); Make film and Share film answer below the screen;
   a made film cannot be opened again in the app; text changed after its take is not noticed; number slides drop the unit
   ("50 percent" -> "50"); nothing keeps the phone awake while making.
-  NEXT: his word on the plan (I recommend: 0.60 = the six faults, 0.61 = reading the film in one go, then Talk after one
-  test on his phone); his phone test of 0.49-0.59.
+  2026-12-25, HIS YES: "Yes, build the seven repairs as 0.60, then 0.61".
+  0.60 = e7e6ed3 + fddff28 (the seven faults of the plan's section 1): rate 2.14 words/s (2,087 words in 973.4 s, his six
+  newest films), messages above the main button, the finished film kept and opened again ("Watch film"), a changed text
+  noticed (`section.said`), number slides with their unit, the screen on while a film is made, a page that Android takes
+  away opened again. Its run 51735026842 was RED twice, not through the app: with Play Services off the emulator shows a
+  notification over "New film" and it takes the taps (docs/tech/android-webview.md, 1). Repaired in the test (fddff28).
+  Run 51740611801 green in its second try (in the first the emulator program itself died while a take played:
+  docs/tech/android-webview.md, 3). v0.60 released 2026-12-25 07:22 UTC, QuickFilm.apk 7,744,346 B (API). Not on a phone.
+  0.61 = 1026c09 + e1c87f0 + f0c204f: "Read it out loud", the whole film in one go: 3-2-1, "Next part" goes on on the same microphone, "Again"
+  for this part only, one large button, the sound in words. Choices of mine, named in its notes: the count is a second a
+  number; a section without words is asked for first ("Write 2"); a take he ends is used even if he had chosen an older
+  one; takes, camera and speed behind "...". "Words to the start", the clock and the dB meter are gone.
+  Trials on the work branch: 51740766411 (one try passed whole: the voice went on 20 ms after "Next part"; in the other
+  the emulator program died) and 51745035781 (its own video decoder off: nothing died; the caption check failed). That
+  failure was a real fault: a take now begins 2 s after the microphone, whose start (digital silence) made the voice chain
+  take the room for a voice, so a film began with a second of loud room. Repaired in f0c204f, played in RecT
+  (docs/tech/android-microphone.md).
+  Run on main 51747764985: started 2026-12-25 07:46 UTC, not finished when this was written.
+  NEXT: his phone test of 0.49-0.61; then his word on Talk (plan, section 3.2: first one take on his phone, to measure
+  Whisper's time and its wrong words).
+  Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;
+  apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
   No live Gemini requests unless he asks.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel

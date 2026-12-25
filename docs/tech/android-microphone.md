@@ -1,0 +1,18 @@
+# The start of an Android microphone (`AudioRecord`)
+
+Read and measured 2026-12-25 for QuickFilm 0.61.
+
+- **The first samples can be zeros, then the sound fades in.** One phone owner had to throw away the first 10,000 samples at
+  44.1 kHz (0.23 s) and saw the values grow after them
+  (https://stackoverflow.com/questions/54763550/android-audiorecord-buffer-starts-with-a-number-of-0s-before-meaningful-values).
+  Not measured on his phone. The emulator's microphone does something like it (QuickFilm run 51745035781).
+- **What it does to a chain that learns the room as it goes** (`VoiceChain` in `apk-quickfilm`: denoiser, voice detection,
+  gates, automatic level). Synthetic, on the PC, 0.3 s of zeros, then a room at -55 dBFS: the room came out at -22 dBFS, as
+  loud as the voice (-23), until about 2.3 s after the microphone's start. A take begun 2.0 s after it had -26 dBFS in its
+  first second instead of -60, and `Tighten.ends` took that for speech and cut nothing. Pauses stayed about 12 dB louder for
+  the rest of the take (-40 instead of -52), because the automatic level's idea of the room climbs by only 1.3 dB a second.
+- **What helps**: the chain passes over everything up to 0.5 s after the first sound (`VoiceChain.START_S`), and begins again
+  when zeros come after a click. Skipping only the zeros is not enough: with a fade-in of 0.3 s and more the room was still
+  as loud as the voice. With 0.5 s passed over, every start tried gave the same take: at once, 0.3 s of zeros, a click and
+  zeros, 0.2 s of zeros and a fade-in of up to 0.6 s; rooms of -65 to -45 dBFS; a take from 1.5 s after the microphone.
+- The log line "QF rec microphone ready after N ms" says when the chain began.

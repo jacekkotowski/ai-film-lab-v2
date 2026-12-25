@@ -49,12 +49,17 @@ Newest stable for Android on 2026-12-24: 160.0.8195.60 (chromiumdash).
   a new text field was missing in 6 of 19 tries). Something missing in the dump proves nothing about the page.
 - **A tap that does nothing**: `adb shell dumpsys input`, the list "Windows:" under "Input Dispatcher State". It is in order
   from the top; what stands above the app's window with a `touchableRegion` takes the taps there. smoke.sh's `over` prints it.
-- **The emulator program itself can die while a video plays** (4 tries: runs 48188798147, 51656960561, 51740766411,
-  51740611801; version 37.3.10): "adb: device 'emulator-5554' not found", nothing in Android's log. It decodes H.264 with a decoder of its own
-  on the PC (`HardwareDecoder = on` in its `lib/advancedFeatures.ini`). Emulator option `-feature -HardwareDecoder`: Android
-  decodes in software instead (https://github.com/google/ExoPlayer/issues/7903 gives the option, for another fault).
-  With it three tries (51745035781, both of 51747764985) played four takes each and nothing died, but both of 51752435803 did:
-  the decoder is not the cause. 15 of 108 tries since 2026-12-08 ended so, always while takes were recorded or played.
+- **The emulator program itself died while a video played: the cause was `-gpu swiftshader_indirect`** (15 of 108 tries from
+  2026-12-08 to 0.61; version 37.3.10): "adb: device 'emulator-5554' not found", nothing in Android's log, no crash report.
+  Trial of 2026-12-25 (run 51755239580, six settings, three emulators each, the whole test up to three times in each):
+  `swiftshader_indirect` 7 of 9 emulators died, mostly as the second take's video began; `software`, `swangle`, `lavapipe`
+  none of 9 in 27 rounds. Again with `-gpu software` alone (run 51781342782): 6 emulators, 12 rounds, none died. So **`-gpu software`**
+  (from 0.62). `swiftshader_indirect` is outdated since emulator 36.4.9
+  (https://developer.android.com/studio/run/emulator-acceleration, https://developer.android.com/studio/releases/emulator).
+  Not the cause: the emulator's own H.264 decoder (3 of 3 died with it, 4 of 6 without it, `-feature -HardwareDecoder`: 0.61's
+  cure was none).
+- **ffmpeg: "non monotonically increasing dts"** while it decodes a take is only its rounding of a camera's uneven times to
+  whole frames. `-enc_time_base -1` keeps the file's own clock, and the line is gone.
 - **adb hangs when the emulator is gone**: `adb logcat -d` prints "- waiting for device -" and waits for ever; `adb shell`
   fails at once. So: a time limit on every call, and ask whether the emulator is still there when the limit was reached.
 - **The emulator's old browser on the PC**: the API 34 image has WebView 113. Chrome for Testing 113.0.5672.63 runs the same

@@ -1,6 +1,7 @@
-# QuickFilm: a library of plots and code (proposal, 2026-12-25)
+# QuickFilm: a library of plots and code (2026-12-25)
 
-**Nothing of this is in the app. It waits for his yes.**
+**Built in 0.63: the screen, and the shelves Plots, Numbers, Words, Code and Photo (section 0). Still to come: tests and
+errors, map, first aid, and the AI filling a form; shooting is on hold (section 5).**
 
 His ask (2026-12-25): "Is it possible to have a snippets library for plots? Prompts with snippets just to adjust the
 existing code. Based on our earlier films and skills? ... a library manim style of predefined codes for barplots,
@@ -11,6 +12,36 @@ desktop ... but fine tuned just for this."
 the numbers from his films (`samples/sheet.png`; `samples/plots.js`: 2 to 12 long lines a plot, 8 on average). "One big
 miss" is a made-up example, and the SQL is new (run once in SQLite). All 16 are inside the app's frame rules; of the
 first 12 drawn, 5 were not, and `kit.problems` named each one. Not tried: on a phone, with the AI, animated steps.
+
+## 0. What 0.63 has, for a producer under stress
+
+His word (2026-12-25): "Also for snippets and example codes only to fill, organize it in a user-friendly UI way. Please assume
+the producer is stressed." So the page that "Slide N" opens keeps these rules (`js/screens/pictures.js`, tests
+`pictures_test.js`):
+
+1. **A picture, not a name.** The old list of kinds is gone. First come up to three pictures that fit his text, drawn with his
+   own numbers; then five shelves of small pictures.
+2. **One button that knows what is next:** "Fill 3 blanks", "Use it", "Done".
+3. **Only blanks to fill.** The picture stands on top, pale with the tag "Example" until it is whole, and grows while he types.
+   What may stay empty (a title, the names of the axes) comes last.
+4. **Tap instead of type:** his own words stand under the blanks, a tap puts one in; a number goes to a number's blank.
+5. **Looking changes nothing.** A picture not whole yet waits beside the slide the film still shows. Every change has Undo, and
+   the page says in one sentence what changed.
+6. **Refused in plain words** when it is false or does not fit, never drawn wrong.
+
+![the Write page, the pictures, a filled form, a form half filled by taps, a code sentence](samples/screen-063.png)
+
+| shelf | pictures |
+|---|---|
+| Plots | bars, many values (histogram with a limit), bubbles, curve |
+| Numbers | people (k of n), one number, two dials, a formula, a calculation |
+| Words | title, points, arrows, said and true, dates |
+| Code | total, count, only some rows, a column from another table, weighted average, share, change, total so far, the top few, a score, a line through points, a yes or no model; and his own code, with ☢️ Code |
+| Photo | his photo and how it moves |
+
+Code is a sentence with blanks ("The total of [qty] for each [region], from the table [sales].") written in two of R,
+Tidymodels, SQL, Excel, DAX, Python and JavaScript: 59 templates, 49 of them really run, DAX not (docs/tech/code-templates.md).
+Not tried: on a phone. No AI in it yet.
 
 ## 1. An entry is a small skill
 
@@ -50,7 +81,7 @@ has its words (mil, MOA, azimuth, false alarm), as a skill is opened only when i
 A code board is shown, not run, so an adjusted snippet can do no harm. The entry holds the snippet (run for real before it
 goes in) and its result; the AI puts his names and numbers in. The app compares the two: only names and numbers may differ,
 lines of at most 18 characters. The board's two columns can show one idea twice: A Excel, B DAX; or A R, B SQL.
-The app colours R, Python, Power Query M and Excel today; SQL, DAX and JavaScript would be new.
+The app colours R, Python, Power Query M and Excel today; SQL, DAX and JavaScript would be new. (0.63: all of them.)
 
 ## 4. The shelves
 
@@ -61,19 +92,23 @@ The app colours R, Python, Power Query M and Excel today; SQL, DAX and JavaScrip
 | tests and errors | two dials (T05), a formula (T08), a calculation in rows (T07) | odds x 18 (skill `binary-diagnostics`) | two groups and a cut-off, ROC, mean miss and RMSE |
 | shooting | | reticle to scale (`aurora.py`), range by height and width, clicks, group centre, drop, wind, lead (`shooting-optics`) | .22 LR at long range |
 | map and compass | | there and back, compass + correction, distance and bearing from two points (Map and Calculator 01, 02) | |
-| order and time | events to scale (T10), rows (T07), diagram | | TCCC steps against the clock, a body with marked places |
+| order and time | events to scale (T10), rows (T07), diagram | | |
+| first aid | | his Manim drawings: packing a wound, sealing a chest, a tourniquet (he made them; not found yet) | steps against the clock, a body with marked places |
 | code | code board, two columns | tidyverse, windows, joins (`apk-code-cards`: 20 cards, every result made by running R); Excel against DAX (8 films, boards on claude.ai) | SQL, tidymodels, Python, JavaScript |
 
-**Not found:** TCCC, tidymodels and .22 LR, neither in this repo (text search) nor in the titles of his claude.ai pages.
-TCCC slides need his source: a medical number is not written from memory.
+**Corrected the same day.** I had written "not found" for TCCC, tidymodels and .22 LR; he answered that MOA and mil and the
+first-aid drawings were made with me on the desktop. The first is here: the scenes `zero-*` and `mil-*` and the skill
+`shooting-optics`. **The first-aid drawings are not:** nothing in this repo's 572 commits, nor in the titles of his Drive
+files (only his course notes); perhaps in a folder that is not in git. He is asked. A medical number is not written from memory.
 
-## 5. Order (each a version, each on his yes)
+## 5. Order
 
-1. The small pictures to choose from, and the first shelf: bars with one marked, histogram, bubbles, curve. Without AI:
-   "name: number" lines or a list of numbers. With ☢️ Slides: the same forms.
-2. Shooting, map and compass: reticle, range, clicks, group, drop, there and back. The numbers are checked already.
-3. Tests and errors: four outcomes, cut-off, misses.
-4. Code: R, Excel, DAX, SQL; each snippet run first.
+1. **Done, 0.63:** the pictures to choose from; plots, numbers, words, code, photo. Without AI.
+2. 0.64: tests and errors (four outcomes, a cut-off, misses), map and compass (there and back). The numbers are checked
+   already.
+3. Shooting: **on hold.** On 2026-12-25 a safety check of the session stopped my first step on it. Not tried again; he decides.
+4. First aid, when his drawings are found: they are redrawn with the app's kit, the words and numbers are his.
+5. "☢️ Fill it for me": the AI fills the chosen form from his text, checked as now. It needs a few real requests, so his yes.
 
 ## 6. Open
 

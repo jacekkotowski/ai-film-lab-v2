@@ -5,7 +5,9 @@ and when. Newest facts at the top of each file.
 
 | file | what | used by |
 |---|---|---|
-| [android-webview.md](android-webview.md) | why an app with a WebView vanishes without a crash: the emoji font of Google Play Services (WebView 113, not 158), the page's process taken for memory; in an emulator: what to switch off, a notification that takes the taps, asking the page itself, its old browser on the PC | QuickFilm 0.59, 0.60 (their emulator tests) |
+| [code-templates.md](code-templates.md) | one idea in R, SQL, Excel, DAX, Python and JavaScript: how names are quoted, what Excel stores, what DAX asks for; how the templates are run for real | QuickFilm 0.63 (the library's code) |
+| [android-gallery.md](android-gallery.md) | when Android's gallery does not take a finished film: 32 files of one name, a file that is gone but still on its list, a full phone | QuickFilm 0.62 (a finished film is never lost) |
+| [android-webview.md](android-webview.md) | why an app with a WebView vanishes without a crash: the emoji font of Google Play Services (WebView 113, not 158), the page's process taken for memory; in an emulator: what to switch off, a notification that takes the taps, why the emulator program died (`-gpu`), asking the page itself, its old browser on the PC | QuickFilm 0.59-0.62 (their emulator tests) |
 | [android-microphone.md](android-microphone.md) | `AudioRecord` starts with zeros or a fade-in: what that does to a chain that learns the room, and how QuickFilm passes over it | QuickFilm 0.61 (reading in one go) |
 | [gemini-api.md](gemini-api.md) | Gemini generateContent with a schema: "too many states" (400), 503 high demand, models compared on his paste; the live test tool | QuickFilm 0.45-0.49 (Write, Cut, Slides) |
 | [whisper-onnx.md](whisper-onnx.md) | Whisper tiny/base as int8 ONNX in a web page, by hand: files, inputs, mel, BPE, cross-attention word times; measured on the PC | QuickFilm 0.29 (Whisper step 0) |

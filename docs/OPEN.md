@@ -816,9 +816,37 @@ section with the commit id -- do not delete it.
   v0.61 released 2026-12-25 08:35 UTC on be139e5, QuickFilm.apk 7,748,442 B (API; downloaded: SHA-256 as GitHub's, its
   manifest says 0.61). Not on a phone.
   The emulator program died in 15 of 108 tries since 2026-12-08 (the logs of 75 runs), always while takes were recorded or
-  played. A trial with six settings and a reader of its crash report runs on the work branch (51755239580: probe.yml,
-  tests/probe.sh, tests/probe_dump.py, temporary, to be removed).
-  NEXT: his phone test of 0.49-0.61; then his word on Talk (plan, section 3.2: first one take on his phone, to measure
+  played. CAUSE FOUND (trial 51755239580): the outdated graphics setting `-gpu swiftshader_indirect`: 7 of 9 emulators died,
+  with three newer settings 0 of 9; `-gpu software` alone (51781342782) 0 of 6 in 12 rounds (docs/tech/android-webview.md, 3).
+  The trial's files are removed from the work branch.
+  HIS WORD (2026-12-25): "fix it if it can happen on my phone, next... Is it possible to have a snippets library for plots?"
+  "It" = "The film was not made" in the trials' second rounds: the gallery takes at most 32 files of one name, and every film
+  without a title is "Untitled film" (docs/tech/android-gallery.md). It can happen on his phone.
+  0.62 = 5bade6a: a finished film is remembered first and never lost; the gallery is asked again under the title with day and
+  time; a full phone is said in words. Run 51784070877 green in its first try, v0.62 released 2026-12-25 12:34 UTC,
+  QuickFilm.apk 7,748,442 B (API). PROOF in the emulator (51784158856, 32 films of one name there): 0.61's app failed, 0.62's
+  made three films and the gallery took them. Not on a phone.
+  THE LIBRARY (plan: docs/plans/2026-12-25/PLAN-quickfilm-plot-library.md). HIS WORDS: "I did about what moa and what mil is
+  using a reticle from a primary arms aurora we did it together. And we showed Ballistic calculations and drawings on the
+  desktop. We did basic schematic drawings how to pack, powerball etc, how to seal chest and how to apply tourniquet using
+  manim" (I had written "not found": wrong); "Also for snippets and example codes only to fill, organize it in a
+  user-friendly UI way. Please assume the producer is stressed."
+  0.63 = fd502a5: "Slide N" opens a page of pictures in place of the panel: what fits his text first, then 27 pictures and his
+  photo on five shelves, only blanks to fill, his words to tap in; 59 code templates in 7 languages, 49 of them really run
+  (docs/tech/code-templates.md). Choices of mine: no AI in it; the shelf "Code" opens as names, not
+  drawings; the languages he took last come first; a take or a text is never touched by it.
+  Run 51856997016 green in its first try: "Slide 1" opened, the points were typed into their blanks and stood in the film at
+  their times. v0.63 released 2026-12-25 22:37 UTC, QuickFilm.apk 7,789,686 B (API; downloaded: SHA-256 as GitHub's, its
+  manifest says 0.63). Not on a phone. Its published notes say "Choose two of" all seven languages; most examples have five
+  (R, SQL, Excel, DAX, Python). Correcting them was refused in this session (403): the exact words go out with 0.64.
+  After it, c72cccd (goes out with 0.64): "Play" could be tapped before the picture was drawn (harmless; found by a test that
+  taps at random; 4,800 random taps after the repair, in the newest browser and in 113: no fault).
+  FIRST-AID DRAWINGS (packing a wound, sealing a chest, a tourniquet): NOT FOUND in 572 commits here nor in the titles of his
+  Drive; perhaps in a folder that is not in git. He is asked. Until then no first-aid shelf.
+  SHOOTING SHELF: ON HOLD, nothing built. A safety check of the session stopped my first step on it (2026-12-25); not tried
+  again, he decides.
+  NEXT: his phone test of 0.49-0.63; 0.64 = tests and errors, map; first aid when the drawings are found; "☢️ Fill it for me"
+  on his yes to a few real requests; his word on Talk (plan 2026-12-24, section 3.2: first one take on his phone, to measure
   Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;
   apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.

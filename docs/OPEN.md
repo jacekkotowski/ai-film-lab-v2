@@ -811,7 +811,13 @@ section with the commit id -- do not delete it.
   again (at most 3 times), the emulator has 4096 MB (its own choice was 2560). Found while repairing, in the app: on a phone
   that gives digital silence in a quiet room the chain would have passed over up to 0.5 s of his first word (played in RecT;
   not known whether any phone of his does it): since be139e5 nothing is passed over once a take runs.
-  Run on main 51752435803: started 2026-12-25 08:06 UTC, not finished when this was written.
+  Run on main 51752435803 (08:06 UTC) RED in both tries, not through the app: the emulator program died while a take played,
+  with its own video decoder off (e1c87f0's cure was none). Run again on the same commit: green in its first try.
+  v0.61 released 2026-12-25 08:35 UTC on be139e5, QuickFilm.apk 7,748,442 B (API; downloaded: SHA-256 as GitHub's, its
+  manifest says 0.61). Not on a phone.
+  The emulator program died in 15 of 108 tries since 2026-12-08 (the logs of 75 runs), always while takes were recorded or
+  played. A trial with six settings and a reader of its crash report runs on the work branch (51755239580: probe.yml,
+  tests/probe.sh, tests/probe_dump.py, temporary, to be removed).
   NEXT: his phone test of 0.49-0.61; then his word on Talk (plan, section 3.2: first one take on his phone, to measure
   Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;

@@ -53,7 +53,8 @@ Newest stable for Android on 2026-12-24: 160.0.8195.60 (chromiumdash).
   51740611801; version 37.3.10): "adb: device 'emulator-5554' not found", nothing in Android's log. It decodes H.264 with a decoder of its own
   on the PC (`HardwareDecoder = on` in its `lib/advancedFeatures.ini`). Emulator option `-feature -HardwareDecoder`: Android
   decodes in software instead (https://github.com/google/ExoPlayer/issues/7903 gives the option, for another fault).
-  With it three tries (51745035781, both of 51747764985) played four takes each and nothing died.
+  With it three tries (51745035781, both of 51747764985) played four takes each and nothing died, but both of 51752435803 did:
+  the decoder is not the cause. 15 of 108 tries since 2026-12-08 ended so, always while takes were recorded or played.
 - **adb hangs when the emulator is gone**: `adb logcat -d` prints "- waiting for device -" and waits for ever; `adb shell`
   fails at once. So: a time limit on every call, and ask whether the emulator is still there when the limit was reached.
 - **The emulator's old browser on the PC**: the API 34 image has WebView 113. Chrome for Testing 113.0.5672.63 runs the same

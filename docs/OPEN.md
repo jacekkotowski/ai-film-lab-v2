@@ -872,12 +872,19 @@ section with the commit id -- do not delete it.
   SHA-256 as GitHub's, fill.md and filling.js in it). Not on a phone; the emulator does not tap the button.
   0.66 = 9cab706, HIS WORDS (2026-12-26): "Fix the leftover files when a film is deleted": deleting a film now deletes its takes,
   photos, slides, music and the app's copy of the finished film; the film in the gallery stays, and the question says so. The last
-  music and cover he chose are moved to films/kept/ for the next film. Files of films deleted BEFORE 0.66 are still on the phone:
-  he is asked whether to remove them.
+  music and cover he chose are moved to films/kept/ for the next film. Files of films deleted BEFORE 0.66 stayed: 0.67.
   Run 51920035603 green in its first try; on the emulator a film with real takes was deleted by finger: 16,984 kB before, 16 kB
   after, nothing left behind, the gallery's films still there. v0.66 released 2026-12-26 08:25 UTC, QuickFilm.apk 7,810,376 B
   (API; downloaded, SHA-256 as GitHub's). Not on a phone.
-  NEXT: his phone test of 0.49-0.66; first aid is parked; his word on Talk (plan
+  0.67 = da69d31, HIS WORD (2026-12-26): "Yes" (to removing the old leftovers): done once, at the first start, before a page can
+  save; the Films page says how much space came free. Kept: a film in the list, one that cannot be read, one whose save was cut
+  off, and a finished film from before 0.60 that may belong to a renamed film (it carries only a title).
+  Run 51927150541 green in its second try; v0.67 released 2026-12-26 09:44 UTC, QuickFilm.apk 7,810,376 B (API; downloaded,
+  SHA-256 as GitHub's). Its first try found the files gone but no message on the Films page: the test looked once, about 6 s
+  after the start. The test now looks up to 40 s (323827f, test only, no new release): run 51945074082 green in its first try,
+  17.3 MB removed, the message found after 8 s. So most likely the test was too early; the first try's own log was not read
+  (GitHub's artifact host is blocked here). Not on a phone.
+  NEXT: his phone test of 0.49-0.67; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
   No live Gemini requests unless he asks.

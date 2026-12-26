@@ -884,6 +884,15 @@ section with the commit id -- do not delete it.
   after the start. The test now looks up to 40 s (323827f, test only, no new release): run 51945074082 green in its first try,
   17.3 MB removed, the message found after 8 s. So most likely the test was too early; the first try's own log was not read
   (GitHub's artifact host is blocked here). Not on a phone.
+  HIS PHONE (2026-12-26, recording a new film): hard to decide and switch what kind of section it is while recording; he wanted
+  his speech and the front camera; "I think it should be a default setting if there are no slides yet"; asked for an analysis for
+  a stressed user early in the morning. ANALYSED, NOTHING BUILT (real pages of 323827f in headless Chrome, 393x780, the stand-in
+  phone of tests/js/phone.js): the Write page never says how an unrecorded section will be filmed; on the Reading screen the
+  camera is only behind "...", which stops the take; the switch is 4 taps a section (..., Front camera, Close, Start) and is not
+  carried to the next section. FAULT: a section recorded as voice only, then set to Front camera, reads "take 1" + "Front camera"
+  and Make film is offered, but the take has no picture (Cut.plan goes by takeN.mp4), so the film has no face there. Seen in the
+  code: a filmed take always wins over a slide picked later (Maker line 99); a filmed part gets 3-2-1 before it, a voice part
+  none. Auto slides are picked for 8 of the 14 middle sections of tests/live/texts. PROPOSED as 0.68, his word decides.
   NEXT: his phone test of 0.49-0.67; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.

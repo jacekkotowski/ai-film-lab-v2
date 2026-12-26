@@ -870,10 +870,16 @@ section with the commit id -- do not delete it.
   the real Gemini; a right number in a wrong blank cannot be caught by rules.
   Run 51917081711 green in its first try. v0.65 released 2026-12-26 07:57 UTC, QuickFilm.apk 7,810,376 B (API; downloaded:
   SHA-256 as GitHub's, fill.md and filling.js in it). Not on a phone; the emulator does not tap the button.
-  NEXT: his phone test of 0.49-0.65; first aid is parked; his word on Talk (plan
+  0.66 = 9cab706, HIS WORDS (2026-12-26): "Fix the leftover files when a film is deleted": deleting a film now deletes its takes,
+  photos, slides, music and the app's copy of the finished film; the film in the gallery stays, and the question says so. The last
+  music and cover he chose are moved to films/kept/ for the next film. Files of films deleted BEFORE 0.66 are still on the phone:
+  he is asked whether to remove them.
+  Run 51920035603 green in its first try; on the emulator a film with real takes was deleted by finger: 16,984 kB before, 16 kB
+  after, nothing left behind, the gallery's films still there. v0.66 released 2026-12-26 08:25 UTC, QuickFilm.apk 7,810,376 B
+  (API; downloaded, SHA-256 as GitHub's). Not on a phone.
+  NEXT: his phone test of 0.49-0.66; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
-  Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;
-  apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
+  Seen on the way, not asked for, not done: apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
   No live Gemini requests unless he asks.
   OLD NEXT (done above: 1 and 2): 1. 0.36's CI result: smoke log (run 1's cause), release link from the
   API with its size; 2. build 0.37 = code colours (rule tokenizer for R, Python, M, Excel

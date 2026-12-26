@@ -851,7 +851,10 @@ section with the commit id -- do not delete it.
   GitHub's, its manifest says 0.64). It carries c72cccd too, and its notes name no list of languages any more. Not on a phone;
   the emulator does not open the two new shelves (only headless Chrome did, 393 and 360 px, with and without the keyboard).
   FIRST-AID DRAWINGS (packing a wound, sealing a chest, a tourniquet): NOT FOUND in 572 commits here nor in the titles of his
-  Drive; perhaps in a folder that is not in git. He is asked. Until then no first-aid shelf.
+  Drive; perhaps in a folder that is not in git. HIS ANSWER
+  (2026-12-26): "They are in a folder on my computer". list_computer_folders gave no folder that day (no computer connected), so
+  not seen yet. Next: he shares the folder (Claude desktop app: Settings, Claude Code, Remote Control) or puts the files in
+  git; then list_computer_folders, request_computer_folder. Until then no first-aid shelf.
   SHOOTING SHELF: ON HOLD, nothing built. A safety check of the session stopped my first step on it (2026-12-25); not tried
   again, he decides.
   "FILL IT FOR ME", TRIED (2026-12-26, HIS WORDS: "yes, use the five Gemini requests do one test each correct the prompt to make

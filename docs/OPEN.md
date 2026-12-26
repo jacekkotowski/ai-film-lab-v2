@@ -899,8 +899,12 @@ section with the commit id -- do not delete it.
   the outro (kind = the place, key and takes stay with the section, Undo); a voice take no longer counts where the film shows him; a
   picture chosen after filming is shown over that take's voice. Choice of mine: a slide the app picks from his text no longer covers a
   section by itself. All PC tests green (js core 121, reading 112, record 52, screens 88 + 191, pictures 135, slides 139, Java 566).
-  CI run 51963132989 not finished at this entry: green = v0.68 is released by the workflow (check the asset's size before giving the
-  link). Not on a phone. NOT built from the proposal: a camera button on the Reading screen, "My face / Voice only" for the whole film,
+  Run 51963132989 green in its second try; v0.68 released 2026-12-26 15:11 UTC, QuickFilm.apk 7,814,472 B (API; downloaded: SHA-256
+  as GitHub's, its manifest says 0.68). FAULT SEEN in the first try: the Points section had become the intro before the reading
+  began. Most likely (read from the log, not reproduced): the script's scroll began on a section's header, and since 0.68 the intro's
+  and the outro's headers drag too, so a scroll that begins on a header can move a section. The page says it, with Undo for 10 s.
+  Proposed: a header must be held for a moment before it drags; not built, his word decides.
+  Not on a phone. NOT built from the proposal: a camera button on the Reading screen, "My face / Voice only" for the whole film,
   the settings folded in a new film, filmed parts going on without 3-2-1. They wait for his word.
   NEXT: his phone test of 0.49-0.68; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).

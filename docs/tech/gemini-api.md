@@ -71,7 +71,7 @@ The model is a setting on the phone (Settings, model field).
 
 ## Filling one picture's blanks from his text (2026-12-26, 5 requests, none busy)
 
-`apk-quickfilm/tests/live/fill.sh <case>`; one picture's blanks as the schema, about 400-570 prompt tokens. Asked for
+`apk-quickfilm/tests/live/fill.sh <case>` (in the app since 0.65, `prompts/fill.md`); one picture's blanks as the schema, about 400-570 prompt tokens. Asked for
 gemini-3.5-flash, answered by gemini-3.6-flash.
 
 | no. | text -> picture | model | time | blanks right | title |

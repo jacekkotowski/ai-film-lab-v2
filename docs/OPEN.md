@@ -858,9 +858,16 @@ section with the commit id -- do not delete it.
   it better"): apk-quickfilm c04c013, tests/live/fill.*; NOT in the app, no button. All five answered at once. Every number right
   in all five, a number he does not say left empty both times; weak: titles, and Lite left two optional names empty. Flash took
   28-117 s, Lite 2 s (docs/tech/gemini-api.md). MY ADVICE: the button asks Lite first. The five are used: ask before more.
-  NEXT: his phone test of 0.49-0.64; first aid when the drawings are found; the button
-  "☢️ Fill it for me" on his yes (0.65); his word on Talk (plan 2026-12-24, section 3.2: first one take on his phone, to measure
-  Whisper's time and its wrong words).
+  0.65 = 4fb3a34, HIS WORDS (2026-12-26): "Yes, build the button as 0.65": "☢️ Fill it for me" on the form of every picture but
+  the photo and his own code. Lite first, then his model. Only what stands in his text gets in; a choice he does not say (east,
+  degrees) is named, not taken; what he filled stays; Undo. Found by a test: an optional name too wide for its column
+  ("dangerous") would have blocked the picture later: now left out with its pair, and said. 7,700 random taps with a stand-in for
+  Gemini: no fault. No real request was made for it; the app's request is byte for byte the tried one. Not known: code pictures on
+  the real Gemini; a right number in a wrong blank cannot be caught by rules.
+  Run 51917081711 green in its first try. v0.65 released 2026-12-26 07:57 UTC, QuickFilm.apk 7,810,376 B (API; downloaded:
+  SHA-256 as GitHub's, fill.md and filling.js in it). Not on a phone; the emulator does not tap the button.
+  NEXT: his phone test of 0.49-0.65; first aid when the drawings are found; his word on Talk (plan
+  2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;
   apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
   No live Gemini requests unless he asks.

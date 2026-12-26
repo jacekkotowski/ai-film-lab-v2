@@ -113,7 +113,7 @@ files (only his course notes); perhaps in a folder that is not in git. He is ask
 3. Shooting: **on hold.** On 2026-12-25 a safety check of the session stopped my first step on it. Not tried again; he decides.
 4. First aid, when his drawings are found: they are redrawn with the app's kit, the words and numbers are his.
 5. "☢️ Fill it for me": the AI fills the chosen form from his text, checked as now. **Tried
-   on 2026-12-26 with five real requests, every number right** (docs/tech/gemini-api.md); the button waits for his yes.
+   on 2026-12-26 with five real requests, every number right** (docs/tech/gemini-api.md). **Built in 0.65.**
 
 ## 6. Open
 

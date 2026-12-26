@@ -893,7 +893,16 @@ section with the commit id -- do not delete it.
   and Make film is offered, but the take has no picture (Cut.plan goes by takeN.mp4), so the film has no face there. Seen in the
   code: a filmed take always wins over a slide picked later (Maker line 99); a filmed part gets 3-2-1 before it, a voice part
   none. Auto slides are picked for 8 of the 14 middle sections of tests/live/texts. PROPOSED as 0.68, his word decides.
-  NEXT: his phone test of 0.49-0.67; first aid is parked; his word on Talk (plan
+  HIS WORDS (2026-12-26): "It is very seldom or never that I use nothing, just voice" and "Make it possible to move a segment behind
+  outro. The same with intro." 0.68 = b820d65: his face (front camera) for every section without a slide or photo HE chose, unless it
+  is already recorded otherwise; the Write page says "Your face" or the picture; any section can be dragged before the intro or behind
+  the outro (kind = the place, key and takes stay with the section, Undo); a voice take no longer counts where the film shows him; a
+  picture chosen after filming is shown over that take's voice. Choice of mine: a slide the app picks from his text no longer covers a
+  section by itself. All PC tests green (js core 121, reading 112, record 52, screens 88 + 191, pictures 135, slides 139, Java 566).
+  CI run 51963132989 not finished at this entry: green = v0.68 is released by the workflow (check the asset's size before giving the
+  link). Not on a phone. NOT built from the proposal: a camera button on the Reading screen, "My face / Voice only" for the whole film,
+  the settings folded in a new film, filmed parts going on without 3-2-1. They wait for his word.
+  NEXT: his phone test of 0.49-0.68; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
   No live Gemini requests unless he asks.

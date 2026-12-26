@@ -1,7 +1,7 @@
 # QuickFilm: a library of plots and code (2026-12-25)
 
-**Built in 0.63: the screen, and the shelves Plots, Numbers, Words, Code and Photo (section 0). Still to come: tests and
-errors, map, first aid, and the AI filling a form; shooting is on hold (section 5).**
+**Built in 0.63: the screen, and the shelves Plots, Numbers, Words, Code and Photo; in 0.64: Tests and Map (section 0).
+Still to come: first aid, and the AI filling a form; shooting is on hold (section 5).**
 
 His ask (2026-12-25): "Is it possible to have a snippets library for plots? Prompts with snippets just to adjust the
 existing code. Based on our earlier films and skills? ... a library manim style of predefined codes for barplots,
@@ -13,14 +13,14 @@ the numbers from his films (`samples/sheet.png`; `samples/plots.js`: 2 to 12 lon
 miss" is a made-up example, and the SQL is new (run once in SQLite). All 16 are inside the app's frame rules; of the
 first 12 drawn, 5 were not, and `kit.problems` named each one. Not tried: on a phone, with the AI, animated steps.
 
-## 0. What 0.63 has, for a producer under stress
+## 0. What 0.63 and 0.64 have, for a producer under stress
 
 His word (2026-12-25): "Also for snippets and example codes only to fill, organize it in a user-friendly UI way. Please assume
 the producer is stressed." So the page that "Slide N" opens keeps these rules (`js/screens/pictures.js`, tests
 `pictures_test.js`):
 
 1. **A picture, not a name.** The old list of kinds is gone. First come up to three pictures that fit his text, drawn with his
-   own numbers; then five shelves of small pictures.
+   own numbers; then seven shelves of small pictures (five in 0.63).
 2. **One button that knows what is next:** "Fill 3 blanks", "Use it", "Done".
 3. **Only blanks to fill.** The picture stands on top, pale with the tag "Example" until it is whole, and grows while he types.
    What may stay empty (a title, the names of the axes) comes last.
@@ -35,9 +35,13 @@ the producer is stressed." So the page that "Slide N" opens keeps these rules (`
 |---|---|
 | Plots | bars, many values (histogram with a limit), bubbles, curve |
 | Numbers | people (k of n), one number, two dials, a formula, a calculation |
+| Tests (0.64) | four outcomes counted from a crowd, a cut-off and its two errors, how far off guesses are (mean miss, RMSE) |
+| Map (0.64) | the way back, the compass corrected to the map's north, from A to B (distance and bearing) |
 | Words | title, points, arrows, said and true, dates |
 | Code | total, count, only some rows, a column from another table, weighted average, share, change, total so far, the top few, a score, a line through points, a yes or no model; and his own code, with ☢️ Code |
 | Photo | his photo and how it moves |
+
+![the six pictures of 0.64, each with other numbers too](samples/sheet-064.png)
 
 Code is a sentence with blanks ("The total of [qty] for each [region], from the table [sales].") written in two of R,
 Tidymodels, SQL, Excel, DAX, Python and JavaScript: 59 templates, 49 of them really run, DAX not (docs/tech/code-templates.md).
@@ -104,8 +108,8 @@ files (only his course notes); perhaps in a folder that is not in git. He is ask
 ## 5. Order
 
 1. **Done, 0.63:** the pictures to choose from; plots, numbers, words, code, photo. Without AI.
-2. 0.64: tests and errors (four outcomes, a cut-off, misses), map and compass (there and back). The numbers are checked
-   already.
+2. **Done, 0.64:** tests and errors (four outcomes, a cut-off, misses), map and compass (way back, compass, A to B). ROC and
+   odds are not built: he did not ask for them.
 3. Shooting: **on hold.** On 2026-12-25 a safety check of the session stopped my first step on it. Not tried again; he decides.
 4. First aid, when his drawings are found: they are redrawn with the app's kit, the words and numbers are his.
 5. "☢️ Fill it for me": the AI fills the chosen form from his text, checked as now. It needs a few real requests, so his yes.

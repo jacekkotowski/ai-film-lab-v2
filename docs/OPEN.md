@@ -841,11 +841,20 @@ section with the commit id -- do not delete it.
   (R, SQL, Excel, DAX, Python). Correcting them was refused in this session (403): the exact words go out with 0.64.
   After it, c72cccd (goes out with 0.64): "Play" could be tapped before the picture was drawn (harmless; found by a test that
   taps at random; 4,800 random taps after the repair, in the newest browser and in 113: no fault).
+  0.64 = a59938c: two more shelves, Tests (four outcomes from a crowd, a cut-off and its two errors, how far off: mean miss and
+  RMSE) and Map (way back, compass to map, from A to B); degrees or mils of 6400; 33 pictures and his photo now. HIS WORDS: "We
+  did social studies, medical tests and error measures? ... compas calculators for scouting with kids". Choices of mine: the
+  cut-off is drawn as two equal bells made from his two percents, not from data; "one big miss" = more than twice the next one;
+  a correction up to 45 degrees; at most 10,000 people (a dot each); exact mils, so 238.0 degrees on his Map and Calculator slide
+  is 4231 here and 4232 there (he rounded the degrees first). About 4,400 random taps on the new forms: no fault.
+  Run 51909807365 green. v0.64 released 2026-12-26 06:46 UTC, QuickFilm.apk 7,802,045 B (API; downloaded: SHA-256 as
+  GitHub's, its manifest says 0.64). It carries c72cccd too, and its notes name no list of languages any more. Not on a phone;
+  the emulator does not open the two new shelves (only headless Chrome did, 393 and 360 px, with and without the keyboard).
   FIRST-AID DRAWINGS (packing a wound, sealing a chest, a tourniquet): NOT FOUND in 572 commits here nor in the titles of his
   Drive; perhaps in a folder that is not in git. He is asked. Until then no first-aid shelf.
   SHOOTING SHELF: ON HOLD, nothing built. A safety check of the session stopped my first step on it (2026-12-25); not tried
   again, he decides.
-  NEXT: his phone test of 0.49-0.63; 0.64 = tests and errors, map; first aid when the drawings are found; "☢️ Fill it for me"
+  NEXT: his phone test of 0.49-0.64; first aid when the drawings are found; "☢️ Fill it for me"
   on his yes to a few real requests; his word on Talk (plan 2026-12-24, section 3.2: first one take on his phone, to measure
   Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;

@@ -69,6 +69,22 @@ Measured from a cloud session with the key in `apk-signing-keys/apk-news-reader/
 
 The model is a setting on the phone (Settings, model field).
 
+## Filling one picture's blanks from his text (2026-12-26, 5 requests, none busy)
+
+`apk-quickfilm/tests/live/fill.sh <case>`; one picture's blanks as the schema, about 400-570 prompt tokens. Asked for
+gemini-3.5-flash, answered by gemini-3.6-flash.
+
+| no. | text -> picture | model | time | blanks right | title |
+|---|---|---|---|---|---|
+| 1 | coffee -> Bars | flash | 66 s | 4 of 4 rows ("four" -> 4; the doctor's 4 left out) | empty |
+| 2 | bags -> Four outcomes | flash | 28 s | 6 of 6, the number he does not say left empty | "A scanner checks" (cut-off sentence) |
+| 3 | jar -> How far off | flash | 117 s | 4 of 4 rows, the truth repeated | "sweets" |
+| 4 | scouts -> Compass | flash-lite | 2 s | 4 of 4 | "Compass bearing": "bearing" not his, thrown out by the rule |
+| 5 | bags -> Four outcomes | flash-lite | 2 s | 4 of 6: the missing number left empty; the two group names too | "Bags at airport" |
+
+What helped: "an empty blank is good; a guessed one is a mistake", one whole example, the title "copied from TEXT, never from
+PICTURE". Each text was asked once (bags twice), so this shows what happens, not how often. Not asked: the case `orders` (code names).
+
 ## The list of models
 
 `GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=200` with the key

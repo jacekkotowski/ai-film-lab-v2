@@ -854,8 +854,12 @@ section with the commit id -- do not delete it.
   Drive; perhaps in a folder that is not in git. He is asked. Until then no first-aid shelf.
   SHOOTING SHELF: ON HOLD, nothing built. A safety check of the session stopped my first step on it (2026-12-25); not tried
   again, he decides.
-  NEXT: his phone test of 0.49-0.64; first aid when the drawings are found; "☢️ Fill it for me"
-  on his yes to a few real requests; his word on Talk (plan 2026-12-24, section 3.2: first one take on his phone, to measure
+  "FILL IT FOR ME", TRIED (2026-12-26, HIS WORDS: "yes, use the five Gemini requests do one test each correct the prompt to make
+  it better"): apk-quickfilm c04c013, tests/live/fill.*; NOT in the app, no button. All five answered at once. Every number right
+  in all five, a number he does not say left empty both times; weak: titles, and Lite left two optional names empty. Flash took
+  28-117 s, Lite 2 s (docs/tech/gemini-api.md). MY ADVICE: the button asks Lite first. The five are used: ask before more.
+  NEXT: his phone test of 0.49-0.64; first aid when the drawings are found; the button
+  "☢️ Fill it for me" on his yes (0.65); his word on Talk (plan 2026-12-24, section 3.2: first one take on his phone, to measure
   Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;
   apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.

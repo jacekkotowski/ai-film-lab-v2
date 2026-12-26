@@ -855,6 +855,7 @@ section with the commit id -- do not delete it.
   (2026-12-26): "They are in a folder on my computer". list_computer_folders gave no folder that day (no computer connected), so
   not seen yet. Next: he shares the folder (Claude desktop app: Settings, Claude Code, Remote Control) or puts the files in
   git; then list_computer_folders, request_computer_folder. Until then no first-aid shelf.
+  PARKED on his word (2026-12-26): "Ok forget for now". Do not ask again; he comes back to it.
   SHOOTING SHELF: ON HOLD, nothing built. A safety check of the session stopped my first step on it (2026-12-25); not tried
   again, he decides.
   "FILL IT FOR ME", TRIED (2026-12-26, HIS WORDS: "yes, use the five Gemini requests do one test each correct the prompt to make
@@ -869,7 +870,7 @@ section with the commit id -- do not delete it.
   the real Gemini; a right number in a wrong blank cannot be caught by rules.
   Run 51917081711 green in its first try. v0.65 released 2026-12-26 07:57 UTC, QuickFilm.apk 7,810,376 B (API; downloaded:
   SHA-256 as GitHub's, fill.md and filling.js in it). Not on a phone; the emulator does not tap the button.
-  NEXT: his phone test of 0.49-0.65; first aid when the drawings are found; his word on Talk (plan
+  NEXT: his phone test of 0.49-0.65; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: deleting a film leaves its takes and its finished film on the phone;
   apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.

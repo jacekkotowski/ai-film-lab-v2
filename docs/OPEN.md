@@ -910,10 +910,17 @@ section with the commit id -- do not delete it.
   sound at the desktop's -14 LUFS (one gain, limiter at -1.5 dBFS) and the desktop's glow 0.25 + contrast 1.08 + lift 0.03 on the
   camera's picture only; both in Make film, so his old takes gain too. MEASURED on the PC: a test sound -17.2 -> -14.0 LUFS (ffmpeg
   ebur128 agrees); skin colours within 1.1 levels of 255 of the desktop's code on average (at most 7). PC tests green (Java 578).
-  Run 52042101281 PENDING at this line. How loud his own takes were before: not measured. OFFERED, not built: RNNoise, only if he
+  Run 52042101281 green; v0.69 released, QuickFilm.apk 7,814,472 B (API). Not on his phone. How loud his own takes were before: not measured. OFFERED, not built: RNNoise, only if he
   still hears the room under his words; exposure set on his face while recording; a de-esser only if "s" sounds sharp to him.
   He dropped the held header (0.68's scroll fault): do not bring it up again. He asked for fewer things he did not ask for.
-  NEXT: his phone test of 0.49-0.69; first aid is parked; his word on Talk (plan
+  HIS WORDS (2026-12-27): "What about the stronger Denise and if consonants could be preserved", then "Let's use deep filter net".
+  0.70 = 497d78a: DeepFilterNet3 in the APK (8.6 MB), run by the page before Make film on takeN.raw.wav, then the voice chain. MEASURED on the PC
+  with one real voice (not his) and a real room noise: room 20 dB under the voice: pauses -25 -> -86 dB, spectrum 4.6 -> 3.8 dB from
+  the voice without the room; at 10 dB: -16 -> -40 and 8.2 -> 6.1; 3-6 and 6-10 kHz in the consonants within 0.3 dB. The filter after
+  the chain was worse at every level. My JavaScript = the official program to 64.5 dB. 10.6 s take: 1.1 s in the PC's browser.
+  Run 52044540064 PENDING at this line. NOT known: the time on his phone, his own voice and room, how it sounds to him.
+  Reverb ("a bit of space"): offered for after he has heard the clean voice; not built.
+  NEXT: his phone test of 0.49-0.70; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
   No live Gemini requests unless he asks.

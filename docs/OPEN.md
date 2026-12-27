@@ -906,7 +906,14 @@ section with the commit id -- do not delete it.
   Proposed: a header must be held for a moment before it drags; not built, his word decides.
   Not on a phone. NOT built from the proposal: a camera button on the Reading screen, "My face / Voice only" for the whole film,
   the settings folded in a new film, filmed parts going on without 3-2-1. They wait for his word.
-  NEXT: his phone test of 0.49-0.68; first aid is parked; his word on Talk (plan
+  HIS WORDS (2026-12-26/27): "I want my voice to be stunning. What about video?", then "Yes" to 0.69 = f1ce985: the film's whole
+  sound at the desktop's -14 LUFS (one gain, limiter at -1.5 dBFS) and the desktop's glow 0.25 + contrast 1.08 + lift 0.03 on the
+  camera's picture only; both in Make film, so his old takes gain too. MEASURED on the PC: a test sound -17.2 -> -14.0 LUFS (ffmpeg
+  ebur128 agrees); skin colours within 1.1 levels of 255 of the desktop's code on average (at most 7). PC tests green (Java 578).
+  Run 52042101281 PENDING at this line. How loud his own takes were before: not measured. OFFERED, not built: RNNoise, only if he
+  still hears the room under his words; exposure set on his face while recording; a de-esser only if "s" sounds sharp to him.
+  He dropped the held header (0.68's scroll fault): do not bring it up again. He asked for fewer things he did not ask for.
+  NEXT: his phone test of 0.49-0.69; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.
   No live Gemini requests unless he asks.

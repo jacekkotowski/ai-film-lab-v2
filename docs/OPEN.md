@@ -918,11 +918,11 @@ section with the commit id -- do not delete it.
   with one real voice (not his) and a real room noise: room 20 dB under the voice: pauses -25 -> -86 dB, spectrum 4.6 -> 3.8 dB from
   the voice without the room; at 10 dB: -16 -> -40 and 8.2 -> 6.1; 3-6 and 6-10 kHz in the consonants within 0.3 dB. The filter after
   the chain was worse at every level. My JavaScript = the official program to 64.5 dB. 10.6 s take: 1.1 s in the PC's browser.
-  Run 52044540064 PENDING at this line. NOT known: the time on his phone, his own voice and room, how it sounds to him.
+  Run 52044540064 green; v0.70 released, QuickFilm.apk 16,412,301 B (API). Emulator: 1.8-3.6 s a take of 8-9.5 s. NOT known: the time on his phone, his own voice and room, how it sounds to him.
   HIS WORDS (2026-12-27): "Do a bit of space". 0.71 = aefc7fc: Space.java, a small room around the voice only (feedback delay network, 20 dB
   under it, 0.35 s, from 12 ms, 250-5000 Hz), after the filter, cuts and speed, before music and loudness. MEASURED on the PC, one real
   voice (not his): no band of the voice changes by more than 0.1 dB; 52 ms for 10.6 s. The amount is CHOSEN, he has not heard it;
-  Space.UNDER_DB is the one number to change (smaller = more room). Run 52045075454 PENDING at this line.
+  Space.UNDER_DB is the one number to change (smaller = more room). Run 52045075454 green; v0.71 released, QuickFilm.apk 16,412,301 B (API). Not on his phone.
   NEXT: his phone test of 0.49-0.71; first aid is parked; his word on Talk (plan
   2026-12-24, section 3.2: first one take on his phone, to measure Whisper's time and its wrong words).
   Seen on the way, not asked for, not done: apk-quickfilm's README still says "step 0"; the depth and Whisper models stay in memory after their work.

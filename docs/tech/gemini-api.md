@@ -111,3 +111,25 @@ His how-to script without numbers (5 middle sections), sections that could be ac
 Number scripts with the second version, lite, once each: coffee 4 of 7, coin 3 of 6, flood 1 of 7.
 **Learned:** an optional field far from its group in a flat schema is left out (T23's count in both first answers, its
 holder in one). Moved next to its group, with a schema `description` that says where it is needed: in all 6 later answers.
+
+## Slides on other topics, and the "latest" names (2027-01-01, the 0.73 prompt as released)
+
+Six invented scripts, one request each; sections that could be accepted (by the app's rules, not by whether the drawing fits):
+
+| script | 3.5-flash | 3.5-flash-lite | gemini-flash-latest |
+|---|---|---|---|
+| bread | 5 of 5 | 5 of 5 | no answer in 240 s |
+| post riders (history) | 4 of 4 | 3 of 4 | no answer in 240 s |
+| sleep | 4 of 4 | 3 of 4 | 3 of 4 |
+| unpivot (Power Query) | 3 of 4 | 4 of 4 | 3 of 4 |
+| a dog's fear (story) | 3 of 4 | 3 of 4 | 1 of 4 |
+| promises (opinion) | 1 of 4 | 0 of 4 | 0 of 4 |
+| all | 20 of 25, 47-135 s | 18 of 25, 3-6 s | 7 of 16 answered, 41-188 s |
+
+Steps and things work on any topic; opinions get no picture. Weak: the 29 drawings are about phones and networks, so
+Gemini takes the nearest (a key for "Lid off", a heart for "Crust soft", a map pin for "Sunday").
+
+**General names:** `gemini-flash-latest` and `gemini-flash-lite-latest` exist; Google moves them to each new release with two
+weeks' notice by email (aistudio.google.com/docs/models). On this day they answered as gemini-3.8-flash and gemini-3.5-flash-lite;
+`gemini-3.5-flash` was answered by gemini-3.6-flash in 6 of 6. The app takes any name in Settings, Model name. A name Google
+no longer knows is an error there: `askBoth` goes to Lite only when busy, silent or at the free limit.

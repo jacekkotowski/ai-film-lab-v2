@@ -1,5 +1,18 @@
 # The start of an Android microphone (`AudioRecord`)
 
+## Which microphone a recording uses (a USB or wireless one)
+
+Read on 2027-01-01 in Android's own code (`frameworks/av`, main, `services/audiopolicy/enginedefault/src/Engine.cpp`).
+
+- The app never says which microphone it wants; Android chooses by the audio source. QuickFilm (`Recorder.java`) asks for
+  `VOICE_RECOGNITION`, for camera and voice takes alike. Order there: wired headset, **USB headset, USB device**, Bluetooth LE,
+  the phone's own microphone. (A Bluetooth call headset comes first only while it is the device for calls.)
+  So a USB microphone receiver is used when Android sees it as a sound input.
+- `CAMCORDER` is the other way round: the phone's own microphones come first. Don't switch to it.
+- A phone maker may change these rules; a developer option ("Disable USB audio routing") turns the automatic choice off.
+- To know for certain: `AudioRecord.getRoutedDevice()` after `startRecording()`; to insist: `setPreferredDevice()`.
+  QuickFilm does neither (0.73), and it does not show which microphone is used. Not checked on his phone.
+
 Read and measured 2026-12-25 for QuickFilm 0.61.
 
 - **The first samples can be zeros, then the sound fades in.** One phone owner had to throw away the first 10,000 samples at

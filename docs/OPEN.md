@@ -18,8 +18,10 @@ section with the commit id -- do not delete it.
   0.73 RELEASED: v0.73 targets af0af17, QuickFilm.apk 51,630,041 B, sha256 dbcda68b... (downloaded and compared),
   signer CN=QuickFilm; run 53171178079 green (build, smoke at the first try, release). The emulator run does not use
   ☢️ Slides. Live numbers: docs/tech/gemini-api.md.
-  ON HIS PHONE it "works like a charm" (2027-01-01). Offered, not built: the microphone's name on the Record screen (his is a
-  wireless Saramonic on USB; docs/tech/android-microphone.md), more everyday drawings (six topics measured: gemini-api.md).
+  ON HIS PHONE it "works like a charm" (2027-01-01). Then his "Yes and a lib with common used symbols": 0.74 BUILT,
+  ee00443: the microphone's name on the Record screen (his is a wireless Saramonic on USB; docs/tech/android-microphone.md),
+  64 drawings, a shelf Symbols, Slides' pictures changed by hand. Its release follows the green run on main. To ask him: which
+  microphone the Record screen names.
   Left: Gemini did not cross out "no company"; no form to change such a picture by hand.
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

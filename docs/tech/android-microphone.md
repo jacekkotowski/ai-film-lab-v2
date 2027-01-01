@@ -11,7 +11,7 @@ Read on 2027-01-01 in Android's own code (`frameworks/av`, main, `services/audio
 - `CAMCORDER` is the other way round: the phone's own microphones come first. Don't switch to it.
 - A phone maker may change these rules; a developer option ("Disable USB audio routing") turns the automatic choice off.
 - To know for certain: `AudioRecord.getRoutedDevice()` after `startRecording()`; to insist: `setPreferredDevice()`.
-  QuickFilm does neither (0.73), and it does not show which microphone is used. Not checked on his phone.
+  QuickFilm names the microphone in use since 0.74 (`getRoutedDevice`), and never insists. Not checked on his phone.
 
 Read and measured 2026-12-25 for QuickFilm 0.61.
 

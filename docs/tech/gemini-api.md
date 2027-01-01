@@ -133,3 +133,9 @@ Gemini takes the nearest (a key for "Lid off", a heart for "Crust soft", a map p
 weeks' notice by email (aistudio.google.com/docs/models). On this day they answered as gemini-3.8-flash and gemini-3.5-flash-lite;
 `gemini-3.5-flash` was answered by gemini-3.6-flash in 6 of 6. The app takes any name in Settings, Model name. A name Google
 no longer knows is an error there: `askBoth` goes to Lite only when busy, silent or at the free limit.
+
+**0.74, 64 drawings (35 new, everyday ones; the longer list in the schema is accepted), same six scripts, same day:**
+3.5-flash 24 of 25, 3.5-flash-lite 14 of 25; then the app adds the opening step Gemini leaves out and the prompt says "table
+(furniture)": 3.5-flash 18 of 18 answered (three scripts refused, 429: the free tier gives this model 5 requests a minute and 20 a day, and the
+tests had used them; his app may share that count, so at most one round of 3.5-flash a day), lite 19 and 18 of 25. His film: 5 of 5 and 5 of 5; lite 5, 5, 3.
+The drawings fit far better (a pot for the lid, moon, bed, calendar). Lite still puts things into a bed or a pot (refused).

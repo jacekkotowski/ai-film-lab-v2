@@ -141,7 +141,8 @@ def paint(color):
 def thing(step, items):
     """A person, a tree... from the app's library: one object. All of one kind and colour share their mesh."""
     item, color = items[step["item"]], step.get("color")
-    name = f"{step['item']} {color or ''}".strip()
+    up = round(step["size"][2] - item["size"][2], 6) if item.get("cut") else 0     # a target on a longer stand
+    name = f"{step['item']} {color or ''}{f' {up:+g} m' if up else ''}".strip()
     mesh = bpy.data.meshes.get(name)
     if not mesh:
         whole = bmesh.new()
@@ -162,11 +163,14 @@ def thing(step, items):
             old = obj.data
             bpy.data.objects.remove(obj)
             bpy.data.meshes.remove(old)
+        for v in whole.verts:
+            if up and v.co.z > item["cut"]:
+                v.co.z += up
         whole.to_mesh(mesh)
         whole.free()
     obj = bpy.data.objects.new(step["id"], mesh)
     bpy.context.collection.objects.link(obj)
-    obj.scale = [step["size"][2] / item["size"][2]] * 3
+    obj.scale = [1 if item.get("real") else step["size"][2] / item["size"][2]] * 3      # real: it keeps its size
     return obj
 
 

@@ -22,8 +22,12 @@ section with the commit id -- do not delete it.
   On his phone: 0.2 "works" (2027-01-01).
   0.3 (his "Yes, build 0.3 with library, colours and north", then "soldiers silhouettes too in shooting positions ...
   dynamic sports shooting"): 16 things in real sizes (4 of them shooters), his own shapes kept, 8 colours, north, bearings
-  in degrees or mils. drawing.py brings things, colours and north to Blender (fixture things.json). Run 53188458370 green to its end; 0.3 not yet on his phone. Next, each only on his
-  yes: 0.4 terrain (heights in colour, contour lines, line of sight), 0.5 saved views; targets and barricades for stages.
+  in degrees or mils. drawing.py brings things, colours and north to Blender (fixture things.json). Run 53188458370 green to its end; 0.3 not tried on his phone as far as he said.
+  0.4 (his "Yes, build targets and barricades as 0.4"): six targets in the sizes of the IPSC rules
+  (docs/tech/shooting-stage.md) and six stage things; a turned shooter is caught where they look at a target;
+  drawing.py knows targets on a longer stand. Run 53191385569 (4a63fdd) green to its end; dist/QuickSolid-0.4.apk,
+  415,004 B. Not yet on his phone. Next, each only on his yes: 0.5 terrain (heights in colour, contour lines,
+  line of sight), then saved views.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

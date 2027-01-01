@@ -54,11 +54,16 @@ details. **This file wins where they disagree.**
 13. **Hooks run from the repo root** (`.claude/settings.json`: paths like
     `film/.claude/hooks/…`); `$CLAUDE_PROJECT_DIR` broke them in a session
     that had moved here from another folder.
-14. **App repos (`apk-*`): secrets, tags and releases are my job, never his.**
-    When a cloud session is refused (Actions API 403, tag push refused), I
-    attach his computer (`list_computer_folders` → `request_computer_folder`)
-    and do it there; I never hand him the step or say only he can do it
-    (2026-12-07: I wrongly told him to set QuickFilm's secrets by hand).
+14. **App repos (`apk-*`): keys, tags and releases are my job, never his, and
+    his computer is not needed.** All keys and passwords are in the private
+    repo `apk-signing-keys/<app>/` (attach it with `add_repo`, never print
+    them, never ask him). Build and sign in the cloud session (`build.sh`),
+    after green CI, and give him the APK. A repo whose GitHub secrets are set
+    releases by itself on a green push to main (QuickFilm, Stash Reader);
+    a new one, where setting secrets answers 403, gets the signed APK in
+    `dist/`, linked in its README (Codec2 Recorder, QuickSolid). Do not ask
+    for his computer for this (2027-01-01: I did, and he had to tell me four
+    times where the keys are; 2026-12-07: I told him to set secrets by hand).
 15. **A link only to a file that exists.** Give a download link only after
     the API shows the asset, with its size (2026-12-08: he got a 404 link to
     v0.12 before the release existed).

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Quick 3D: touch mockup (a drawing, nothing works)</title>
+<style>body{margin:0;background:#e9e7e2;font-family:"DejaVu Sans",sans-serif;padding:28px;width:1504px;box-sizing:border-box}
+#r{display:flex;gap:24px}.c{width:344px}.c h2{font-size:19px;margin:0 0 4px;color:#1b1f24}.c p{font-size:14px;line-height:1.4;margin:0 0 12px;color:#454b52;height:60px}
+svg{display:block;border-radius:26px;background:#171b21}text{font-family:"DejaVu Sans",sans-serif}</style><div id="r"></div>
+<script>
+const A='#ffb02e',B='#7cc4ff',T='#eef1f4',D='#8b95a1';
+const pr=(x,y,z,o=[172,400],k=44)=>{const a=-.62,X=x*Math.cos(a)-y*Math.sin(a),Y=x*Math.sin(a)+y*Math.cos(a);return[o[0]+X*k,o[1]+Y*k*.48-z*k*.88]};
+const P=(pts,f,s='#0d1014',w=1.5,e='')=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`;
+const L=(a,b,c,w=2,e='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const t=(x,y,s,c=T,z=15,e='text-anchor="middle"')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" ${e}>${s}</text>`;
+const pill=(x,y,s,c=A,w)=>{w=w||s.length*9.5+22;return`<rect x="${x-w/2}" y="${y-17}" width="${w}" height="34" rx="17" fill="#171b21" stroke="${c}" stroke-width="2"/>`+t(x,y+6,s,c,16)};
+const finger=(x,y)=>`<circle cx="${x}" cy="${y}" r="27" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`;
+const grid=()=>{let s='';for(let i=-5;i<=5;i++)s+=L(pr(i,-5,0),pr(i,5,0),'#2a313a',1)+L(pr(-5,i,0),pr(5,i,0),'#2a313a',1);return s};
+function box(x,y,w,d,h,o={}){const q=(a,b,c)=>pr(a,b,c);return P([q(x,y+d,0),q(x+w,y+d,0),q(x+w,y+d,h),q(x,y+d,h)],o.f||'#5d6b7b')+P([q(x,y,0),q(x,y+d,0),q(x,y+d,h),q(x,y,h)],'#465260')+P([q(x,y,h),q(x+w,y,h),q(x+w,y+d,h),q(x,y+d,h)],o.top||'#8291a2',o.sel?A:'#0d1014',o.sel?3:1.5)}
+const dock=(on,names=['Draw','Add','Measure','Photo'])=>`<rect y="634" width="344" height="86" fill="#20262e"/>`+names.map((n,i)=>t(43+i*86,682,n,n==on?A:T,15)+(n==on?`<rect x="${18+i*86}" y="694" width="50" height="3" rx="1.5" fill="${A}"/>`:'')).join('')+
+ `<rect x="14" y="14" width="76" height="40" rx="20" fill="#20262e"/>`+t(52,40,'Undo')+`<rect x="254" y="14" width="76" height="40" rx="20" fill="#20262e"/>`+t(292,40,'Top');
+const S=b=>`<svg width="344" height="720" viewBox="0 0 344 720">${b}</svg>`;
+// 1 ring
+const sect=(c,a,on)=>{const r0=40,r1=104,h=.72,p=(r,x)=>[c[0]+r*Math.cos(x),c[1]+r*Math.sin(x)];const[a1,a2,a3,a4]=[p(r0,a-h),p(r1,a-h),p(r1,a+h),p(r0,a+h)];return`<path d="M${a1}L${a2}A${r1} ${r1} 0 0 1 ${a3}L${a4}A${r0} ${r0} 0 0 0 ${a1}Z" fill="${on?A:'#2b333d'}" fill-opacity=".96"/>`};
+const c1=[165,300];const ring=[[-Math.PI/2,'Pull',1],[0,'Turn'],[Math.PI/2,'Size'],[Math.PI,'Drill']];
+const s1=S(grid()+box(-2,-1.6,4,3.2,2.2,{sel:1,top:'#a9854a'})+ring.map(r=>sect(c1,r[0],r[2])).join('')+ring.map(r=>t(c1[0]+73*Math.cos(r[0]),c1[1]+73*Math.sin(r[0])+6,r[1],r[2]?'#171b21':T,16)).join('')+finger(...c1)+dock());
+// 2 turn
+const c2=pr(0,0,0),rr=(d,r)=>{const a=d*Math.PI/180;return pr(r*Math.cos(a),r*Math.sin(a),0)};let tick='';for(let d=0;d<360;d+=15)tick+=L(rr(d,3.05),rr(d,d%45?3.25:3.45),d%45?D:T,d%45?1.5:2.5);
+const arc=[];for(let d=75;d<=105;d+=2)arc.push(rr(d,3.05));const h2=rr(105,4.3);
+const s2=S(grid()+P(Array.from({length:72},(_,i)=>rr(i*5,3.05)),'none',D,2)+tick+box(-1.5,-1,3,2,1.5,{sel:1})+`<polyline points="${arc.join(' ')}" fill="none" stroke="${A}" stroke-width="6"/>`+L(rr(105,3.05),h2,A,3)+`<circle cx="${h2[0]}" cy="${h2[1]}" r="13" fill="${A}"/>`+finger(h2[0],h2[1]+4)+pill(172,150,'30°')+t(172,190,'tap the number to type it',D,13)+dock());
+// 3 loupe
+const o3=[[-3,-2],[2.5,-2],[2.5,2]].map(p=>pr(p[0],p[1],0)),f3=pr(-1,2.1,0);
+const s3=S(grid()+o3.slice(1).map((p,i)=>L(o3[i],p,B,4)).join('')+L(o3[2],f3,B,4,'stroke-dasharray="2 9"')+L(f3,o3[0],D,2,'stroke-dasharray="4 7"')+o3.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${B}"/>`).join('')+finger(...f3)+
+ `<circle cx="${f3[0]}" cy="${f3[1]-150}" r="62" fill="#10141a" stroke="${T}" stroke-width="3"/>`+L([f3[0]-58,f3[1]-172],[f3[0]+58,f3[1]-128],'#3a4450',2)+L([f3[0]-48,f3[1]-112],[f3[0]+48,f3[1]-188],'#3a4450',2)+L([f3[0]-16,f3[1]-150],[f3[0]+16,f3[1]-150],A,3)+L([f3[0],f3[1]-166],[f3[0],f3[1]-134],A,3)+pill(f3[0]+10,f3[1]-240,'3.50 m',B)+dock('Draw')+`<rect x="3" y="3" width="338" height="714" rx="24" fill="none" stroke="${B}" stroke-width="5"/>`);
+// 4 photo
+const w=[[20,170],[324,120],[324,560],[20,500]],door=[[60,246],[128,239],[128,521],[60,508]],win=[[180,232],[290,219],[290,352],[180,347]];
+const s4=S(P(w,'#b9a88e','none')+`<polygon points="20,500 324,560 324,634 0,634 0,500" fill="#7d7467"/>`+P(door,'#6d4a31',A,4)+door.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${A}"/>`).join('')+P(win,'#cfe3f0',B,3,'stroke-dasharray="9 6"')+pill(94,385,'2.00 m',A)+pill(94,212,'0.90 m',A)+pill(235,196,'≈ 1.55 m',B)+pill(235,386,'window?',B)+t(172,98,'You know the door. The rest is worked out.',T,13.5)+dock('Photo'));
+const C=[['1  Hold, slide, let go','Hold a face: four choices open round the finger. Slide up = Pull. Nothing else opens.',s1],['2  Turn with one finger','No twisting with two fingers. A ring, a handle outside the shape, a click every 15°.',s2],['3  Place a point','The blue frame says: one finger draws now. A loupe shows what the finger hides.',s3],['4  Measure from a photo','Amber = you typed it. Blue = worked out. A “?” = the AI’s word, until you tap it.',s4]];
+document.getElementById('r').innerHTML=C.map(c=>`<div class="c"><h2>${c[0]}</h2><p>${c[1]}</p>${c[2]}</div>`).join('');
+</script>

@@ -5,6 +5,7 @@ and when. Newest facts at the top of each file.
 
 | file | what | used by |
 |---|---|---|
+| [touch-3d.md](touch-3d.md) | drawing in 3D with a finger (rings, loupe, handles), how exact a length from one photo is, a step file rebuilt in Blender | plan 2027-01-01 (quick 3D), nothing built |
 | [manifold-3d.md](manifold-3d.md) | solids in a web page (extrude, drill, join): sizes, times, traps; which 3D apps Android has; free elevation of Poland; language models that run on a phone | plan 2027-01-01 (quick 3D), nothing built |
 | [code-templates.md](code-templates.md) | one idea in R, SQL, Excel, DAX, Python and JavaScript: how names are quoted, what Excel stores, what DAX asks for; how the templates are run for real | QuickFilm 0.63 (the library's code) |
 | [android-gallery.md](android-gallery.md) | when Android's gallery does not take a finished film: 32 files of one name, a file that is gone but still on its list, a full phone | QuickFilm 0.62 (a finished film is never lost) |

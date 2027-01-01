@@ -9,6 +9,8 @@ section with the commit id -- do not delete it.
 - 2027-01-01 [all] Quick 3D drawings (a light SketchUp of his own): a PLAN only,
   docs/plans/2027-01-01/PLAN-quick-3d.md; facts in docs/tech/manifold-3d.md.
   Nothing built; waits for his answers (map or drawing first, phone or PC).
+  Added: palettes and fingers, dimensions from a photo, Blender (the step file tried in
+  Blender 5.2.1: same volumes); facts in docs/tech/touch-3d.md, picture touch-mockup.png.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

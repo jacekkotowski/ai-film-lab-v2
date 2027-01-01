@@ -34,3 +34,42 @@ Not in it: free sculpting of a mesh (Nomad Sculpt exists), rounded edges, .skp f
 ## Open, for him
 
 1. Is step 1 or step 2 first?  2. Phone first or PC first?  3. An app of its own, or a page in QuickFilm?
+
+## Fingers and palettes (his ask, the same day; picture: `touch-mockup.png`, a drawing, nothing works)
+
+Facts and sources: `docs/tech/touch-3d.md`.
+
+1. **Two fingers are always the camera** (drag = slide, pinch = nearer). They never change a shape. No twisting of shapes.
+2. **One finger:** on a handle it changes the shape; anywhere else it turns the view; while drawing it draws, and a blue
+   frame round the screen says so.
+3. **Tap = the likely tool comes by itself:** a face gets an arrow and a number, a shape gets move arrows, two shapes get
+   Join / Drill. One set of handles at a time.
+4. **Hold (about 0.35 s, a buzz) = a ring of four round the finger**, for the thing under it; slide towards one, let go;
+   let go in the middle = nothing. Always the same four places. Never more than four, never a second ring.
+   Face: Pull, Turn, Size, Drill. Empty ground: Outline, Box, Cylinder, Point. A dimension: Type, Lock, Hide, Delete.
+5. **Everything in a ring is also a button** at the bottom once the thing is tapped; the ring is only the quick way.
+6. **Turn:** one ring, its handle outside the shape, a click every 15 degrees, finer the farther the finger goes out.
+7. **A point:** a loupe above the finger, snapping to corners, middles and the grid; the point counts when he lets go.
+8. **Every number can be tapped and typed.** The finger is for about, the number is for exact.
+9. Nothing starts at the left or right edge (Android's Back). Undo is a button.
+
+## Dimensions and a photo
+
+- Dimensions: length, height, angle (also bearing and slope). Tap one and type: the shape follows.
+- **Three kinds, never mixed up:** typed by him (amber); worked out (blue, with "≈" and its likely error from a photo);
+  the AI's word ("?", until he taps it).
+- **Photo, no AI, offline:** tap the four corners of something he knows (a door, a sheet), type its two sides; then every
+  length on the same wall or floor is worked out. Simulated, not tried on a photo: see the facts file.
+- **Photo with AI (Gemini):** it only names things and proposes their corners; he drags them right. Sizes come from the
+  known thing, never from the AI. Then each becomes a box with its measures, standing on the floor.
+- Not possible from one photo: what is hidden, and depth off the known surface (a box needs its base on the known floor).
+
+## Blender
+
+The same file goes to Blender as it is: z up, metres, degrees turned x then y then z. Tried with Blender 5.2.1 (facts file).
+One small script in `fly/` would read it: each step a named object, drill and join as modifiers he can still change.
+Also a `.glb` for everything else. One way only: changes made in Blender do not come back into the step file.
+
+## New order proposed
+
+1 Draw with the ring and dimensions (+ the Blender script) -> 2 Measure from a photo, offline -> 3 Map -> 4 Film -> 5 AI.

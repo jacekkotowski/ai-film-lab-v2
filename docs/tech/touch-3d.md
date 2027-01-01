@@ -55,3 +55,6 @@ or delete them. QuickSolid has the endpoint, midpoint, centre, divisions, parall
 
 **A held finger by a timer** (`setTimeout` from `pointerdown`): when the page is busy the timer runs before the "up" that came earlier, and a tap
 becomes a hold. Compare `timeStamp` of up and down (QuickSolid, found on GitHub's slow machine).
+
+**localStorage in an Android WebView is written late:** an app force-stopped right after a change lost that change (QuickSolid, seen in the
+emulator, 2027-01-01). What must not be lost goes through a bridge into a file (`FileOutputStream`, `getFD().sync()`, rename).

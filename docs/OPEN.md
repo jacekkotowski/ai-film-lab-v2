@@ -17,12 +17,12 @@ section with the commit id -- do not delete it.
   dl.google.com since 2027-01-01 (his yes), so build.sh runs there with build-tools 36.0.0 and platform 36.
   0.2 (same day, his "Build magnet sculpting" and "helper lines and points to interact and attract between the
   two shapes"): the magnet, points of an outline, corner to corner, gaps, rows, halfway, parallel (plan, "Built: 0.2").
-  Also: the lathe is one stroke, changes are on the disk at once. GitHub's run 53177566749 for e638aba is green,
-  emulator included; the APK he got (402,652 B) is the same commit, built and signed in the cloud session.
+  Also: the lathe is one stroke, changes are on the disk at once. GitHub's run 53177566749 for e638aba was green,
+  but its emulator test had stopped halfway (found with 0.3; such a run now fails); the APK he got (402,652 B) is the same commit, built and signed in the cloud session.
   On his phone: 0.2 "works" (2027-01-01).
   0.3 (his "Yes, build 0.3 with library, colours and north", then "soldiers silhouettes too in shooting positions ...
   dynamic sports shooting"): 16 things in real sizes (4 of them shooters), his own shapes kept, 8 colours, north, bearings
-  in degrees or mils. drawing.py brings things, colours and north to Blender (fixture things.json). Next, each only on his
+  in degrees or mils. drawing.py brings things, colours and north to Blender (fixture things.json). Run 53188458370 green to its end; 0.3 not yet on his phone. Next, each only on his
   yes: 0.4 terrain (heights in colour, contour lines, line of sight), 0.5 saved views; targets and barricades for stages.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan

@@ -6,6 +6,15 @@ names its stage. An entry stays until it is measured or fixed AND Jacek
 has seen it work in a real render. When fixed: move it to the bottom
 section with the commit id -- do not delete it.
 
+- 2027-01-01 [all] QuickFilm 0.73, pictures of things (his screenshot of 0.72: ☢️ Slides gave "no picture"
+  for every section of his Reticulum how-to; "I do not know how to use it"). Cause, read in the code: the 7 recipes
+  Gemini may name (Gemini.SCENE_RECIPES) are almost all for numbers, and prompts/scene.md says `none` for the rest.
+  HIS YES to: about 25 drawings and a few arrangements the app places, Gemini names things, links and cue words;
+  one line "No picture for 2, 3" and a button to the library in place of the red cards; STILLS FIRST.
+  Stills of slides 1-3 made with the app's kit: docs/plans/2027-01-01/samples/ (things.js, stills.js, sheet.png).
+  Titles and labels there are mine, from Gemini's ideas on his screenshot; his script was not seen.
+  kit.problems misses a line that runs through a word: `crossed` in things.js finds it; take it into the app.
+  App unchanged. NEXT: his word on the stills, then 0.73 in apk-quickfilm.
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch
   claude/desktop-android-video-app-23d5j6, NOT on main). Step 0 (e), depth per

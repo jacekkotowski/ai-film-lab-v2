@@ -19,6 +19,8 @@ section with the commit id -- do not delete it.
   Claude sets both on his computer once list_computer_folders shows it.
   0.2 (same day, his "Build magnet sculpting" and "helper lines and points to interact and attract between the
   two shapes"): the magnet, points of an outline, corner to corner, gaps, rows, halfway, parallel (plan, "Built: 0.2").
+  Also: the lathe is one stroke, changes are on the disk at once. GitHub's run 53177566749 for e638aba is green,
+  emulator included; the APK he got (402,652 B) is the same commit, built and signed in the cloud session.
   NOT TESTED on his phone.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan

@@ -12,7 +12,10 @@ section with the commit id -- do not delete it.
   apk-signing-keys/apk-quicksolid/. Plan: docs/plans/2027-01-01/PLAN-quick-3d.md. Blender side:
   fly/library/rigs/drawing.py, tested against the app's own volumes (bpy 5.2.1).
   OPEN: the repo's secrets KEYSTORE_B64 and KS_PASS are NOT set (Actions API 403 from the cloud, his
-  computer was not in the list). Until then GitHub builds and tests but releases nothing. NEXT (rule 14):
+  computer was not in the list). Until then GitHub builds and tests but releases nothing (making a release
+  from the cloud session was refused too). GitHub's run 53172887260 for 63af8df is green, emulator included.
+  The 0.1 APK he got (390,364 B) was built and signed with the real key in the cloud session: the environment
+  now allows dl.google.com (his yes), so `build.sh` runs there with build-tools 36.0.0 and platform 36. NEXT (rule 14):
   Claude sets both on his computer once list_computer_folders shows it.
   NOT TESTED on his phone. Next step, his ask: a magnet that pulls the surface (plan, "Sculpting").
 

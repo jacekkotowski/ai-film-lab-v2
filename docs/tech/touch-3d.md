@@ -47,8 +47,8 @@ others. Shift or the arrow keys lock a direction; on the iPad locks are buttons 
 or right after a move. Arrays: after a copy, give the number of copies. The iPad's tape measure also sets guides, and has buttons to hide
 or delete them. QuickSolid has the endpoint, midpoint, centre, divisions, parallel, right angle, level and same-size catches.
 
-**From a cloud session** maven.google.com sends every file on to dl.google.com, which the network refuses: no Android SDK there,
-so an APK is built by GitHub.
+**From a cloud session** maven.google.com sends every file on to dl.google.com, which the network refused until
+2027-01-01; the environment `quickfilm-and-film-lab` now allows it, so the SDK's build tools can be fetched and an APK built there.
 
 **A tap on a canvas that opens a sheet:** Android then makes a click of the same tap, and it lands on the sheet. `touchstart` with
 `preventDefault()` on the canvas stops it (found by QuickSolid's touch test).

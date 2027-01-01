@@ -52,3 +52,6 @@ or delete them. QuickSolid has the endpoint, midpoint, centre, divisions, parall
 
 **A tap on a canvas that opens a sheet:** Android then makes a click of the same tap, and it lands on the sheet. `touchstart` with
 `preventDefault()` on the canvas stops it (found by QuickSolid's touch test).
+
+**A held finger by a timer** (`setTimeout` from `pointerdown`): when the page is busy the timer runs before the "up" that came earlier, and a tap
+becomes a hold. Compare `timeStamp` of up and down (QuickSolid, found on GitHub's slow machine).

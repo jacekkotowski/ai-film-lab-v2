@@ -89,10 +89,20 @@ As planned, and added on his word the same day:
 Different from the plan: a measure has Type and Delete, not Lock and Hide. Left out: guide lines of his own that stay (the ends and
 middle of a measure catch a finger, so a measure does that job).
 
-## Sculpting: next, on his yes
+## Sculpting: the proposal (built as 0.2, below)
 
 He asked for a "mesh sculpture magnet" and likes the early Rhino for its direct mesh editing. Proposal:
 1. **Magnet:** hold on a surface, pull; the surface follows, strongest under the finger and fading to a radius he sees as a circle.
    Kept in the file as a step ("at, direction, how far, radius"), so it can be undone, typed and rebuilt in Blender.
 2. **Points:** a shape's corners, edges and sides as handles to drag one by one, with the same magnets.
 Both work on a refined mesh (manifold has `refineToLength` and `warp`; read in its type file, not tried).
+
+## Built: 0.2 (2027-01-01)
+
+- **Sculpt:** a finger on the shape pulls its surface, a circle shows how wide. A pull is kept in its step: `pulls: [{p, v, r}]`; a point
+  t = distance / r away goes along by (1 - t^2)^2 of v. Typed, undone, and rebuilt by `drawing.py` (same formula, other triangles).
+- **Points:** an outline's or a lathe profile's corners dragged one by one, added and removed. Not on a shape that is already pulled.
+- **Between shapes:** any corner or middle taken by the finger goes onto a corner, middle, third, quarter, edge or side of another shape;
+  moving by the middle, corners at the same height catch each other; sides of turned shapes touch or come in line; halfway between two;
+  the same gap as the next pair; turning stops parallel. The gap to the next shape is a number to type.
+- Left out: the wider mesh editing of Rhino (single points of a pulled surface), joining two edges to weld them.

@@ -17,7 +17,9 @@ section with the commit id -- do not delete it.
   The 0.1 APK he got (390,364 B) was built and signed with the real key in the cloud session: the environment
   now allows dl.google.com (his yes), so `build.sh` runs there with build-tools 36.0.0 and platform 36. NEXT (rule 14):
   Claude sets both on his computer once list_computer_folders shows it.
-  NOT TESTED on his phone. Next step, his ask: a magnet that pulls the surface (plan, "Sculpting").
+  0.2 (same day, his "Build magnet sculpting" and "helper lines and points to interact and attract between the
+  two shapes"): the magnet, points of an outline, corner to corner, gaps, rows, halfway, parallel (plan, "Built: 0.2").
+  NOT TESTED on his phone.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

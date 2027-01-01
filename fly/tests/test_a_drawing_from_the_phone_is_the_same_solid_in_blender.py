@@ -10,6 +10,7 @@ same. Needs Blender (or the bpy package); without it the test is skipped.
 """
 
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -65,6 +66,22 @@ class TestDrawing(unittest.TestCase):
                     self.assertAlmostEqual(a, b, delta=1e-4)
         self.assertEqual(got["shape1"]["mods"], ["drill hole1", "drill cut1", "join shape2"])
         self.assertIn("measure1 8.000 m", got)
+
+    def test_a_surface_pulled_by_the_magnet_is_pulled_in_blender_too(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        box = {"id": "box", "do": "extrude", "outline": [[0, 0], [4, 0], [4, 4], [0, 4]], "height": 4, "pulls": [{"p": [2, 2, 4], "v": [0, 0, 1], "r": 1}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "d.json").write_text(json.dumps({"steps": [box]}))
+            done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
+            self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
+            (tmp / "check.py").write_text(CHECK)
+            said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])["box"]
+        self.assertAlmostEqual(got["volume"], 64 + math.pi / 3, delta=0.03)      # the hill: pi r^2 h / 3, as the app's own test
+        self.assertAlmostEqual(got["max"][2], 5, delta=0.02)
 
 
 if __name__ == "__main__":

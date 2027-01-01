@@ -16,7 +16,8 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Matrix
+import bmesh                          # after bpy: the bpy package brings it
+from mathutils import Matrix, Vector
 
 SEGMENTS = 64            # corners of a circle, as in the app (js/solids.js)
 WORD = {"drill": "DIFFERENCE", "join": "UNION"}
@@ -59,6 +60,29 @@ def lathe(name, outline):
     return add_object(name, verts, faces)
 
 
+def bend(obj, pulls):
+    """The app's magnet (js/model.js `bend`): each pull takes a point t = distance / r from p along by (1 - t^2)^2 of v.
+    The surface is cut into triangles a sixth of the narrowest pull first (at most 45 along the shape), then moved."""
+    size = max(obj.dimensions) if obj.dimensions.length else 0
+    size = size or max(max(v.co[i] for v in obj.data.vertices) - min(v.co[i] for v in obj.data.vertices) for i in range(3))
+    longest = max(min(q["r"] for q in pulls) / 6, size / 45)
+    b = bmesh.new()
+    b.from_mesh(obj.data)
+    while True:
+        bmesh.ops.triangulate(b, faces=[f for f in b.faces if len(f.verts) > 3])
+        long = [e for e in b.edges if e.calc_length() > longest]
+        if not long:
+            break
+        bmesh.ops.subdivide_edges(b, edges=long, cuts=1)
+    for v in b.verts:
+        for q in pulls:
+            t = (v.co - Vector(q["p"])).length_squared / q["r"] ** 2
+            if t < 1:
+                v.co += Vector(q["v"]) * (1 - t) ** 2
+    b.to_mesh(obj.data)
+    b.free()
+
+
 def put(obj, step):
     obj.rotation_euler = [math.radians(d) for d in step.get("turn", (0, 0, 0))]   # x, then y, then z
     obj.location = step.get("at", (0, 0, 0))
@@ -98,6 +122,8 @@ def build(drawing):
             obj = lathe(name, step["outline"])
         else:
             raise SystemExit(f'Step "{name}": I do not know "{do}".')
+        if step.get("pulls"):
+            bend(obj, step["pulls"])
         put(obj, step)
         made[name] = parts[name] = obj
     bpy.context.view_layer.update()

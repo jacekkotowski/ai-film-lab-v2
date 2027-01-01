@@ -40,3 +40,15 @@ L turned 20/35/50 degrees, join): volumes equal within 0.000001 m3, bounding box
 - manifold `rotate([x,y,z])` = Blender's default XYZ euler. Both z up; three.js is y up (turn only for drawing).
 - A copied object keeps its modifiers, so a later step stacks on an earlier one.
 - Without a Blender: `uv pip install bpy==5.2.1` (Python 3.13, about 400 MB).
+
+**What SketchUp catches ("inference", help.sketchup.com, search excerpts read 2027-01-01).** Points: endpoint, midpoint, arc midpoint,
+intersection, on face, on edge, centre, guide point. Lines: along an axis, parallel, perpendicular, extend edge, tangent. Shapes: square and
+others. Shift or the arrow keys lock a direction; on the iPad locks are buttons and last for one action. A number may be typed during
+or right after a move. Arrays: after a copy, give the number of copies. The iPad's tape measure also sets guides, and has buttons to hide
+or delete them. QuickSolid has the endpoint, midpoint, centre, divisions, parallel, right angle, level and same-size catches.
+
+**From a cloud session** maven.google.com sends every file on to dl.google.com, which the network refuses: no Android SDK there,
+so an APK is built by GitHub.
+
+**A tap on a canvas that opens a sheet:** Android then makes a click of the same tap, and it lands on the sheet. `touchstart` with
+`preventDefault()` on the canvas stops it (found by QuickSolid's touch test).

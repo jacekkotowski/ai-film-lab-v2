@@ -1,0 +1,71 @@
+"""
+A drawing from the phone is the same solid in Blender.
+
+fixtures/drawing.json was made by QuickSolid's own code (a wall with a hole, a
+cut and a turned wing; a lathe shape with a hole), drawing.solids.json holds
+the volume and the corners the app works out for it. Blender must come to the
+same. Needs Blender (or the bpy package); without it the test is skipped.
+
+    python -m unittest discover tests
+"""
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RIG = HERE.parent / "library" / "rigs" / "drawing.py"
+CHECK = """
+import bpy, bmesh, json, sys
+bpy.ops.wm.open_mainfile(filepath=sys.argv[-1])
+deps, out = bpy.context.evaluated_depsgraph_get(), {}
+for o in bpy.context.scene.objects:
+    b = bmesh.new(); b.from_mesh(o.evaluated_get(deps).to_mesh()); b.transform(o.matrix_world)
+    p = [v.co for v in b.verts]
+    out[o.name] = {"volume": b.calc_volume(signed=True), "min": [min(q[i] for q in p) for i in range(3)], "max": [max(q[i] for q in p) for i in range(3)], "hidden": o.hide_render, "mods": [m.name for m in o.modifiers]}
+print("RESULT" + json.dumps(out))
+"""
+
+
+def runner():
+    """The command that runs a script in Blender, or None."""
+    blender = shutil.which("blender") or r"C:\Program Files\Blender\blender.exe"
+    if Path(blender).exists():
+        return lambda script, arg: [blender, "-b", "-P", str(script), "--", str(arg)]
+    if subprocess.run([sys.executable, "-c", "import bpy"], capture_output=True).returncode == 0:
+        return lambda script, arg: [sys.executable, str(script), "--", str(arg)]
+    return None
+
+
+class TestDrawing(unittest.TestCase):
+    def test_volumes_and_corners_are_the_apps(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            drawing = tmp / "drawing.json"
+            shutil.copy(HERE / "fixtures" / "drawing.json", drawing)
+            done = subprocess.run(run(RIG, drawing), capture_output=True, text=True)
+            self.assertTrue((tmp / "drawing.blend").exists(), done.stdout + done.stderr)
+            self.assertGreater((tmp / "drawing.glb").stat().st_size, 1000)
+            check = tmp / "check.py"
+            check.write_text(CHECK)
+            said = subprocess.run(run(check, tmp / "drawing.blend"), capture_output=True, text=True)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
+        for name, want in json.loads((HERE / "fixtures" / "drawing.solids.json").read_text()).items():
+            self.assertFalse(got[name]["hidden"])
+            self.assertAlmostEqual(got[name]["volume"], want["volume"], delta=1e-4)
+            for end in ("min", "max"):
+                for a, b in zip(got[name][end], want[end]):
+                    self.assertAlmostEqual(a, b, delta=1e-4)
+        self.assertEqual(got["shape1"]["mods"], ["drill hole1", "drill cut1", "join shape2"])
+        self.assertIn("measure1 8.000 m", got)
+
+
+if __name__ == "__main__":
+    unittest.main()

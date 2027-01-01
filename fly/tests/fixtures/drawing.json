@@ -1,0 +1,20 @@
+{
+"format": "quicksolid",
+"version": 1,
+"units": "m",
+"steps": [
+  {"id":"shape1","do":"extrude","outline":[[0,0],[8,0],[8,0.3],[0,0.3]],"height":2.5,"at":[0,0,0],"turn":[0,0,15]},
+  {"id":"hole1","do":"cylinder","r":0.1,"length":2.304,"at":[3.8642209,1.0333443,1.2],"on":"shape1","over":0.002,"through":true,"turn":[90,0,-165]},
+  {"id":"solid1","do":"drill","from":"shape1","with":"hole1"},
+  {"id":"cut1","do":"extrude","outline":[[1,1],[2,1],[2,2],[1,2]],"height":0.101,"at":[-0.0258819,0.0965926,0],"turn":[90,0,15],"on":"shape1","over":0.001,"into":true},
+  {"id":"solid2","do":"drill","from":"solid1","with":"cut1"},
+  {"id":"shape2","do":"extrude","outline":[[0,0],[3,0],[3,2],[1,2],[1,1],[0,1]],"height":1,"at":[1.9059697,0.6142307,0.5],"turn":[20,35,65],"on":"shape1"},
+  {"id":"solid3","do":"join","from":"solid2","with":"shape2"},
+  {"id":"lathe1","do":"lathe","outline":[[0,0],[1,0],[0.4,1.5],[0.8,2.5],[0,2.5]],"at":[12,0,0],"turn":[0,30,0]},
+  {"id":"hole2","do":"cylinder","r":0.1,"length":3.370025,"at":[13.251,0,2.1667956],"on":"lathe1","over":0.002,"through":true,"turn":[150,0,-90]},
+  {"id":"solid4","do":"drill","from":"lathe1","with":"hole2"}
+],
+"measures": [
+  {"id":"measure1","kind":"length","points":[{"on":"shape1","p":[0,0,0]},{"on":"shape1","p":[8,0,0]}]}
+]
+}

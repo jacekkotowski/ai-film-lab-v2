@@ -73,3 +73,26 @@ Also a `.glb` for everything else. One way only: changes made in Blender do not 
 ## New order proposed
 
 1 Draw with the ring and dimensions (+ the Blender script) -> 2 Measure from a photo, offline -> 3 Map -> 4 Film -> 5 AI.
+
+## Built (step 1, version 0.1, 2027-01-01): the app QuickSolid, repo `apk-quicksolid`
+
+As planned, and added on his word the same day:
+- **The whole screen is the drawing** (he had tried BlockBuilder): Android's bars hidden, the idle buttons under 4 % of the screen
+  (tested). The view turns 0.55 degrees a pixel, from the 3rd pixel on.
+- **Lathe:** half an outline beside an upright axis.
+- **Magnets and helper lines:** edges, middle, thirds and quarters of a side; the ends, middle and height of other shapes; same
+  size; level with earlier corners; right angle and parallel; else the grid. Green dashed line, a word, a small buzz. 13 px reach
+  (chosen, not measured). Magnets can be turned off and the grid fixed in the menu.
+- **From SketchUp** (its help pages): a side tapped twice repeats the last pull; a moved copy is repeated N times.
+- **Not three.js:** the app draws with WebGL itself (one file), so the only library is manifold-3d.
+
+Different from the plan: a measure has Type and Delete, not Lock and Hide. Left out: guide lines of his own that stay (the ends and
+middle of a measure catch a finger, so a measure does that job).
+
+## Sculpting: next, on his yes
+
+He asked for a "mesh sculpture magnet" and likes the early Rhino for its direct mesh editing. Proposal:
+1. **Magnet:** hold on a surface, pull; the surface follows, strongest under the finger and fading to a radius he sees as a circle.
+   Kept in the file as a step ("at, direction, how far, radius"), so it can be undone, typed and rebuilt in Blender.
+2. **Points:** a shape's corners, edges and sides as handles to drag one by one, with the same magnets.
+Both work on a refined mesh (manifold has `refineToLength` and `warp`; read in its type file, not tried).

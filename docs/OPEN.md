@@ -6,11 +6,15 @@ names its stage. An entry stays until it is measured or fixed AND Jacek
 has seen it work in a real render. When fixed: move it to the bottom
 section with the commit id -- do not delete it.
 
-- 2027-01-01 [all] Quick 3D drawings (a light SketchUp of his own): a PLAN only,
-  docs/plans/2027-01-01/PLAN-quick-3d.md; facts in docs/tech/manifold-3d.md.
-  Nothing built; waits for his answers (map or drawing first, phone or PC).
-  Added: palettes and fingers, dimensions from a photo, Blender (the step file tried in
-  Blender 5.2.1: same volumes); facts in docs/tech/touch-3d.md, picture touch-mockup.png.
+- 2027-01-01 [all] QuickSolid, his own light SketchUp for the phone: step 1 is BUILT as version 0.1
+  (his yes: "Yes, build the drawing step first, with dimensions and Blender"). Repo jacekkotowski/apk-quicksolid
+  (private: only private ones can be made from a cloud session), package pl.quicksolid, key in
+  apk-signing-keys/apk-quicksolid/. Plan: docs/plans/2027-01-01/PLAN-quick-3d.md. Blender side:
+  fly/library/rigs/drawing.py, tested against the app's own volumes (bpy 5.2.1).
+  OPEN: the repo's secrets KEYSTORE_B64 and KS_PASS are NOT set (Actions API 403 from the cloud, his
+  computer was not in the list). Until then GitHub builds and tests but releases nothing. NEXT (rule 14):
+  Claude sets both on his computer once list_computer_folders shows it.
+  NOT TESTED on his phone. Next step, his ask: a magnet that pulls the surface (plan, "Sculpting").
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

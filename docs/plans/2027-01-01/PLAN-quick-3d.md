@@ -106,3 +106,6 @@ Both work on a refined mesh (manifold has `refineToLength` and `warp`; read in i
   moving by the middle, corners at the same height catch each other; sides of turned shapes touch or come in line; halfway between two;
   the same gap as the next pair; turning stops parallel. The gap to the next shape is a number to type.
 - Left out: the wider mesh editing of Rhino (single points of a pulled surface), joining two edges to weld them.
+- **Lathe again** (he could not build anything with 0.1's: "I should be able to just draw the surface with minimal thickness of one point and
+  rotate it"): one stroke beside the axis becomes a wall, a hundredth of its size thick; typed, 0 = solid. 0.1 asked for a closed half in the right
+  order, with the axis standing in the wall. New shapes also came up inside the wall; now on free ground in front.

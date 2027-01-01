@@ -90,3 +90,24 @@ PICTURE". Each text was asked once (bags twice), so this shows what happens, not
 `GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=200` with the key
 lists them; on 2026-12-22 it had gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.6/3.7/3.8-flash,
 gemini-3.1-pro-preview, gemini-2.5-pro/flash/flash-lite and others.
+
+## The key for live tests (his word, 2027-01-01: "Always use it you are allowed")
+
+Attach `jacekkotowski/apk-signing-keys` (`add_repo`, read) and read `GEMINI_API_KEY` from
+`apk-news-reader/gemini.env` into `GEMINI_KEY` for `apk-quickfilm/tests/live/*.sh`. Never print it, never commit it.
+No need to ask him again. (The session's credential form cannot save the header `x-goog-api-key`.)
+
+## Slides with pictures of things (QuickFilm 0.73, 2027-01-01)
+
+His how-to script without numbers (5 middle sections), sections that could be accepted:
+
+| prompt | 3.5-flash | 3.5-flash-lite |
+|---|---|---|
+| 0.72 (his phone) | none of those on his screenshot | not asked |
+| 0.73, first try | 3 of 5 (217 s) | 4 of 5 (5 s) |
+| 0.73, count beside its thing, each field described in the schema | 5 of 5 (35 s) | 5, 4 of 5 |
+| 0.73, as released | 5 of 5 (91 s) | 5, 4 of 5 (3-6 s) |
+
+Number scripts with the second version, lite, once each: coffee 4 of 7, coin 3 of 6, flood 1 of 7.
+**Learned:** an optional field far from its group in a flat schema is left out (T23's count in both first answers, its
+holder in one). Moved next to its group, with a schema `description` that says where it is needed: in all 6 later answers.

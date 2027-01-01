@@ -14,7 +14,10 @@ section with the commit id -- do not delete it.
   Stills of slides 1-3 made with the app's kit: docs/plans/2027-01-01/samples/ (things.js, stills.js, sheet.png).
   Titles and labels there are mine, from Gemini's ideas on his screenshot; his script was not seen.
   kit.problems misses a line that runs through a word: `crossed` in things.js finds it; take it into the app.
-  App unchanged. NEXT: his word on the stills, then 0.73 in apk-quickfilm.
+  HIS YES to the stills (2027-01-01). 0.73 BUILT in apk-quickfilm: branch claude/festive-knuth-1guej1, af0af17
+  (all tests green on the PC; CI run 53170502914 started, not finished when this was written). NOT RELEASED YET:
+  when its build is green, push the branch to main (the release follows by itself). Live numbers: docs/tech/gemini-api.md.
+  Not tested on his phone. Left: Gemini did not cross out "no company"; no form to change such a picture by hand.
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch
   claude/desktop-android-video-app-23d5j6, NOT on main). Step 0 (e), depth per

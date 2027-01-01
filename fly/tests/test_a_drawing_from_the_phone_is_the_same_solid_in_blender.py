@@ -9,9 +9,11 @@ same. Needs Blender (or the bpy package); without it the test is skipped.
     python -m unittest discover tests
 """
 
+import base64
 import json
 import math
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -118,6 +120,34 @@ class TestDrawing(unittest.TestCase):
         for a, b in zip(got["north"]["way"], (0.5, math.sqrt(3) / 2, 0)):       # 30 degrees clockwise from y
             self.assertAlmostEqual(a, b, delta=1e-5)
         self.assertTrue(any(n.startswith("measure1 5.000 m") for n in got), list(got))
+
+    def test_the_terrain_is_the_same_ground_with_its_colours_and_a_hole_where_no_height_is(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        v = [0, 100, 200, 300, 65535, 500]              # 3 points east, 2 north; cm above 1 m
+        ground = {"nx": 3, "ny": 2, "cell": 10, "at": [-10, -5], "low": 1, "unit": 0.01, "zero": 200, "every": 1, "z": base64.b64encode(struct.pack("<6H", *v)).decode()}
+        drawing = {"steps": [], "terrain": ground, "measures": [{"id": "m", "points": [{"p": [0, 0, 0]}, {"p": [3, 0, 0]}], "sight": [4, 0]}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "d.json").write_text(json.dumps(drawing))
+            done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
+            self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
+            self.assertIn("1 solid(s): terrain", done.stdout)
+            glb = (tmp / "d.glb").read_bytes()
+            (tmp / "check.py").write_text("import bpy, json, sys\nbpy.ops.wm.open_mainfile(filepath=sys.argv[-1])\no = bpy.data.objects['terrain']\nprint('RESULT' + json.dumps({'v': [list(v.co) for v in o.data.vertices], 'f': len(o.data.polygons), 'up': min(p.normal.z for p in o.data.polygons), 'zero': o['zero'], 'c': [list(c.color) for c in o.data.color_attributes['height'].data], 'names': [x.name for x in bpy.data.objects]}))")
+            said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
+        want = [[-10, -5, 1], [0, -5, 2], [10, -5, 3], [-10, 5, 4], [10, 5, 6]]
+        for a, b in zip(got["v"], want, strict=True):
+            for x, y in zip(a, b):
+                self.assertAlmostEqual(x, y, delta=1e-5)
+        self.assertEqual((got["f"], got["zero"]), (1, 200))      # of four triangles three need the missing height
+        self.assertGreater(got["up"], 0)
+        self.assertGreater(got["c"][0][1], got["c"][0][0])       # low: green
+        self.assertGreater(got["c"][4][0], got["c"][4][1])       # high: brown
+        self.assertIn(b"COLOR_0", glb)
+        self.assertIn("m 5.000 m", got["names"])                 # the eye 4 m over its point
 
 
 if __name__ == "__main__":

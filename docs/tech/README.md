@@ -5,6 +5,7 @@ and when. Newest facts at the top of each file.
 
 | file | what | used by |
 |---|---|---|
+| [height-files.md](height-files.md) | free heights of Poland: where, the .asc format and its two headers, coordinates, errors | QuickSolid 0.5 |
 | [shooting-stage.md](shooting-stage.md) | sizes of IPSC targets, zones, poppers, plates, walls and fault lines, with the rule each comes from; what is reasoned | QuickSolid 0.4 |
 | [touch-3d.md](touch-3d.md) | drawing in 3D with a finger (rings, loupe, handles), how exact a length from one photo is, a step file rebuilt in Blender | plan 2027-01-01 (quick 3D), nothing built |
 | [manifold-3d.md](manifold-3d.md) | solids in a web page (extrude, drill, join): sizes, times, traps; which 3D apps Android has; free elevation of Poland; language models that run on a phone | plan 2027-01-01 (quick 3D), nothing built |

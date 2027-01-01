@@ -26,8 +26,13 @@ section with the commit id -- do not delete it.
   0.4 (his "Yes, build targets and barricades as 0.4"): six targets in the sizes of the IPSC rules
   (docs/tech/shooting-stage.md) and six stage things; a turned shooter is caught where they look at a target;
   drawing.py knows targets on a longer stand. Run 53191385569 (4a63fdd) green to its end; dist/QuickSolid-0.4.apk,
-  415,004 B. Not yet on his phone. Next, each only on his yes: 0.5 terrain (heights in colour, contour lines,
-  line of sight), then saved views.
+  415,004 B. Not tried on his phone as far as he said.
+  0.5 (his "Yes" to terrain): a piece of a height file (.asc, docs/tech/height-files.md) or flat ground pulled by hand,
+  heights in colour, contour lines, things stay on the ground, lines of sight (ground and shapes); drawing.py brings the
+  ground to Blender. Left out of the plan's step 2: "height times N" (it would falsify lengths). Also repaired: on a busy
+  phone a pull ended short of the lifted finger and a late swipe opened the ring. Run 53197175511 (01c52e1) green to its
+  end; dist/QuickSolid-0.5.apk, 427,358 B. b1ad882 (0.3's download commit) had a red run nobody noticed: the first of
+  these two faults. NOT tried: a file really downloaded from geoportal; his phone. Next, only on his yes: saved views.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

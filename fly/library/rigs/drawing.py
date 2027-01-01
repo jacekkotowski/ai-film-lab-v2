@@ -10,8 +10,10 @@ modifier, so it can still be moved in Blender. It goes one way: what is
 changed in Blender does not come back to the phone.
 """
 
+import base64
 import json
 import math
+import struct
 import sys
 from pathlib import Path
 
@@ -100,7 +102,7 @@ def measure(m, shapes):
     for p in m["points"]:
         world = shapes[p["on"]].matrix_world if p.get("on") else Matrix()
         where, turn, _ = world.decompose()        # without the scale of a library thing: p is in metres
-        points.append(where + turn @ Vector(p["p"]))
+        points.append(where + turn @ Vector(p["p"]) + Vector((0, 0, m["sight"][len(points)] if m.get("sight") else 0)))
     if len(points) == 2:
         text = f"{(points[1] - points[0]).length:.3f} m"
     else:
@@ -174,6 +176,51 @@ def thing(step, items):
     return obj
 
 
+RAMP = ["#5d8f5c", "#a3b96b", "#e0d08c", "#c89a60", "#95664a"]      # low to high, as in the app (js/terrain.js)
+
+
+def linear(color):
+    rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+
+
+def terrain(t):
+    """The ground (js/terrain.js): a grid of heights from the south-west, 65535 = none there. Its real height above the sea
+    is in the object's property `zero`: that of z = 0."""
+    nx, ny, n = t["nx"], t["ny"], t["nx"] * t["ny"]
+    raw = struct.unpack(f"<{n}H", base64.b64decode(t["z"]))
+    z = [None if v == 65535 else t["low"] + t["unit"] * v for v in raw]
+    number, verts = {}, []
+    for k, h in enumerate(z):
+        if h is not None:
+            number[k] = len(verts)
+            verts.append((t["at"][0] + k % nx * t["cell"], t["at"][1] + k // nx * t["cell"], h))
+    faces = []
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            a = j * nx + i                         # parted from south-west to north-east, as in the app
+            for tri in ((a, a + 1, a + nx + 1), (a, a + nx + 1, a + nx)):
+                if all(k in number for k in tri):
+                    faces.append([number[k] for k in tri])
+    obj = add_object("terrain", verts, faces)
+    low, high = min(v[2] for v in verts), max(v[2] for v in verts)
+    span, ramp = max(high - low, (max(nx, ny) - 1) * t["cell"] / 50), [linear(c) for c in RAMP]
+    layer = obj.data.color_attributes.new("height", "FLOAT_COLOR", "POINT")
+    for v, c in zip(verts, layer.data):
+        q = min(0.99999, (v[2] - low) / span) * (len(ramp) - 1)
+        a, b, f = ramp[int(q)], ramp[int(q) + 1], q % 1
+        c.color = [x * (1 - f) + y * f for x, y in zip(a, b)] + [1]
+    look = bpy.data.materials.new("terrain")
+    look.use_nodes = True
+    color = look.node_tree.nodes.new("ShaderNodeVertexColor")
+    color.layer_name = "height"
+    look.node_tree.links.new(color.outputs["Color"], look.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    obj.data.materials.append(look)
+    obj.data.shade_smooth()
+    obj["zero"] = t["zero"]
+    return obj
+
+
 def build(drawing):
     """-> {id: object}; the id of a drill or join step gives the shape it changed."""
     made, parts = {}, {}
@@ -195,6 +242,8 @@ def build(drawing):
                 obj.data.materials.append(paint(step["color"]))
         put(obj, step)
         made[name] = parts[name] = obj
+    if drawing.get("terrain"):
+        terrain(drawing["terrain"])
     bpy.context.view_layer.update()
     for m in drawing.get("measures", []):
         measure(m, parts)
@@ -222,6 +271,8 @@ def main(path):
     made = build(drawing)
     used = {s["with"] for s in drawing["steps"] if s["do"] in WORD}
     whole = {made[s["id"]] for s in drawing["steps"]} - {made[i] for i in used}
+    if drawing.get("terrain"):
+        whole.add(bpy.data.objects["terrain"])
     blend, glb = path.with_suffix(".blend"), path.with_suffix(".glb")
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
     for obj in bpy.context.scene.objects:

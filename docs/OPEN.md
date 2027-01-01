@@ -6,6 +6,10 @@ names its stage. An entry stays until it is measured or fixed AND Jacek
 has seen it work in a real render. When fixed: move it to the bottom
 section with the commit id -- do not delete it.
 
+- 2027-01-01 [all] Quick 3D drawings (a light SketchUp of his own): a PLAN only,
+  docs/plans/2027-01-01/PLAN-quick-3d.md; facts in docs/tech/manifold-3d.md.
+  Nothing built; waits for his answers (map or drawing first, phone or PC).
+
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch
   claude/desktop-android-video-app-23d5j6, NOT on main). Step 0 (e), depth per

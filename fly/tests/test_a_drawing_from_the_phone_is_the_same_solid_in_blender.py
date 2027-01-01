@@ -72,16 +72,18 @@ class TestDrawing(unittest.TestCase):
         if not run:
             self.skipTest("no Blender here")
         box = {"id": "box", "do": "extrude", "outline": [[0, 0], [4, 0], [4, 4], [0, 4]], "height": 4, "pulls": [{"p": [2, 2, 4], "v": [0, 0, 1], "r": 1}]}
+        hole = {"id": "hole", "do": "cylinder", "r": 0.1, "length": 4.1, "at": [2, 2, 4.05], "turn": [180, 0, 0], "on": "box", "over": 0.05, "through": True}
+        drilled = [box, hole, {"id": "solid", "do": "drill", "from": "box", "with": "hole"}]
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            (tmp / "d.json").write_text(json.dumps({"steps": [box]}))
+            (tmp / "d.json").write_text(json.dumps({"steps": drilled}))
             done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
             self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
             (tmp / "check.py").write_text(CHECK)
             said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
             got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])["box"]
-        self.assertAlmostEqual(got["volume"], 64 + math.pi / 3, delta=0.03)      # the hill: pi r^2 h / 3, as the app's own test
-        self.assertAlmostEqual(got["max"][2], 5, delta=0.02)
+        self.assertAlmostEqual(got["volume"], 64 + math.pi / 3 - math.pi * 0.01 * 5, delta=0.03)      # the hill: pi r^2 h / 3, as the app's own test
+        self.assertAlmostEqual(got["max"][2], 4.98, delta=0.02)     # its top is drilled away: the hole stays open
 
 
 if __name__ == "__main__":

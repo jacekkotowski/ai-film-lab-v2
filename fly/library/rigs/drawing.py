@@ -31,9 +31,9 @@ def add_object(name, verts, faces, edges=()):
     return obj
 
 
-def prism(name, outline, height):
+def prism(name, outline, height, low=0):
     n = len(outline)
-    verts = [(x, y, 0) for x, y in outline] + [(x, y, height) for x, y in outline]
+    verts = [(x, y, low) for x, y in outline] + [(x, y, height) for x, y in outline]
     sides = [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)]
     return add_object(name, verts, [tuple(reversed(range(n))), tuple(range(n, 2 * n))] + sides)
 
@@ -83,6 +83,13 @@ def bend(obj, pulls):
     b.free()
 
 
+def outward(step, steps):
+    """As in the app (js/model.js `outward`): a hole in a pulled surface starts so much farther out."""
+    if step.get("on") and (step.get("through") or step.get("into")):
+        return sum(math.hypot(*q["v"]) for q in steps[step["on"]].get("pulls", []))
+    return 0
+
+
 def put(obj, step):
     obj.rotation_euler = [math.radians(d) for d in step.get("turn", (0, 0, 0))]   # x, then y, then z
     obj.location = step.get("at", (0, 0, 0))
@@ -105,6 +112,7 @@ def measure(m, shapes):
 def build(drawing):
     """-> {id: object}; the id of a drill or join step gives the shape it changed."""
     made, parts = {}, {}
+    steps = {s["id"]: s for s in drawing["steps"]}
     for step in drawing["steps"]:
         name, do = step["id"], step["do"]
         if do in WORD:
@@ -115,9 +123,9 @@ def build(drawing):
             made[name] = shape
             continue
         if do == "extrude":
-            obj = prism(name, step["outline"], step["height"])
+            obj = prism(name, step["outline"], step["height"] + outward(step, steps))
         elif do == "cylinder":
-            obj = prism(name, circle(step["r"]), step["length"])
+            obj = prism(name, circle(step["r"]), step["length"], -outward(step, steps))
         elif do == "lathe":
             obj = lathe(name, step["outline"])
         else:

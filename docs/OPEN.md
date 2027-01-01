@@ -19,7 +19,11 @@ section with the commit id -- do not delete it.
   two shapes"): the magnet, points of an outline, corner to corner, gaps, rows, halfway, parallel (plan, "Built: 0.2").
   Also: the lathe is one stroke, changes are on the disk at once. GitHub's run 53177566749 for e638aba is green,
   emulator included; the APK he got (402,652 B) is the same commit, built and signed in the cloud session.
-  On his phone: "It works" (2027-01-01).
+  On his phone: 0.2 "works" (2027-01-01).
+  0.3 (his "Yes, build 0.3 with library, colours and north", then "soldiers silhouettes too in shooting positions ...
+  dynamic sports shooting"): 16 things in real sizes (4 of them shooters), his own shapes kept, 8 colours, north, bearings
+  in degrees or mils. drawing.py brings things, colours and north to Blender (fixture things.json). Next, each only on his
+  yes: 0.4 terrain (heights in colour, contour lines, line of sight), 0.5 saved views; targets and barricades for stages.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

@@ -31,6 +31,18 @@ for o in bpy.context.scene.objects:
 print("RESULT" + json.dumps(out))
 """
 
+THINGS = """
+import bpy, json, sys
+bpy.ops.wm.open_mainfile(filepath=sys.argv[-1])
+out = {}
+for o in bpy.context.scene.objects:
+    if o.type == "EMPTY":
+        out[o.name] = {"way": list(o.matrix_world.to_3x3().col[2])}; continue
+    p = [o.matrix_world @ v.co for v in o.data.vertices]
+    out[o.name] = {"min": [min(q[i] for q in p) for i in range(3)], "max": [max(q[i] for q in p) for i in range(3)], "mesh": o.data.name, "colors": sorted({o.data.materials[f.material_index].name for f in o.data.polygons if o.data.materials})}
+print("RESULT" + json.dumps(out))
+"""
+
 
 def runner():
     """The command that runs a script in Blender, or None."""
@@ -84,6 +96,28 @@ class TestDrawing(unittest.TestCase):
             got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])["box"]
         self.assertAlmostEqual(got["volume"], 64 + math.pi / 3 - math.pi * 0.01 * 5, delta=0.03)      # the hill: pi r^2 h / 3, as the app's own test
         self.assertAlmostEqual(got["max"][2], 4.98, delta=0.02)     # its top is drilled away: the hole stays open
+
+    def test_things_of_the_library_their_colours_and_north_come_along(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            shutil.copy(HERE / "fixtures" / "things.json", tmp / "d.json")
+            done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
+            self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
+            (tmp / "check.py").write_text(THINGS)
+            said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
+        for name, want in json.loads((HERE / "fixtures" / "things.solids.json").read_text()).items():
+            for end in ("min", "max"):
+                for a, b in zip(got[name][end], want[end]):
+                    self.assertAlmostEqual(a, b, delta=1e-3, msg=f"{name} {end}")
+            self.assertEqual(sorted(got[name]["colors"]), sorted(want["colors"]), name)
+        self.assertEqual(got["person1"]["mesh"], got["person3"]["mesh"])     # one mesh for both
+        for a, b in zip(got["north"]["way"], (0.5, math.sqrt(3) / 2, 0)):       # 30 degrees clockwise from y
+            self.assertAlmostEqual(a, b, delta=1e-5)
+        self.assertTrue(any(n.startswith("measure1 5.000 m") for n in got), list(got))
 
 
 if __name__ == "__main__":

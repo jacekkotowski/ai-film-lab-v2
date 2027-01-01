@@ -38,22 +38,22 @@ def prism(name, outline, height, low=0):
     return add_object(name, verts, [tuple(reversed(range(n))), tuple(range(n, 2 * n))] + sides)
 
 
-def circle(r):
-    return [(r * math.cos(2 * math.pi * i / SEGMENTS), r * math.sin(2 * math.pi * i / SEGMENTS)) for i in range(SEGMENTS)]
+def circle(r, n=SEGMENTS):
+    return [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
-def lathe(name, outline):
+def lathe(name, outline, n=SEGMENTS):
     """outline: [distance from the axis, height], counter-clockwise, turned round z."""
     verts, rings = [], []
     for r, z in outline:
         start = len(verts)
-        ring = [(0, 0, z)] if r < 1e-9 else [(x, y, z) for x, y in circle(r)]
+        ring = [(0, 0, z)] if r < 1e-9 else [(x, y, z) for x, y in circle(r, n)]
         verts += ring
-        rings.append([start + i % len(ring) for i in range(SEGMENTS)])
+        rings.append([start + i % len(ring) for i in range(n)])
     faces = []
     for a, b in zip(rings, rings[1:] + rings[:1]):
-        for i in range(SEGMENTS):
-            j = (i + 1) % SEGMENTS
+        for i in range(n):
+            j = (i + 1) % n
             face = list(dict.fromkeys((a[i], a[j], b[j], b[i])))   # a point on the axis is one corner, not two
             if len(face) > 2:
                 faces.append(tuple(face))
@@ -99,13 +99,74 @@ def measure(m, shapes):
     points = []
     for p in m["points"]:
         world = shapes[p["on"]].matrix_world if p.get("on") else Matrix()
-        points.append(world @ Matrix.Translation(p["p"]).to_translation())
+        where, turn, _ = world.decompose()        # without the scale of a library thing: p is in metres
+        points.append(where + turn @ Vector(p["p"]))
     if len(points) == 2:
         text = f"{(points[1] - points[0]).length:.3f} m"
     else:
         text = f"{math.degrees((points[0] - points[1]).angle(points[2] - points[1])):.1f} deg"
     obj = add_object(f"{m['id']} {text}", points, [], [(i, i + 1) for i in range(len(points) - 1)])
     obj.hide_render = True
+    return obj
+
+
+def part(name, step, steps):
+    do, n = step["do"], step.get("seg", SEGMENTS)
+    if do == "extrude":
+        obj = prism(name, step["outline"], step["height"] + outward(step, steps))
+    elif do == "cylinder":
+        obj = prism(name, circle(step["r"], n), step["length"], -outward(step, steps))
+    elif do == "lathe":
+        obj = lathe(name, step["outline"], n)
+    else:
+        raise SystemExit(f'Step "{name}": I do not know "{do}".')
+    if step.get("pulls"):
+        bend(obj, step["pulls"])
+    return obj
+
+
+def paint(color):
+    """The material of a colour "#rrggbb", made once."""
+    found = bpy.data.materials.get(color)
+    if not found:
+        found = bpy.data.materials.new(color)
+        rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        rgba = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb] + [1]
+        found.diffuse_color = rgba
+        found.use_nodes = True
+        found.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = rgba
+    return found
+
+
+def thing(step, items):
+    """A person, a tree... from the app's library: one object. All of one kind and colour share their mesh."""
+    item, color = items[step["item"]], step.get("color")
+    name = f"{step['item']} {color or ''}".strip()
+    mesh = bpy.data.meshes.get(name)
+    if not mesh:
+        whole = bmesh.new()
+        mesh = bpy.data.meshes.new(name)
+        for s in item["steps"]:
+            obj = part(s["id"], s, {})
+            put(obj, s)
+            bpy.context.view_layer.update()
+            obj.data.transform(obj.matrix_world)
+            own = paint(color if color and not s.get("keep") else s.get("color", "#c3cad1"))
+            if own.name not in mesh.materials:
+                mesh.materials.append(own)
+            first = len(whole.faces)
+            whole.from_mesh(obj.data)
+            whole.faces.ensure_lookup_table()
+            for f in whole.faces[first:]:
+                f.material_index = mesh.materials.find(own.name)
+            old = obj.data
+            bpy.data.objects.remove(obj)
+            bpy.data.meshes.remove(old)
+        whole.to_mesh(mesh)
+        whole.free()
+    obj = bpy.data.objects.new(step["id"], mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.scale = [step["size"][2] / item["size"][2]] * 3
     return obj
 
 
@@ -122,21 +183,22 @@ def build(drawing):
             other.hide_render, other.display_type = True, "WIRE"
             made[name] = shape
             continue
-        if do == "extrude":
-            obj = prism(name, step["outline"], step["height"] + outward(step, steps))
-        elif do == "cylinder":
-            obj = prism(name, circle(step["r"]), step["length"], -outward(step, steps))
-        elif do == "lathe":
-            obj = lathe(name, step["outline"])
+        if do == "item":
+            obj = thing(step, drawing["items"])
         else:
-            raise SystemExit(f'Step "{name}": I do not know "{do}".')
-        if step.get("pulls"):
-            bend(obj, step["pulls"])
+            obj = part(name, step, steps)
+            if step.get("color"):
+                obj.data.materials.append(paint(step["color"]))
         put(obj, step)
         made[name] = parts[name] = obj
     bpy.context.view_layer.update()
     for m in drawing.get("measures", []):
         measure(m, parts)
+    if "north" in drawing:                        # degrees clockwise from y, seen from above
+        north = bpy.data.objects.new("north", None)
+        north.empty_display_type = "SINGLE_ARROW"
+        north.rotation_euler = [math.radians(-90), 0, math.radians(-drawing["north"])]     # its arrow is z
+        bpy.context.collection.objects.link(north)
     for step in drawing["steps"]:                 # what sits on a shape goes with it
         child = None
         if step["do"] in WORD:

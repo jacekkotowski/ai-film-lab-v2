@@ -25,7 +25,8 @@ section with the commit id -- do not delete it.
   his phone. To ask him: which
   microphone the Record screen names.
   Then his "I need a txt window if I press a button to give me the text easy to paste in yt title and notes" (2027-01-02):
-  0.75 BUILT: ☢️ YouTube text in the finished film, a pasted article's title and sources set aside, fuller labels on
+  0.75 RELEASED (abf10f8, run 53279540285 green; QuickFilm.apk 51,650,735 B, sha256 a934286b..., downloaded and
+  compared; not tried on his phone): ☢️ YouTube text in the finished film, a pasted article's title and sources set aside, fuller labels on
   ☢️ Slides. Tested live on his own article (not in this public repository): split, slides, title and notes; limits in
   docs/tech/youtube-text.md. His chat project "B01 ..." cannot be opened from a session; his two skills were used.
   Left: Gemini did not cross out "no company"; no form to change such a picture by hand.

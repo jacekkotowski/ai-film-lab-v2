@@ -57,8 +57,14 @@ section with the commit id -- do not delete it.
   scenes, a question before Play when a change is in no scene, MP4 by MediaCodec (Movies/QuickSolid, 1080x1920, 24 a
   second, no sound). 74 core, 69 touch, 6 Blender tests; run 53282260588 green to its end (a 2 s film made in 17.9 s in
   the emulator, 49 pictures by ffprobe); dist/QuickSolid-0.11.apk, 464,350 B. NOT tried: his phone. QuickFilm cannot
-  take a video into a film. 0.12 begun (his "pull info from open street maps ... terrain ... buildings"): facts in
-  docs/tech/map-data.md.
+  take a video into a film. 0.12 (his "pull info from open street maps ... terrain ...
+  buildings ... Or maybe we do need a camera? Up to you") = 9c1932c: Map behind + (name, coordinates or GPS; ground,
+  buildings, ways, woods, water; standing there with the phone's compass; facts in docs/tech/map-data.md). No photo:
+  GPS and compass give place and direction. 83 core, 75 touch, 7 Blender tests; run 53284504500 green to its end with
+  the emulator's GPS and compass and SAVED map answers; dist/QuickSolid-0.12.apk, 484,893 B. NOT tried: his phone, and
+  the app asking Overpass itself (not reachable from the cloud session; Net.java did fetch from Mapterhorn and
+  Nominatim on the PC). NOT there: trees, sloping roofs, a photo behind the scene, woods and water in Blender. A branch
+  probe-maps (one test workflow) is left in the repo: he is asked whether to delete it.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

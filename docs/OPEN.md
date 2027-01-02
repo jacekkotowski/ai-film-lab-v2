@@ -33,8 +33,11 @@ section with the commit id -- do not delete it.
   phone a pull ended short of the lifted finger and a late swipe opened the ring. Run 53197175511 (01c52e1) green to its
   end; dist/QuickSolid-0.5.apk, 427,358 B. b1ad882 (0.3's download commit) had a red run nobody noticed: the first of
   these two faults. NOT tried: a file really downloaded from geoportal; his phone. 0.5.1: the north arrow covers no words
-  (run 53219268934 green to its end). Next, only on his yes: 0.6 lines on a solid, pulled into roofs
-  (docs/plans/2027-01-02/PLAN-lines-on-a-solid.md, tried in Node); then saved views.
+  (run 53219268934 green to its end). 0.6: lines on a solid, pulled into roofs, walls and grooves
+  (docs/plans/2027-01-02/PLAN-lines-on-a-solid.md, "Built"); run 53222050543 (4eb08f1) green to its end;
+  dist/QuickSolid-0.6.apk, 439,709 B. NOT tried: his phone. Asked by him next: surveyors with a theodolite, people with
+  a compass, their measurements as lines with angles, distances and coordinates: a lean proposal is given, build only
+  on his yes. Then saved views.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

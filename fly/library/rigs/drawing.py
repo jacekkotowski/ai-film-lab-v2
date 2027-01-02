@@ -88,6 +88,10 @@ def bend(obj, pulls):
 def outward(step, steps):
     """As in the app (js/model.js `outward`): a hole in a pulled surface starts so much farther out."""
     if step.get("on") and (step.get("through") or step.get("into")):
+        if steps[step["on"]].get("folds"):
+            far = sum(max(map(abs, f["h"])) for f in steps[step["on"]]["folds"])
+            sizes = [max(c) - min(c) for c in zip(*step["outline"])] if "outline" in step else [step["r"] * 2]
+            return round(min(far, max(sizes)), 6)
         return sum(math.hypot(*q["v"]) for q in steps[step["on"]].get("pulls", []))
     return 0
 
@@ -114,7 +118,11 @@ def measure(m, shapes):
 
 def part(name, step, steps):
     do, n = step["do"], step.get("seg", SEGMENTS)
-    if do == "extrude":
+    if step.get("folds"):                        # lines pulled out of a side: the app wrote down what came of it
+        if "folded" not in step:
+            raise SystemExit(f'Step "{name}" has folds but not the corners they make: open the file in QuickSolid and share it from there.')
+        obj = add_object(name, step["folded"]["points"], step["folded"]["faces"])
+    elif do == "extrude":
         obj = prism(name, step["outline"], step["height"] + outward(step, steps))
     elif do == "cylinder":
         obj = prism(name, circle(step["r"], n), step["length"], -outward(step, steps))

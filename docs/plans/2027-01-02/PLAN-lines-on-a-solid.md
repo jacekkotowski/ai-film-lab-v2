@@ -33,3 +33,13 @@ A chimney hole drilled through the gable: cut 3.1326, formula 3.1326. One fold 0
 
 ## Not in the first version
 Lines on round sides (cylinder, lathe) and on surfaces pulled by the magnet; a line over an edge onto the next side; eaves that stand out.
+
+## Built as 0.6 (2027-01-02)
+As above, and, at his word ("allow perhaps an unclosed line to be extruded or pulled from the surface. Do it wisely."): an open line has
+three uses, switched by one button: **Slopes** (the fold), **Wall** (it rises as a thin wall), **Groove** (it sinks in).
+An open outline on the ground becomes walls too.
+- In the file: `folds: [{pts, h, side, closed}]`, `pts` where they lie on the shape before any fold, so that lines, holes, chimneys and
+  measures ride along when the house or an earlier roof changes. `folded` = corners and triangles for Blender.
+- A surface that would run through itself is refused in words by the app's own check, as manifold does not notice it.
+- Checked on the PC: volumes equal their formulas; 150 random lines on random boxes (those allowed are whole solids); Blender gives
+  the same volume and corners for a roof with a falling ridge, a hole, a chimney and a groove.

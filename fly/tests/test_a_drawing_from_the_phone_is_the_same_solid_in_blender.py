@@ -149,6 +149,24 @@ class TestDrawing(unittest.TestCase):
         self.assertIn(b"COLOR_0", glb)
         self.assertIn("m 5.000 m", got["names"])                 # the eye 4 m over its point
 
+    def test_a_roof_pulled_from_a_line_with_its_hole_and_chimney_is_the_same_in_blender(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            shutil.copy(HERE / "fixtures" / "roof.json", tmp / "d.json")
+            done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
+            self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
+            (tmp / "check.py").write_text(CHECK)
+            said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
+        for name, want in json.loads((HERE / "fixtures" / "roof.solids.json").read_text()).items():
+            self.assertAlmostEqual(got[name]["volume"], want["volume"], delta=1e-3)
+            for end in ("min", "max"):
+                for a, b in zip(got[name][end], want[end]):
+                    self.assertAlmostEqual(a, b, delta=1e-4)
+
 
 if __name__ == "__main__":
     unittest.main()

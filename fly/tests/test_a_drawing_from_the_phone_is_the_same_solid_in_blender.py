@@ -127,7 +127,7 @@ class TestDrawing(unittest.TestCase):
             self.skipTest("no Blender here")
         v = [0, 100, 200, 300, 65535, 500]              # 3 points east, 2 north; cm above 1 m
         ground = {"nx": 3, "ny": 2, "cell": 10, "at": [-10, -5], "low": 1, "unit": 0.01, "zero": 200, "every": 1, "z": base64.b64encode(struct.pack("<6H", *v)).decode()}
-        drawing = {"steps": [], "terrain": ground, "measures": [{"id": "m", "points": [{"p": [0, 0, 0]}, {"p": [3, 0, 0]}], "sight": [4, 0]}]}
+        drawing = {"steps": [], "terrain": ground, "measures": [{"id": "m", "points": [{"p": [0, 0, 0]}, {"p": [3, 0, 0]}], "sight": [4, 0]}, {"id": "station1", "kind": "station", "eye": 1.5, "points": [{"p": [1, 2, 0], "name": "S1"}, {"p": [4, 6, 1.5], "name": "P1"}, {"p": [1, 9, 0], "name": "P2"}]}, {"id": "point1", "kind": "point", "points": [{"p": [5, 5, 1], "name": "P3"}]}]}
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             (tmp / "d.json").write_text(json.dumps(drawing))
@@ -135,7 +135,7 @@ class TestDrawing(unittest.TestCase):
             self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
             self.assertIn("1 solid(s): terrain", done.stdout)
             glb = (tmp / "d.glb").read_bytes()
-            (tmp / "check.py").write_text("import bpy, json, sys\nbpy.ops.wm.open_mainfile(filepath=sys.argv[-1])\no = bpy.data.objects['terrain']\nprint('RESULT' + json.dumps({'v': [list(v.co) for v in o.data.vertices], 'f': len(o.data.polygons), 'up': min(p.normal.z for p in o.data.polygons), 'zero': o['zero'], 'c': [list(c.color) for c in o.data.color_attributes['height'].data], 'names': [x.name for x in bpy.data.objects]}))")
+            (tmp / "check.py").write_text("import bpy, json, sys\nbpy.ops.wm.open_mainfile(filepath=sys.argv[-1])\no = bpy.data.objects['terrain']\nprint('RESULT' + json.dumps({'v': [list(v.co) for v in o.data.vertices], 'f': len(o.data.polygons), 'up': min(p.normal.z for p in o.data.polygons), 'zero': o['zero'], 'c': [list(c.color) for c in o.data.color_attributes['height'].data], 'names': [x.name for x in bpy.data.objects], 'rays': [list(v.co) for v in bpy.data.objects['station1 sightings'].data.vertices], 'edges': len(bpy.data.objects['station1 sightings'].data.edges), 'p3': list(bpy.data.objects['point1 P3'].location)}))")
             said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
             got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
         want = [[-10, -5, 1], [0, -5, 2], [10, -5, 3], [-10, 5, 4], [10, 5, 6]]
@@ -148,6 +148,7 @@ class TestDrawing(unittest.TestCase):
         self.assertGreater(got["c"][4][0], got["c"][4][1])       # high: brown
         self.assertIn(b"COLOR_0", glb)
         self.assertIn("m 5.000 m", got["names"])                 # the eye 4 m over its point
+        self.assertEqual((got["rays"], got["edges"], got["p3"]), ([[1, 2, 1.5], [1, 2, 0], [4, 6, 1.5], [1, 9, 0]], 3, [5, 5, 1]))
 
     def test_a_roof_pulled_from_a_line_with_its_hole_and_chimney_is_the_same_in_blender(self):
         run = runner()

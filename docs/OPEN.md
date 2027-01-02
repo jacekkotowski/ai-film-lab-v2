@@ -35,9 +35,13 @@ section with the commit id -- do not delete it.
   these two faults. NOT tried: a file really downloaded from geoportal; his phone. 0.5.1: the north arrow covers no words
   (run 53219268934 green to its end). 0.6: lines on a solid, pulled into roofs, walls and grooves
   (docs/plans/2027-01-02/PLAN-lines-on-a-solid.md, "Built"); run 53222050543 (4eb08f1) green to its end;
-  dist/QuickSolid-0.6.apk, 439,709 B. NOT tried: his phone. Asked by him next: surveyors with a theodolite, people with
-  a compass, their measurements as lines with angles, distances and coordinates: a lean proposal is given, build only
-  on his yes. Then saved views.
+  dist/QuickSolid-0.6.apk, 439,709 B. NOT tried: his phone. 0.7 + 0.8 (his "Yes, build 0.7 this way, then the
+  surveyors", and his "decluttering ... redesign of the menu at the bottom"), given out together as 0.8: slopes pulled at
+  their angle, glass, X-ray, Join by itself; the menu: 15 buttons in a row 1131 px wide (5 in sight at 412) became five
+  places that never scroll; stations with sightings, named points, coordinates; drawing.py brings glass, pulled slopes,
+  stations and points to Blender. 0.7's own run 53226981016 was red (the emulator script clicked a button that had moved
+  into More). 0.8 = d112577: 68 core, 64 touch, 5 Blender tests pass here; its emulator run is not finished yet.
+  NOT tried: his phone. Only on his yes: shadow with the sun from the north arrow, saved views, a shorter top-left menu.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

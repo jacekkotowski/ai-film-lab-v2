@@ -89,7 +89,7 @@ def outward(step, steps):
     """As in the app (js/model.js `outward`): a hole in a pulled surface starts so much farther out."""
     if step.get("on") and (step.get("through") or step.get("into")):
         if steps[step["on"]].get("folds"):
-            far = sum(max(map(abs, f["h"])) for f in steps[step["on"]]["folds"])
+            far = sum(max(map(abs, f.get("h", [f.get("out", 0)]))) for f in steps[step["on"]]["folds"])
             sizes = [max(c) - min(c) for c in zip(*step["outline"])] if "outline" in step else [step["r"] * 2]
             return round(min(far, max(sizes)), 6)
         return sum(math.hypot(*q["v"]) for q in steps[step["on"]].get("pulls", []))
@@ -107,6 +107,19 @@ def measure(m, shapes):
         world = shapes[p["on"]].matrix_world if p.get("on") else Matrix()
         where, turn, _ = world.decompose()        # without the scale of a library thing: p is in metres
         points.append(where + turn @ Vector(p["p"]) + Vector((0, 0, m["sight"][len(points)] if m.get("sight") else 0)))
+    if m.get("kind") in ("station", "point"):     # a station: the instrument, a line to each target; a named point: an empty with its name
+        made = []
+        for p, q in zip(m["points"], points):
+            e = bpy.data.objects.new(f"{m['id']} {p['name']}", None)
+            bpy.context.collection.objects.link(e)
+            e.location, e.empty_display_size = q, 0.2
+            made.append(e)
+        if m["kind"] == "point":
+            return made[0]
+        eye = points[0] + Vector((0, 0, m["eye"]))
+        obj = add_object(f"{m['id']} sightings", [eye] + points, [], [(0, i) for i in range(1, len(points) + 1)])
+        obj.hide_render = True
+        return obj
     if len(points) == 2:
         text = f"{(points[1] - points[0]).length:.3f} m"
     else:
@@ -135,16 +148,20 @@ def part(name, step, steps):
     return obj
 
 
-def paint(color):
-    """The material of a colour "#rrggbb", made once."""
-    found = bpy.data.materials.get(color)
+def paint(color, glass=False):
+    """The material of a colour "#rrggbb", made once; glass is seen through, as in the app."""
+    name = color + " glass" * glass
+    found = bpy.data.materials.get(name)
     if not found:
-        found = bpy.data.materials.new(color)
+        found = bpy.data.materials.new(name)
         rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
         rgba = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb] + [1]
         found.diffuse_color = rgba
         found.use_nodes = True
         found.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = rgba
+        if glass:
+            found.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.34
+            found.surface_render_method = "BLENDED"
     return found
 
 
@@ -246,8 +263,8 @@ def build(drawing):
             obj = thing(step, drawing["items"])
         else:
             obj = part(name, step, steps)
-            if step.get("color"):
-                obj.data.materials.append(paint(step["color"]))
+            if step.get("color") or step.get("glass"):
+                obj.data.materials.append(paint(step.get("color", "#c3cad1"), step.get("glass", False)))
         put(obj, step)
         made[name] = parts[name] = obj
     if drawing.get("terrain"):

@@ -82,7 +82,7 @@ section with the commit id -- do not delete it.
   544e78b: a room measured by turning round in it, a typed wall sets the rest right, furniture named by D-FINE small (11 MB
   once; YOLOv10 tried, 7 of 35 tables against 25, AGPL) or measured by aiming, each an ordinary box; rough shapes by
   Depth Anything (27 MB once); points of measures moved or deleted. 112 core, 89 touch tests; run 53308316272 green to
-  its end, both networks fetched and run in the emulator; dist/QuickSolid-0.17.apk, 4,364,494 B. Errors, simulated and on
+  its end, both networks fetched and run in the emulator; dist/QuickSolid-0.17.apk, 4,364,506 B. Errors, simulated and on
   real photos: docs/tech/phone-as-scanner.md. NOT tried: his phone, any real room. NOT there: doors and windows.
   Two CI runs were red from four browsers on GitHub's two cores: tests/run.sh now starts as many as there are cores.
 

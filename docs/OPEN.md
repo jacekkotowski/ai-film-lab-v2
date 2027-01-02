@@ -91,8 +91,8 @@ section with the commit id -- do not delete it.
   answers within 0.29 deg, nine of ten 0.94, 4 of 154 wrong; 0.17: 0.58, 2.20, 21 of 225; 288 drawn pictures); among
   houses their roofs and sides against the sky, three looks together (38 of 132 looks answered, half within 0.52, worst
   1.55); the gyroscope turns the view after a match; positions on every measured point, one colour for each kind of
-  number, Units = degrees or mil and the grids. 115 core, 91 touch tests; its CI run and the signed APK are still to come;
-  then dist/QuickSolid-0.18.apk. WEAK: seven real tram photos of one roundabout: an answer for one pair only (trams,
+  number, Units = degrees or mil and the grids. 115 core, 91 touch tests; run 53317921763 green to its end;
+  dist/QuickSolid-0.18.apk, 4,372,763 B. WEAK: seven real tram photos of one roundabout: an answer for one pair only (trams,
   trees, wires). Numbers and how: docs/tech/skyline-matching.md. NOT tried: a phone outdoors, his phone's speed.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan

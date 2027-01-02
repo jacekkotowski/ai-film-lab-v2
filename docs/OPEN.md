@@ -73,7 +73,7 @@ section with the commit id -- do not delete it.
   (docs/tech/skyline-matching.md). NOT tried: his phone, outdoors. Silent in woods, streets, fog, flat land. If it is
   silent too often on his hills: limits `GOOD` in match.js, measured again first.
   0.15 (his "Yes, build 0.15 with grids and live geometry") = 3e58e45: a place in eight systems (MGRS, locator, UTM,
-  PL-1992, PL-2000, Soviet 1942 ...), grid lines on the ground, a taken point with every number changing, Area,
+  PL-1992, Soviet 1942 and degrees), grid lines on the ground, a taken point with every number changing, Area,
   Bearings (place from two or more, with its error), two .csv for R. Grids held to PROJ at 18 places; 100 core, 83
   touch, 8 Blender tests; run 53300140084 green to its end; dist/QuickSolid-0.15.apk, 513,693 B. The 1965 system is
   NOT in it. NOT tried: his phone. Next: 0.16 = Sweep (docs/tech/phone-as-scanner.md), depth model, points moved

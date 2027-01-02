@@ -43,7 +43,10 @@ section with the commit id -- do not delete it.
   into More). 0.8 = d112577: 68 core, 64 touch, 5 Blender tests pass here; run 53229492883 (a107d2b, same app)
   green to its end; dist/QuickSolid-0.8.apk, 451,997 B. Two red runs before it were the emulator's: Play Services
   restarting took the old WebView with it (now off in tests/phone.js, as in QuickFilm), and a step that aimed badly.
-  NOT tried: his phone. Only on his yes: shadow with the sun from the north arrow, saved views, a shorter top-left menu.
+  NOT tried: his phone. 0.9 (his "Yes, build 0.9 with the
+  shadow and split menu") = c6d4800: d.sun = [bearing from north, height], a shadow on ground and terrain (not on other
+  shapes; hills and glass throw none), the same sun lamp in Blender; the top-left menu in two pages, Files and Settings.
+  69 core, 67 touch, 5 Blender tests pass here; its emulator run is not finished yet. Only on his yes: saved views.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

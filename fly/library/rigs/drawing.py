@@ -272,6 +272,12 @@ def build(drawing):
     bpy.context.view_layer.update()
     for m in drawing.get("measures", []):
         measure(m, parts)
+    if "sun" in drawing:                          # [bearing from north, height]; a sun lamp shines along its -z
+        lamp = bpy.data.lights.new("sun", "SUN")
+        lamp.energy, lamp.angle = 3, math.radians(0.53)
+        sun = bpy.data.objects.new("sun", lamp)
+        sun.rotation_euler = [math.radians(90 - drawing["sun"][1]), 0, math.radians(180 - drawing["sun"][0] - drawing.get("north", 0))]
+        bpy.context.collection.objects.link(sun)
     if "north" in drawing:                        # degrees clockwise from y, seen from above
         north = bpy.data.objects.new("north", None)
         north.empty_display_type = "SINGLE_ARROW"

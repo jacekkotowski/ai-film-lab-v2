@@ -46,7 +46,8 @@ section with the commit id -- do not delete it.
   NOT tried: his phone. 0.9 (his "Yes, build 0.9 with the
   shadow and split menu") = c6d4800: d.sun = [bearing from north, height], a shadow on ground and terrain (not on other
   shapes; hills and glass throw none), the same sun lamp in Blender; the top-left menu in two pages, Files and Settings.
-  69 core, 67 touch, 5 Blender tests pass here; its emulator run is not finished yet. Only on his yes: saved views.
+  69 core, 67 touch, 5 Blender tests pass here; run 53276246708 green to its
+  end; dist/QuickSolid-0.9.apk, 451,997 B. NOT tried: his phone. Only on his yes: saved views.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

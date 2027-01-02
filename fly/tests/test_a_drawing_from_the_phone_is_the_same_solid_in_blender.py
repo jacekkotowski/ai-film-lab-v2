@@ -171,6 +171,25 @@ class TestDrawing(unittest.TestCase):
         self.assertIn("m 5.000 m", got["names"])                 # the eye 4 m over its point
         self.assertEqual((got["rays"], got["edges"], got["p3"]), ([[1, 2, 1.5], [1, 2, 0], [4, 6, 1.5], [1, 9, 0]], 3, [5, 5, 1]))
 
+    def test_a_real_place_comes_with_its_houses_and_ways(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        with tempfile.TemporaryDirectory() as tmp:       # a house with a courtyard, a higher one, a road
+            tmp = Path(tmp)
+            shutil.copy(HERE / "fixtures" / "place.json", tmp / "d.json")
+            done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
+            self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
+            self.assertIn("3 solid(s)", done.stdout)
+            (tmp / "check.py").write_text("import bpy, json, sys\nbpy.ops.wm.open_mainfile(filepath=sys.argv[-1])\nprint('RESULT' + json.dumps({o.name: {'up': sum(p.area for p in o.data.polygons if p.normal.z > 0.9), 'top': max(v.co.z for v in o.data.vertices), 'color': o.data.materials[0].name} for o in bpy.data.objects if o.type == 'MESH'}))")
+            said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
+        roofs, road = got["buildings #a9705a"], got["ways #8b9096"]
+        self.assertAlmostEqual(roofs["up"], 100 - 16 + 36, delta=1e-3)
+        self.assertEqual((roofs["top"], roofs["color"]), (9, "#a9705a"))
+        self.assertAlmostEqual(road["up"], 80 * 4, delta=1e-2)
+        self.assertIn("buildings #d3cbbb", got)
+
     def test_a_roof_pulled_from_a_line_with_its_hole_and_chimney_is_the_same_in_blender(self):
         run = runner()
         if not run:

@@ -247,6 +247,28 @@ def terrain(t):
     return obj
 
 
+def place(built):
+    """The houses and ways of a real place (js/maps.js), ready as triangles: three corners of three numbers each, one object a colour."""
+    made = []
+    for b in built:
+        v = b["v"]
+        number, verts, faces = {}, [], []
+        for i in range(0, len(v), 9):
+            face = []
+            for k in range(i, i + 9, 3):
+                p = tuple(v[k:k + 3])
+                if p not in number:
+                    number[p] = len(verts)
+                    verts.append(p)
+                face.append(number[p])
+            if len(set(face)) == 3:
+                faces.append(face)
+        obj = add_object(f"{b['name']} {b['color']}", verts, faces)
+        obj.data.materials.append(paint(b["color"], False))
+        made.append(obj)
+    return made
+
+
 def build(drawing):
     """-> {id: object}; the id of a drill or join step gives the shape it changed."""
     made, parts = {}, {}
@@ -270,6 +292,7 @@ def build(drawing):
         made[name] = parts[name] = obj
     if drawing.get("terrain"):
         terrain(drawing["terrain"])
+    place(drawing.get("built", []))
     bpy.context.view_layer.update()
     for m in drawing.get("measures", []):
         measure(m, parts)
@@ -372,6 +395,7 @@ def main(path):
     whole = {made[s["id"]] for s in drawing["steps"]} - {made[i] for i in used}
     if drawing.get("terrain"):
         whole.add(bpy.data.objects["terrain"])
+    whole |= {o for o in bpy.data.objects if o.name.startswith(("buildings #", "ways #"))}
     blend, glb = path.with_suffix(".blend"), path.with_suffix(".glb")
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
     for obj in bpy.context.scene.objects:

@@ -24,6 +24,10 @@ section with the commit id -- do not delete it.
   sha256 cd17f094... (downloaded and compared), run 53184504304 green; the emulator named its own microphone. Not tried on
   his phone. To ask him: which
   microphone the Record screen names.
+  Then his "I need a txt window if I press a button to give me the text easy to paste in yt title and notes" (2027-01-02):
+  0.75 BUILT: ☢️ YouTube text in the finished film, a pasted article's title and sources set aside, fuller labels on
+  ☢️ Slides. Tested live on his own article (not in this public repository): split, slides, title and notes; limits in
+  docs/tech/youtube-text.md. His chat project "B01 ..." cannot be opened from a session; his two skills were used.
   Left: Gemini did not cross out "no company"; no form to change such a picture by hand.
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

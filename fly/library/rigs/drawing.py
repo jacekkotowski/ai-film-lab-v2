@@ -107,6 +107,17 @@ def measure(m, shapes):
         world = shapes[p["on"]].matrix_world if p.get("on") else Matrix()
         where, turn, _ = world.decompose()        # without the scale of a library thing: p is in metres
         points.append(where + turn @ Vector(p["p"]) + Vector((0, 0, m["sight"][len(points)] if m.get("sight") else 0)))
+    if m.get("kind") == "area":                   # its rim, closed, and how much it is on the map
+        n = len(points)
+        flat = abs(sum(points[i].x * points[(i + 1) % n].y - points[(i + 1) % n].x * points[i].y for i in range(n))) / 2
+        obj = add_object(f"{m['id']} {flat:.1f} m2", points, [], [(i, (i + 1) % n) for i in range(n)])
+        obj.hide_render = True
+        return obj
+    if m.get("kind") == "cross":                  # bearings from known places, and where they meet (the app wrote it down)
+        found = [Vector(m["found"])] if m.get("found") else []
+        obj = add_object(f"{m['id']} bearings", points + found, [], [(i, len(points)) for i in range(len(points))] if found else [])
+        obj.hide_render = True
+        return obj
     if m.get("kind") in ("station", "point"):     # a station: the instrument, a line to each target; a named point: an empty with its name
         made = []
         for p, q in zip(m["points"], points):

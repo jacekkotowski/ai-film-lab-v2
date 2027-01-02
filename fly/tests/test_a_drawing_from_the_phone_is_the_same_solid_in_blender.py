@@ -118,6 +118,27 @@ class TestDrawing(unittest.TestCase):
         self.assertAlmostEqual(got["volume"], 64 + math.pi / 3 - math.pi * 0.01 * 5, delta=0.03)      # the hill: pi r^2 h / 3, as the app's own test
         self.assertAlmostEqual(got["max"][2], 4.98, delta=0.02)     # its top is drilled away: the hole stays open
 
+    def test_areas_and_crossing_bearings_come_along(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        box = {"id": "box", "do": "extrude", "outline": [[0, 0], [4, 0], [4, 4], [0, 4]], "height": 4}
+        found = [{"id": "area1", "kind": "area", "points": [{"p": p} for p in ([0, 0, 0], [30, 0, 0], [30, 40, 30], [0, 40, 30])]},
+                 {"id": "cross2", "kind": "cross", "points": [{"p": [0, 0, 0]}, {"p": [100, -100, 0]}], "ways": [90, 0], "found": [100, 0, 2]},
+                 {"id": "cross3", "kind": "cross", "points": [{"p": [0, 0, 0]}], "ways": [90], "found": None}]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "d.json").write_text(json.dumps({"steps": [box], "measures": found, "geo": [50.2, 19.8]}))
+            done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
+            self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
+            (tmp / "check.py").write_text('import bpy, json, sys\nbpy.ops.wm.open_mainfile(filepath=sys.argv[-1])\nprint("RESULT" + json.dumps({o.name: [len(o.data.edges), [list(v.co) for v in o.data.vertices]] for o in bpy.data.objects if o.type == "MESH"}))')
+            said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
+        self.assertEqual(got["area1 1200.0 m2"][0], 4)
+        self.assertEqual(got["cross2 bearings"][0], 2)
+        self.assertEqual(got["cross2 bearings"][1][-1], [100, 0, 2])
+        self.assertEqual(got["cross3 bearings"][0], 0)
+
     def test_things_of_the_library_their_colours_and_north_come_along(self):
         run = runner()
         if not run:

@@ -201,6 +201,7 @@ def thing(step, items):
     return obj
 
 
+MEASURES = ["outline", "height", "r", "length", "line", "wall", "pulls", "folds", "folded"]
 RAMP = ["#5d8f5c", "#a3b96b", "#e0d08c", "#c89a60", "#95664a"]      # low to high, as in the app (js/terrain.js)
 
 
@@ -294,7 +295,31 @@ def build(drawing):
     return made
 
 
-def film(f, made):
+def reshape(obj, step, steps, shapes):
+    """A part whose measures change: each of its shapes is a shape key, and the keys' time says which one a picture has."""
+    meshes = []
+    for s in shapes["list"]:
+        other = part(step["id"] + " shape", {**{k: v for k, v in step.items() if k not in MEASURES}, **s}, steps)
+        meshes.append(other.data)
+        bpy.data.objects.remove(other)
+    if len({(len(m.vertices), len(m.polygons)) for m in meshes}) > 1:
+        print(f'"{step["id"]}" changes its shape in the scenes in a way that is not shown here: it keeps one shape.')
+        return
+    for old in obj.data.materials:
+        meshes[0].materials.append(old)
+    obj.data = meshes[0]                          # drawn with the same pulls and lines as the others
+    for m in meshes:
+        key = obj.shape_key_add(name=m.name, from_mix=False)
+        for v, p in zip(m.vertices, key.data):
+            p.co = v.co
+    keys = obj.data.shape_keys
+    keys.use_relative = False
+    for frame, i in enumerate(shapes["at"], 1):
+        keys.eval_time = keys.key_blocks[i].frame
+        keys.keyframe_insert("eval_time", frame=frame)
+
+
+def film(f, made, drawing):
     """The app's scenes, played: every picture of the camera and of what moves is written in the file."""
     scene = bpy.context.scene
     scene.render.fps, scene.frame_start, scene.frame_end = f["fps"], 1, len(f["cam"])
@@ -314,6 +339,24 @@ def film(f, made):
             obj.rotation_euler = last = turn
             obj.keyframe_insert("location", frame=frame)
             obj.keyframe_insert("rotation_euler", frame=frame)
+    steps = {s["id"]: s for s in drawing["steps"]}
+    for i, track in f.get("inner", {}).items():      # inside its solid: it is that one's child, from where both stood at first
+        home, obj = Matrix.LocRotScale(steps[track["of"]].get("at", (0, 0, 0)), Euler([math.radians(a) for a in steps[track["of"]].get("turn", (0, 0, 0))]), None), made[i]
+        for frame, p in enumerate(track["at"], 1):
+            m = home @ Matrix.LocRotScale(p[:3], Euler([math.radians(a) for a in p[3:]]), None)
+            obj.location, obj.rotation_euler = m.to_translation(), m.to_euler("XYZ", obj.rotation_euler)
+            obj.keyframe_insert("location", frame=frame)
+            obj.keyframe_insert("rotation_euler", frame=frame)
+    for i, track in f.get("sizes", {}).items():
+        item = drawing["items"][steps[i]["item"]]
+        if item.get("cut") or item.get("real"):
+            print(f'"{i}" changes its size in the scenes: here it keeps one size.')
+            continue
+        for frame, size in enumerate(track, 1):
+            made[i].scale = [size[2] / item["size"][2]] * 3
+            made[i].keyframe_insert("scale", frame=frame)
+    for i, shapes in f.get("shapes", {}).items():
+        reshape(made[i], steps[i], steps, shapes)
     scene.frame_set(1)
 
 
@@ -324,7 +367,7 @@ def main(path):
     bpy.context.scene.unit_settings.system = "METRIC"
     made = build(drawing)
     if drawing.get("film"):
-        film(drawing["film"], made)
+        film(drawing["film"], made, drawing)
     used = {s["with"] for s in drawing["steps"] if s["do"] in WORD}
     whole = {made[s["id"]] for s in drawing["steps"]} - {made[i] for i in used}
     if drawing.get("terrain"):

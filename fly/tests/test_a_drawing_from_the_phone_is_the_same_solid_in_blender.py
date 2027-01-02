@@ -56,7 +56,7 @@ def runner():
     return None
 
 FILM = """
-import bpy, json, sys
+import bpy, bmesh, json, sys
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 bpy.ops.wm.open_mainfile(filepath=sys.argv[-1])
@@ -65,7 +65,11 @@ for n in %r:
     s.frame_set(n)
     bpy.context.view_layer.update()
     see = [world_to_camera_view(s, s.camera, Vector(p)) for p in ((0, 0, 0), (3, 1, 2))]
-    out.append({"pix": [[v.x * 1080, (1 - v.y) * 1920] for v in see],
+    deps, size = bpy.context.evaluated_depsgraph_get(), {}
+    for i in IDS:
+        b = bmesh.new(); b.from_mesh(bpy.data.objects[i].evaluated_get(deps).to_mesh()); b.transform(bpy.data.objects[i].matrix_world)
+        size[i] = b.calc_volume()
+    out.append({"size": size, "pix": [[v.x * 1080, (1 - v.y) * 1920] for v in see],
                 "world": [list(bpy.data.objects[i].matrix_world @ Vector((1, .5, .25))) for i in IDS]})
 print("RESULT" + json.dumps({"range": [s.frame_start, s.frame_end, s.render.fps, s.render.resolution_x, s.render.resolution_y], "at": out}))
 """
@@ -203,6 +207,8 @@ class TestDrawing(unittest.TestCase):
         for g, w in zip(got["at"], want["at"]):
             for a, b in zip(sum(g["world"], []), sum(w["world"], [])):
                 self.assertAlmostEqual(a, b, delta=1e-4)
+            for i, v in w["volume"].items():
+                self.assertAlmostEqual(g["size"][i], v, delta=2e-3, msg=f'{i} in picture {w["n"]}')
             for a, b in zip(sum(g["pix"], []), sum(w["pix"], [])):       # the same picture, to a tenth of a pixel
                 self.assertAlmostEqual(a, b, delta=0.1)
 

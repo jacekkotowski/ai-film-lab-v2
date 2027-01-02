@@ -47,7 +47,12 @@ section with the commit id -- do not delete it.
   shadow and split menu") = c6d4800: d.sun = [bearing from north, height], a shadow on ground and terrain (not on other
   shapes; hills and glass throw none), the same sun lamp in Blender; the top-left menu in two pages, Files and Settings.
   69 core, 67 touch, 5 Blender tests pass here; run 53276246708 green to its
-  end; dist/QuickSolid-0.9.apk, 451,997 B. NOT tried: his phone. Only on his yes: saved views.
+  end; dist/QuickSolid-0.9.apk, 451,997 B. 0.10 (his "Saved views ... Maybe a lean animation") =
+  99b1874: scenes (js/scenes.js): camera and places remembered, Play between them, way and stay in seconds; Save file
+  writes every picture (24 fps) and drawing.py makes key frames of it (camera 1080x1920, within 0.1 px of the app's).
+  72 core, 68 touch, 6 Blender tests pass here; run 53280016586 green to its end (17.8 pictures a second in the
+  emulator); dist/QuickSolid-0.10.apk, 460,254 B. NOT tried: his phone. NOT there: video from the phone, curved ways,
+  walking legs, dimension lines moving in Blender. Only on his yes: video from the phone.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

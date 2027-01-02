@@ -63,8 +63,15 @@ section with the commit id -- do not delete it.
   GPS and compass give place and direction. 83 core, 75 touch, 7 Blender tests; run 53284504500 green to its end with
   the emulator's GPS and compass and SAVED map answers; dist/QuickSolid-0.12.apk, 484,893 B. NOT tried: his phone, and
   the app asking Overpass itself (not reachable from the cloud session; Net.java did fetch from Mapterhorn and
-  Nominatim on the PC). NOT there: trees, sloping roofs, a photo behind the scene, woods and water in Blender. A branch
-  probe-maps (one test workflow) is left in the repo: he is asked whether to delete it.
+  Nominatim on the PC). NOT there: trees, sloping roofs, a photo behind the scene, woods and water in Blender. The
+  branch probe-maps: he wants it deleted, GitHub refused it from here (403), he can do it on the branches page.
+  0.14 (his "Not a photo... A camera background" = 0.13, never given out alone, and "Yes, build skyline matching and
+  following me as 0.14") = d49da90: the camera's live picture behind the drawing with its own angle of view, Match
+  (the map's skyline up to 50 km found in the picture, compass and level put right), the scene follows GPS, height
+  tiles kept on the phone. 89 core, 77 touch tests; run 53293656530 green to its end (skyline 104 ms, a picture looked
+  at in 120 ms, GPS 33 m north followed); dist/QuickSolid-0.14.apk. 16 real photos: 2 found, 14 silent, 0 wrong by eye
+  (docs/tech/skyline-matching.md). NOT tried: his phone, outdoors. Silent in woods, streets, fog, flat land. If it is
+  silent too often on his hills: limits `GOOD` in match.js, measured again first.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

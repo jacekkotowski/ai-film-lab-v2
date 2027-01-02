@@ -52,7 +52,13 @@ section with the commit id -- do not delete it.
   writes every picture (24 fps) and drawing.py makes key frames of it (camera 1080x1920, within 0.1 px of the app's).
   72 core, 68 touch, 6 Blender tests pass here; run 53280016586 green to its end (17.8 pictures a second in the
   emulator); dist/QuickSolid-0.10.apk, 460,254 B. NOT tried: his phone. NOT there: video from the phone, curved ways,
-  walking legs, dimension lines moving in Blender. Only on his yes: video from the phone.
+  walking legs, dimension lines moving in Blender. 0.11 (his "Yes, build video from the phone as 0.11", and his box
+  with one wall collapsed that was not in the animation: 0.10's scenes knew places, not shapes) = 1b3c2ec: shapes in
+  scenes, a question before Play when a change is in no scene, MP4 by MediaCodec (Movies/QuickSolid, 1080x1920, 24 a
+  second, no sound). 74 core, 69 touch, 6 Blender tests; run 53282260588 green to its end (a 2 s film made in 17.9 s in
+  the emulator, 49 pictures by ffprobe); dist/QuickSolid-0.11.apk, 464,350 B. NOT tried: his phone. QuickFilm cannot
+  take a video into a film. 0.12 begun (his "pull info from open street maps ... terrain ... buildings"): facts in
+  docs/tech/map-data.md.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

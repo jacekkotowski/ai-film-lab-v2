@@ -76,8 +76,15 @@ section with the commit id -- do not delete it.
   PL-1992, Soviet 1942 and degrees), grid lines on the ground, a taken point with every number changing, Area,
   Bearings (place from two or more, with its error), two .csv for R. Grids held to PROJ at 18 places; 100 core, 83
   touch, 8 Blender tests; run 53300140084 green to its end; dist/QuickSolid-0.15.apk, 513,693 B. The 1965 system is
-  NOT in it. NOT tried: his phone. Next: 0.16 = Sweep (docs/tech/phone-as-scanner.md), depth model, points moved
-  elsewhere or deleted (his words of 2027-01-02).
+  NOT in it. NOT tried: his phone.
+  0.17 (his "Yes, build Sweep as 0.16 but try also the depth model ... measurement points to be moved ... or deleted",
+  "Can it also measure and recognize major objects in the room?", "You may use yolo"; 0.16 was never given out alone) =
+  544e78b: a room measured by turning round in it, a typed wall sets the rest right, furniture named by D-FINE small (11 MB
+  once; YOLOv10 tried, 7 of 35 tables against 25, AGPL) or measured by aiming, each an ordinary box; rough shapes by
+  Depth Anything (27 MB once); points of measures moved or deleted. 112 core, 89 touch tests; run 53308316272 green to
+  its end, both networks fetched and run in the emulator; dist/QuickSolid-0.17.apk, 4,364,494 B. Errors, simulated and on
+  real photos: docs/tech/phone-as-scanner.md. NOT tried: his phone, any real room. NOT there: doors and windows.
+  Two CI runs were red from four browsers on GitHub's two cores: tests/run.sh now starts as many as there are cores.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

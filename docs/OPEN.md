@@ -32,6 +32,11 @@ section with the commit id -- do not delete it.
   ON HIS PHONE 0.75 made slides for that article (screenshot 2027-01-02); slide 6 was refused ("3, 3"). 0.76 RELEASED
   (1778080, run 53294553905 green; 51,650,735 B, sha256 673848e7..., downloaded and compared; not tried on his phone):
   "Redo N" (Gemini once more for one slide), larger previews, a share says what it is, clock times past midnight.
+  0.77 RELEASED (b69f7e6, run 53304657137 green; 51,654,831 B, sha256 6b005c4b..., downloaded and compared; not tried on
+  his phone): cases side by side in words (T25) where one side has no number ("barely" was a dial at 0), numbers take their
+  unit from his text. One live run each, usable slides: his article 11 of 11 (flash); on Lite bread 3/5, dog 3/4,
+  history 3/4, sleep 3/4, pivot 4/4, opinion 0/4 (nothing to see). Lite still uses words that are not his ("add") and
+  places it has no drawing for. He expects each fix to help future films: only general rules, measured on several topics.
   Left: Gemini did not cross out "no company"; no form to change such a picture by hand.
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

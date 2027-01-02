@@ -29,6 +29,8 @@ section with the commit id -- do not delete it.
   compared; not tried on his phone): ☢️ YouTube text in the finished film, a pasted article's title and sources set aside, fuller labels on
   ☢️ Slides. Tested live on his own article (not in this public repository): split, slides, title and notes; limits in
   docs/tech/youtube-text.md. His chat project "B01 ..." cannot be opened from a session; his two skills were used.
+  ON HIS PHONE 0.75 made slides for that article (screenshot 2027-01-02); slide 6 was refused ("3, 3"). 0.76 BUILT:
+  "Redo N" (Gemini once more for one slide), larger previews, a share says what it is, clock times past midnight.
   Left: Gemini did not cross out "no company"; no form to change such a picture by hand.
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch

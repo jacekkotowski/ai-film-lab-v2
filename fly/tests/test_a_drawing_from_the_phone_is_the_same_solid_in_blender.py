@@ -55,6 +55,21 @@ def runner():
         return lambda script, arg: [sys.executable, str(script), "--", str(arg)]
     return None
 
+FILM = """
+import bpy, json, sys
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+bpy.ops.wm.open_mainfile(filepath=sys.argv[-1])
+s, out, IDS = bpy.context.scene, [], %r
+for n in %r:
+    s.frame_set(n)
+    bpy.context.view_layer.update()
+    see = [world_to_camera_view(s, s.camera, Vector(p)) for p in ((0, 0, 0), (3, 1, 2))]
+    out.append({"pix": [[v.x * 1080, (1 - v.y) * 1920] for v in see],
+                "world": [list(bpy.data.objects[i].matrix_world @ Vector((1, .5, .25))) for i in IDS]})
+print("RESULT" + json.dumps({"range": [s.frame_start, s.frame_end, s.render.fps, s.render.resolution_x, s.render.resolution_y], "at": out}))
+"""
+
 
 class TestDrawing(unittest.TestCase):
     def test_volumes_and_corners_are_the_apps(self):
@@ -169,6 +184,27 @@ class TestDrawing(unittest.TestCase):
             for end in ("min", "max"):
                 for a, b in zip(got[name][end], want[end]):
                     self.assertAlmostEqual(a, b, delta=1e-4)
+
+    def test_the_scenes_of_the_app_play_in_blender_picture_by_picture(self):
+        run = runner()
+        if not run:
+            self.skipTest("no Blender here")
+        want = json.loads((HERE / "fixtures" / "scenes.frames.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            shutil.copy(HERE / "fixtures" / "scenes.json", tmp / "d.json")
+            done = subprocess.run(run(RIG, tmp / "d.json"), capture_output=True, text=True)
+            self.assertTrue((tmp / "d.blend").exists(), done.stdout + done.stderr)
+            (tmp / "check.py").write_text(FILM % (want["ids"], [f["n"] for f in want["at"]]))
+            said = subprocess.run(run(tmp / "check.py", tmp / "d.blend"), capture_output=True, text=True)
+            self.assertIn("RESULT", said.stdout, said.stderr)
+            got = json.loads(said.stdout.split("RESULT")[1].splitlines()[0])
+        self.assertEqual(got["range"], [1, want["frames"], 24, 1080, 1920])
+        for g, w in zip(got["at"], want["at"]):
+            for a, b in zip(sum(g["world"], []), sum(w["world"], [])):
+                self.assertAlmostEqual(a, b, delta=1e-4)
+            for a, b in zip(sum(g["pix"], []), sum(w["pix"], [])):       # the same picture, to a tenth of a pixel
+                self.assertAlmostEqual(a, b, delta=0.1)
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ from pathlib import Path
 
 import bpy
 import bmesh                          # after bpy: the bpy package brings it
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 SEGMENTS = 64            # corners of a circle, as in the app (js/solids.js)
 WORD = {"drill": "DIFFERENCE", "join": "UNION"}
@@ -294,12 +294,37 @@ def build(drawing):
     return made
 
 
+def film(f, made):
+    """The app's scenes, played: every picture of the camera and of what moves is written in the file."""
+    scene = bpy.context.scene
+    scene.render.fps, scene.frame_start, scene.frame_end = f["fps"], 1, len(f["cam"])
+    scene.render.resolution_x, scene.render.resolution_y = 1080, 1920
+    lens = bpy.data.cameras.new("camera")
+    lens.sensor_fit, lens.angle, lens.clip_start, lens.clip_end = "VERTICAL", math.radians(f["fov"]), 0.01, 10000
+    camera = bpy.data.objects.new("camera", lens)
+    bpy.context.collection.objects.link(camera)
+    scene.camera = camera
+    for obj, track in [(camera, f["cam"])] + [(made[i], track) for i, track in f["things"].items()]:
+        last = None
+        for frame, p in enumerate(track, 1):
+            obj.location = p[:3]
+            turn = Euler([math.radians(a) for a in p[3:]])
+            if last:
+                turn.make_compatible(last)            # no jump from 179 to -181 degrees between two pictures
+            obj.rotation_euler = last = turn
+            obj.keyframe_insert("location", frame=frame)
+            obj.keyframe_insert("rotation_euler", frame=frame)
+    scene.frame_set(1)
+
+
 def main(path):
     path = Path(path)
     drawing = json.loads(path.read_text(encoding="utf-8"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.system = "METRIC"
     made = build(drawing)
+    if drawing.get("film"):
+        film(drawing["film"], made)
     used = {s["with"] for s in drawing["steps"] if s["do"] in WORD}
     whole = {made[s["id"]] for s in drawing["steps"]} - {made[i] for i in used}
     if drawing.get("terrain"):

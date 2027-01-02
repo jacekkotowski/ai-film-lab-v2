@@ -40,7 +40,9 @@ section with the commit id -- do not delete it.
   their angle, glass, X-ray, Join by itself; the menu: 15 buttons in a row 1131 px wide (5 in sight at 412) became five
   places that never scroll; stations with sightings, named points, coordinates; drawing.py brings glass, pulled slopes,
   stations and points to Blender. 0.7's own run 53226981016 was red (the emulator script clicked a button that had moved
-  into More). 0.8 = d112577: 68 core, 64 touch, 5 Blender tests pass here; its emulator run is not finished yet.
+  into More). 0.8 = d112577: 68 core, 64 touch, 5 Blender tests pass here; run 53229492883 (a107d2b, same app)
+  green to its end; dist/QuickSolid-0.8.apk, 451,997 B. Two red runs before it were the emulator's: Play Services
+  restarting took the old WebView with it (now off in tests/phone.js, as in QuickFilm), and a step that aimed badly.
   NOT tried: his phone. Only on his yes: shadow with the sun from the north arrow, saved views, a shorter top-left menu.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan

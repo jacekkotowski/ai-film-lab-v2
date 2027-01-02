@@ -8,7 +8,7 @@ and when. Newest facts at the top of each file.
 | [map-data.md](map-data.md) | the world as data without a key: heights as tiles (Mapterhorn), buildings and ways (Overpass), places by name (Nominatim); their rules and credits; what photo-and-compass apps do | QuickSolid 0.12 |
 | [phone-as-scanner.md](phone-as-scanner.md) | a phone without lidar measuring a room and its furniture: tilt and a typed wall, networks that name things (D-FINE, YOLO) and see depth, boxes from one photo; the measured errors | QuickSolid 0.16, 0.17 (2027-01-02) |
 | [map-grids.md](map-grids.md) | one place in MGRS, UTM, System 1942, PL-1992 and the radio locator: the numbers of each, the datum shifts, the traps, checked against PROJ; where bearings meet and how sure that is | QuickSolid 0.15 |
-| [skyline-matching.md](skyline-matching.md) | finding the map's skyline in a camera's picture, to put a compass right: how, the traps, measured on drawn and 16 real pictures | QuickSolid 0.14 |
+| [skyline-matching.md](skyline-matching.md) | finding the map's skyline in a camera's picture, to put a compass right: how, the traps, measured on drawn and real pictures; closer, and by the roofs where houses hide it | QuickSolid 0.14, 0.18 |
 | [android-camera-behind.md](android-camera-behind.md) | the camera's live picture behind a drawing in a WebView: permission, which camera, its angle of view, the lean | QuickSolid 0.13 |
 | [height-files.md](height-files.md) | free heights of Poland: where, the .asc format and its two headers, coordinates, errors | QuickSolid 0.5 |
 | [shooting-stage.md](shooting-stage.md) | sizes of IPSC targets, zones, poppers, plates, walls and fault lines, with the rule each comes from; what is reasoned | QuickSolid 0.4 |

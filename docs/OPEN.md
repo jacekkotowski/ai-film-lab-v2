@@ -85,6 +85,15 @@ section with the commit id -- do not delete it.
   its end, both networks fetched and run in the emulator; dist/QuickSolid-0.17.apk, 4,364,506 B. Errors, simulated and on
   real photos: docs/tech/phone-as-scanner.md. NOT tried: his phone, any real room. NOT there: doors and windows.
   Two CI runs were red from four browsers on GitHub's two cores: tests/run.sh now starts as many as there are cores.
+  0.18 (his "Work a little bit on the precision of matching Horizont with camera", "The close by blocks of flats hide the
+  horison", "measurement points di not show geographic lon lat positions", "make labels and measurements colors more
+  distinct", "I want meters, degrees or mil, positions") = 0138e29: a second closer look at the skyline (half of the
+  answers within 0.29 deg, nine of ten 0.94, 4 of 154 wrong; 0.17: 0.58, 2.20, 21 of 225; 288 drawn pictures); among
+  houses their roofs and sides against the sky, three looks together (38 of 132 looks answered, half within 0.52, worst
+  1.55); the gyroscope turns the view after a match; positions on every measured point, one colour for each kind of
+  number, Units = degrees or mil and the grids. 115 core, 91 touch tests; its CI run and the signed APK are still to come;
+  then dist/QuickSolid-0.18.apk. WEAK: seven real tram photos of one roundabout: an answer for one pair only (trams,
+  trees, wires). Numbers and how: docs/tech/skyline-matching.md. NOT tried: a phone outdoors, his phone's speed.
 
 - 2026-12-06 [all] Phone app QuickFilm (repo jacekkotowski/apk-quickfilm; plan
   docs/plans/2026-12-06/PLAN-phone-film-app.md on branch
